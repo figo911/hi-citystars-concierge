@@ -715,14 +715,15 @@
       'Al Masry': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/MMwEkEl3UO9A2Ci3g50-FA_500x500.png',
       'Ghazl El Mahalla': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/t8Q3eQwe2ZXlf9N5aUEW-Q_500x500.png',
       'ENPPI': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/e4CzdY1UfotvmvS2wztDDg_500x500.png',
-      'Petrojet': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/_mDTvTVLBn68MuYkMaxxzQ_500x500.png',
+      'Petrojet': 'https://www.efa.com.eg/media/l1fper4p/%D9%86%D8%A7%D8%AF%D9%89-%D8%A8%D8%AA%D8%B1%D9%88%D8%AC%D9%8A%D8%AA.png',
+      'Asyut Petroleum': 'https://upload.wikimedia.org/wikipedia/ar/1/17/Asyut.png',
       "Tala'ea El Gaish": 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/cNxQjpgmnFNRp3CzDW8PPw_500x500.png',
       'El Gouna': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/yRtt7NzQD0M1gRfv0QlQOg_500x500.png',
       'Wadi Degla': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/eT3S17nByHOKFcdaw9uJvA_500x500.png',
       'Al Ittihad Alexandria': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/T5_q5gr5Tdu9pPTm-x6-UA_500x500.png',
       'Al Mokawloon': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Ra_Fuh-xdYTK41_UUigPVA_500x500.png',
       'Al-Hilal': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/44LCSbthsfHKW9YOATA18A_500x500.png',
-      'Al-Nassr': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Nassr_FC_Logo.svg/330px-Nassr_FC_Logo.svg.png',
+      'Al-Nassr': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Pb3KllpKi3APWoIeHOrQyw_500x500.png',
       'Al-Ittihad': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/k761oMcCsgY5nsGkk7aY_Q_500x500.png',
       'Al-Ahli': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/LHnZxDvePnC86gjTiywYfw_500x500.png',
       'Al-Ettifaq': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Bh5XzUYZcDLNbGLuQoNlxw_500x500.png',
@@ -875,6 +876,7 @@
             <div class="flex items-center justify-between gap-2 text-xs">
               <span class="text-slate-500">${isAr ? m.round_ar : m.round_en}</span>
               <div class="flex items-center gap-2">
+                ${(m.t === 'egyptian_pl' || m.t === 'egypt_cup' || m.t === 'capital_cup') ? `<a href="https://www.tazkarti.com/#/matches" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white font-bold">🎟️ ${isAr ? 'حجز تذكرتي' : 'Tazkarti'}</a>` : ''}
                 <a href="${tour.url}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:underline font-semibold">${t('openPortal')}</a>
                 <button type="button" data-save="${m.id}" class="save-btn px-2.5 py-1 rounded-lg font-bold ${saved ? 'bg-amber-400 text-emerald-950' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}">${saved ? t('savedBtn') : t('saveBtn')}</button>
               </div>
@@ -891,7 +893,11 @@
               <h2 class="text-xl font-extrabold text-slate-900">⚽ ${isAr ? 'جدول ونتائج كرة القدم — البطولات الـ 13' : 'Football Hub — All 13 Tournaments'}</h2>
               <p class="text-xs text-slate-500">${isAr ? 'توقيت القاهرة (UTC+2) · الدوري وكأس مصر وكأس العاصمة، دوري روشن، إفريقيا وأوروبا' : 'Cairo Time (UTC+2) · Egyptian League & Cups, Roshn Saudi League, CAF & Europe'}</p>
             </div>
-            <div class="flex flex-wrap gap-2">${statusHtml}</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="https://www.tazkarti.com/#/matches" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-800 hover:bg-emerald-700 text-white transition">🎟️ ${isAr ? 'حجز المباريات (تذكرتي)' : 'Book Matches (Tazkarti)'}</a>
+              <a href="https://www.efa.com.eg/ar/%D8%A3%D9%86%D8%AF%D9%8A%D8%A9/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">🇪🇬 ${isAr ? 'أندية اتحاد الكرة' : 'EFA Clubs'}</a>
+              ${statusHtml}
+            </div>
           </div>
           <div class="flex flex-wrap gap-2">${scopeHtml}</div>
           <div class="flex flex-wrap gap-1.5">${tourPills}</div>
