@@ -12,13 +12,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    html, body { max-width: 100%; overflow-x: hidden; position: relative; }
     body { font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif; background-color: #f8fafc; color: #0f172a; }
     html[dir="ltr"] body { font-family: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col overflow-x-hidden w-full">
   <!-- Header -->
   <header class="sticky top-0 z-40 bg-emerald-950 text-white shadow-md border-b border-emerald-800">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -85,7 +86,7 @@
   </section>
 
   <!-- Sticky Category Navigation & Global Search -->
-  <div id="navFilterBar" class="md:sticky md:top-[64px] z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+  <div id="navFilterBar" class="md:sticky md:top-[64px] z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm overflow-x-hidden w-full">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
       <div id="categoryTabs" class="flex flex-wrap items-center gap-2 pb-1 md:pb-0">
         <!-- Rendered by JS -->
@@ -127,7 +128,7 @@
   </div>
 
   <!-- Main Content -->
-  <main id="mainContent" class="max-w-7xl mx-auto w-full px-4 py-6 flex-1 space-y-8">
+  <main id="mainContent" class="max-w-7xl mx-auto w-full px-3 sm:px-4 py-5 sm:py-6 flex-1 space-y-8 overflow-x-hidden">
     <!-- Rendered dynamically -->
   </main>
 
@@ -843,7 +844,7 @@
         const isUp = m.status === 'upcoming';
         const lm = LEAGUE_MEDIA[m.t] || { logo: '', grad: 'from-emerald-900 to-slate-900', icon: '⚽' };
         return `
-          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between">
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between min-w-0 w-full">
             <div class="bg-gradient-to-r ${lm.grad} px-3.5 py-2.5 text-white flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 <div class="w-7 h-7 rounded-lg bg-white/95 p-1 flex items-center justify-center shrink-0 shadow-xs">
