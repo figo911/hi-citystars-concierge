@@ -1,0 +1,6 @@
+{
+  "appId": "com.citystars.concierge",
+  "appName": "HI Citystars Guide",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
