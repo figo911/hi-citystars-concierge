@@ -14,6 +14,7 @@ TODAY_STR = NOW_CAIRO.strftime("%Y-%m-%d")
 
 LEAGUES = [
     ("egy.1", "egyptian_pl", "ON Time Sports 1"),
+    ("ksa.1", "saudi_pl", "ثمانية (Thmanyah)"),
     ("caf.champions", "caf_cl", "beIN SPORTS HD 6"),
     ("caf.confed", "caf_cc", "beIN SPORTS HD 6"),
     ("eng.1", "epl", "beIN SPORTS HD 1"),
