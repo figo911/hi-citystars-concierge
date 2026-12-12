@@ -84,12 +84,41 @@
   <!-- Sticky Category Navigation & Global Search -->
   <div class="sticky top-[64px] z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
-      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+      <div id="categoryTabs" class="flex flex-wrap items-center gap-2 pb-1 md:pb-0">
         <!-- Rendered by JS -->
       </div>
       <div class="relative w-full md:w-72 shrink-0">
-        <input id="globalSearch" type="search" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="ابحث عن فريق، مطعم، مسرح، كشري..." />
+        <input id="globalSearch" type="search" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="ابحث عن فريق، مطعم، حفلة، معلق..." />
       </div>
+    </div>
+    <!-- Global Concierge Filter Bar -->
+    <div class="max-w-7xl mx-auto px-4 pb-3 pt-1 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs">
+      <select id="dateFilterSelect" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+        <option value="all">📅 كل التواريخ / All Dates</option>
+        <option value="today">📅 اليوم فقط / Today</option>
+        <option value="week">📅 الـ 7 أيام القادمة / Next 7 Days</option>
+        <option value="month">📅 هذا الشهر / This Month</option>
+        <option value="custom">📅 فترة مخصصة / Custom Range</option>
+      </select>
+      <div id="customDateWrap" class="hidden flex items-center gap-1.5">
+        <input id="customFromDate" type="date" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs" />
+        <span class="text-slate-400">→</span>
+        <input id="customToDate" type="date" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs" />
+      </div>
+      <select id="areaFilterSelect" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+        <option value="all">📍 كل المناطق / All Areas</option>
+        <option value="near">🏨 مدينة نصر ومصر الجديدة (قريب للفندق)</option>
+        <option value="newcairo">🏙️ القاهرة الجديدة ومدينتي</option>
+        <option value="downtown">🏛️ وسط البلد والزمالك والنيل</option>
+        <option value="giza">🔺 الجيزة والأهرامات والشيخ زايد</option>
+      </select>
+      <select id="statusFilterSelect" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+        <option value="all">✅ كل الحالات / Any Status</option>
+        <option value="upcoming">🟢 قادم ومؤكد / Upcoming</option>
+        <option value="result">🏁 نتائج اليوم / Today Results</option>
+        <option value="free">🎁 مجاني / Free Entry</option>
+      </select>
+      <button id="resetFiltersBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">↺ إعادة ضبط / Reset</button>
     </div>
   </div>
 
@@ -151,7 +180,7 @@
   <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-lg"></div>
 
   <script>
-    let DINING_PLACES = [{"id": "zitouni-four-seasons", "name_en": "Zitouni", "name_ar": "زيتوني — فورسيزونز نايل بلازا", "city": "Cairo", "area_en": "Garden City (Nile Corniche)", "area_ar": "جاردن سيتي (كورنيش النيل)", "type": "restaurant", "inside_hotel": true, "hotel_en": "Four Seasons Hotel Cairo at Nile Plaza", "hotel_ar": "فندق فورسيزونز نايل بلازا", "tripadvisor_pick": true, "cuisine_en": "Traditional Egyptian, Nile View", "cuisine_ar": "مصري تقليدي، إطلالة على النيل", "rating": 4.6, "reviews_count": 1360, "price_range": "EGP 2,000+", "hours": "06:00–11:30, 13:00–17:00, 18:00–00:00", "phone": "+20 2 27916877", "booking_method_en": "Hotel reservation via website or phone", "booking_method_ar": "حجز مسبق عبر موقع الفندق أو الهاتف", "website": "https://www.fourseasons.com/caironp/dining/restaurants/zitouni/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Zitouni+Four+Seasons+Cairo", "map_url": "https://maps.google.com/maps?cid=16813216896265918216", "nile_view": true}, {"id": "birdcage-semiramis", "name_en": "Birdcage", "name_ar": "بيرد كيدج — إنتركونتيننتال سميراميس", "city": "Cairo", "area_en": "Downtown (Nile Corniche)", "area_ar": "وسط البلد (كورنيش النيل)", "type": "restaurant", "inside_hotel": true, "hotel_en": "InterContinental Cairo Semiramis", "hotel_ar": "فندق إنتركونتيننتال القاهرة سميراميس", "tripadvisor_pick": true, "cuisine_en": "Thai Fine Dining", "cuisine_ar": "مطبخ تايلاندي فاخر", "rating": 4.6, "reviews_count": 708, "price_range": "$$$$", "hours": "12:00–00:00", "phone": "+20 2 27988000", "booking_method_en": "Phone or InterContinental dining desk", "booking_method_ar": "الحجز عبر الهاتف أو موقع إنتركونتيننتال", "website": "https://www.ihg.com/intercontinental/hotels/gb/en/cairo/croha/hoteldetail/dining", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Birdcage+Semiramis+Cairo", "map_url": "https://maps.google.com/maps?cid=12198799758529664733", "nile_view": true}, {"id": "pane-vino-semiramis", "name_en": "Pane Vino", "name_ar": "باني فينو — إنتركونتيننتال سميراميس", "city": "Cairo", "area_en": "Downtown (Nile Corniche)", "area_ar": "وسط البلد (كورنيش النيل)", "type": "restaurant", "inside_hotel": true, "hotel_en": "InterContinental Cairo Semiramis", "hotel_ar": "فندق إنتركونتيننتال القاهرة سميراميس", "tripadvisor_pick": true, "cuisine_en": "Italian, Nile Terrace", "cuisine_ar": "إيطالي وتراس على النيل", "rating": 4.5, "reviews_count": 1194, "price_range": "$$$", "hours": "12:30–01:00", "phone": "+20 2 27988000", "booking_method_en": "Phone or InterContinental dining desk", "booking_method_ar": "الحجز عبر الهاتف أو موقع إنتركونتيننتال", "website": "https://www.ihg.com/intercontinental/hotels/gb/en/cairo/croha/hoteldetail/dining", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Pane+Vino+Cairo", "map_url": "https://maps.google.com/maps?cid=6328185941469892539", "nile_view": true}, {"id": "vivo-ritz-carlton", "name_en": "Vivo — The Nile Ritz-Carlton", "name_ar": "فيفو — النيل ريتز كارلتون", "city": "Cairo", "area_en": "Tahrir / Nile Corniche", "area_ar": "التحرير / كورنيش النيل", "type": "restaurant", "inside_hotel": true, "hotel_en": "The Nile Ritz-Carlton, Cairo", "hotel_ar": "فندق النيل ريتز كارلتون", "tripadvisor_pick": true, "cuisine_en": "Contemporary Italian, Nile View", "cuisine_ar": "إيطالي معاصر بإطلالة نيلية", "rating": 4.7, "reviews_count": 633, "price_range": "EGP 2,000+", "hours": "12:30–15:30, 18:00–00:00", "phone": "+20 12 77233582", "booking_method_en": "Ritz-Carlton website or WhatsApp/phone", "booking_method_ar": "الحجز عبر موقع الفندق أو الهاتف", "website": "https://www.ritzcarlton.com/en/hotels/middle-east/cairo/dining/vivo", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Vivo+Nile+Ritz+Carlton+Cairo", "map_url": "https://maps.google.com/maps?cid=3666497537030150315", "nile_view": true}, {"id": "osmanly-kempinski", "name_en": "Osmanly Restaurant", "name_ar": "مطعم عثمانلي — كمبينسكي النيل", "city": "Cairo", "area_en": "Garden City", "area_ar": "جاردن سيتي", "type": "restaurant", "inside_hotel": true, "hotel_en": "Kempinski Nile Hotel Garden City", "hotel_ar": "فندق كمبينسكي النيل جاردن سيتي", "tripadvisor_pick": true, "cuisine_en": "Ottoman & Turkish Fine Dining", "cuisine_ar": "مطبخ عثماني وتركي فاخر", "rating": 4.2, "reviews_count": 750, "price_range": "$$$$", "hours": "13:00–00:00", "phone": "+20 2 27980000", "booking_method_en": "Kempinski concierge / email restaurant.cairo@kempinski.com", "booking_method_ar": "الحجز عبر الفندق أو البريد الإلكتروني", "website": "https://www.kempinski.com/en/nile-hotel", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Osmanly+Restaurant+Kempinski+Cairo", "map_url": "https://maps.google.com/maps?cid=6471557006648838520", "nile_view": true}, {"id": "luliveto-fairmont", "name_en": "L'ULIVETO", "name_ar": "لوليفيتو — فيرمونت نايل سيتي", "city": "Cairo", "area_en": "Ramlet Beaulac (Nile Corniche)", "area_ar": "رملة بولاق (كورنيش النيل)", "type": "restaurant", "inside_hotel": true, "hotel_en": "Fairmont Nile City", "hotel_ar": "فندق فيرمونت نايل سيتي", "tripadvisor_pick": true, "cuisine_en": "Italian & Mediterranean", "cuisine_ar": "إيطالي ومتوسطي", "rating": 4.5, "reviews_count": 204, "price_range": "EGP 2,000+", "hours": "06:00–23:00", "phone": "+20 12 02088781", "booking_method_en": "Phone or Fairmont dining page", "booking_method_ar": "الحجز بالهاتف أو عبر صفحة مطاعم فيرمونت", "website": "https://www.fairmont.com/nile-city-cairo/dining/l-uliveto/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=L+Uliveto+Fairmont+Nile+City+Cairo", "map_url": "https://maps.google.com/maps?cid=13018266291823150384", "nile_view": true}, {"id": "garden-promenade-marriott", "name_en": "Garden Promenade Café", "name_ar": "جاردن بروميناد كافيه — ماريوت القاهرة", "city": "Cairo", "area_en": "Zamalek", "area_ar": "الزمالك", "type": "cafe", "inside_hotel": true, "hotel_en": "Cairo Marriott Hotel", "hotel_ar": "فندق ماريوت القاهرة", "tripadvisor_pick": true, "cuisine_en": "Garden Café, Pastries & International", "cuisine_ar": "كافيه حدائق، مخبوزات ومأكولات عالمية", "rating": 4.3, "reviews_count": 839, "price_range": "$$$", "hours": "Open 24 hours", "phone": "+20 2 27394631", "booking_method_en": "Walk-in or phone reservation via Cairo Marriott", "booking_method_ar": "دخول مباشر أو حجز عبر هاتف ماريوت القاهرة", "website": "https://www.marriott.com/en-us/hotels/caieg-cairo-marriott-hotel/dining/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Garden+Promenade+Cafe+Cairo+Marriott", "map_url": "https://maps.google.com/maps?cid=8093407683380782303", "nile_view": true}, {"id": "alfredo-mena-house", "name_en": "Alfredo — Marriott Mena House", "name_ar": "ألفريدو — ماريوت مينا هاوس", "city": "Giza", "area_en": "Pyramids / Al Haram", "area_ar": "الأهرامات / الهرم", "type": "restaurant", "inside_hotel": true, "hotel_en": "Marriott Mena House, Cairo", "hotel_ar": "فندق ماريوت مينا هاوس", "tripadvisor_pick": true, "cuisine_en": "Italian & Wood-Fired Pizza", "cuisine_ar": "إيطالي وبيتزا فرن حطب", "rating": 4.5, "reviews_count": 150, "price_range": "$$$", "hours": "11:00–23:00", "phone": "+20 2 33773222", "booking_method_en": "Phone reservation via Marriott Mena House", "booking_method_ar": "حجز بالهاتف عبر ماريوت مينا هاوس", "website": "https://www.marriott.com/hotels", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Alfredo+Marriott+Mena+House+Giza", "map_url": "https://maps.google.com/maps?cid=939327171470813674", "nile_view": false}, {"id": "khufus-restaurant", "name_en": "Khufu's Restaurant", "name_ar": "مطعم خوفو", "city": "Giza", "area_en": "Giza Pyramids Plateau", "area_ar": "هضبة أهرامات الجيزة", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Modern Egyptian, Direct Pyramids View", "cuisine_ar": "مصري حديث بإطلالة مباشرة على الأهرامات", "rating": 4.3, "reviews_count": 4165, "price_range": "EGP 2,000+", "hours": "09:00–16:00", "phone": "+20 10 80058888", "booking_method_en": "Advance online reservation required via khufus.com", "booking_method_ar": "يتطلب حجزاً مسبقاً عبر الموقع khufus.com", "website": "https://khufus.com/khufus/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Khufu%27s+Restaurant+Giza", "map_url": "https://maps.google.com/maps?cid=4037717018046666194", "nile_view": false}, {"id": "nine-pyramids-lounge", "name_en": "9 Pyramids Lounge", "name_ar": "لاونج ٩ بيراميدز", "city": "Giza", "area_en": "Giza Pyramids Plateau", "area_ar": "هضبة أهرامات الجيزة", "type": "cafe", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Egyptian Breakfast, Mezze & Lounge", "cuisine_ar": "إفطار مصري، مقبلات ولاونج أمام الأهرامات", "rating": 4.2, "reviews_count": 3809, "price_range": "$$$", "hours": "09:00–15:30", "phone": "+20 12 12299999", "booking_method_en": "Reservations essential via phone or Facebook page", "booking_method_ar": "الحجز المسبق ضروري عبر الهاتف أو الصفحة", "website": "https://www.facebook.com/9PyramidsLounge/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=9+Pyramids+Lounge+Giza", "map_url": "https://maps.google.com/maps?cid=6023485540628994221", "nile_view": false}, {"id": "rooftop-7000", "name_en": "Rooftop 7000", "name_ar": "روفتوب 7000 — جريت بيراميد إن", "city": "Giza", "area_en": "Nazlet El-Semman, Pyramids", "area_ar": "نزلة السمان، الأهرامات", "type": "restaurant", "inside_hotel": true, "hotel_en": "Great Pyramid Inn", "hotel_ar": "فندق جريت بيراميد إن", "tripadvisor_pick": true, "cuisine_en": "Egyptian & Rooftop Sphinx View", "cuisine_ar": "مصري على الروفتوب بإطلالة أبو الهول والأهرامات", "rating": 4.4, "reviews_count": 5564, "price_range": "$$", "hours": "07:00–23:30", "phone": "+20 11 21298123", "booking_method_en": "Online at rooftop7000.com or WhatsApp/phone", "booking_method_ar": "الحجز عبر rooftop7000.com أو الهاتف", "website": "https://rooftop7000.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Rooftop+7000+Giza", "map_url": "https://maps.google.com/maps?cid=4068311724060174228", "nile_view": false}, {"id": "139-pyramids-lounge", "name_en": "139 Pyramids Lounge", "name_ar": "139 بيراميدز لاونج", "city": "Giza", "area_en": "Nazlet El-Semman, Pyramids", "area_ar": "نزلة السمان، الأهرامات", "type": "cafe", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Oriental & Egyptian Rooftop Lounge", "cuisine_ar": "شرقي ومصري بإطلالة بانورامية على الأهرامات", "rating": 4.8, "reviews_count": 4362, "price_range": "EGP 200–1,000", "hours": "07:00–01:00", "phone": "+20 10 93092222", "booking_method_en": "Website or WhatsApp/phone", "booking_method_ar": "الحجز عبر الموقع أو الواتساب/الهاتف", "website": "https://pyramidsspiritualgate.com/139pyramidslounge/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=139+Pyramids+Lounge+Giza", "map_url": "https://maps.google.com/maps?cid=1004956189763234960", "nile_view": false}, {"id": "zeeyara-pyramids-elite", "name_en": "Zeeyara Pyramids Elite", "name_ar": "زيارة بيراميدز إيليت", "city": "Giza", "area_en": "Kafr Nassar, Pyramids", "area_ar": "كفر نصار، الأهرامات", "type": "restaurant", "inside_hotel": true, "hotel_en": "Elite Pyramids Hotel", "hotel_ar": "فندق إيليت بيراميدز", "tripadvisor_pick": true, "cuisine_en": "Elevated Egyptian Fine Dining", "cuisine_ar": "مطبخ مصري فاخر بإطلالة الأهرامات", "rating": 4.5, "reviews_count": 707, "price_range": "EGP 600–1,600", "hours": "06:30–00:00", "phone": "+20 10 22338401", "booking_method_en": "Reservations required via phone/WhatsApp", "booking_method_ar": "يتطلب حجزاً عبر الهاتف أو الواتساب", "website": "https://www.ashranda.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Zeeyara+Pyramids+Giza", "map_url": "https://maps.google.com/maps?cid=608204748725312785", "nile_view": false}, {"id": "andrea-mariouteya", "name_en": "Andrea El Mariouteya New Giza", "name_ar": "أندريا المريوطية — نيو جيزة", "city": "Giza", "area_en": "New Giza / 6th of October", "area_ar": "نيو جيزة / ٦ أكتوبر", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Egyptian BBQ, Grilled Chicken & Mezze", "cuisine_ar": "مشويات مصرية، فراخ مشوية ومقبلات", "rating": 4.2, "reviews_count": 6186, "price_range": "EGP 600–1,400", "hours": "12:00–23:00 (Thu 12:00–14:00)", "phone": "+20 10 03531000", "booking_method_en": "Website or phone reservation recommended", "booking_method_ar": "يفضل الحجز عبر الموقع أو الهاتف", "website": "http://www.andreamariouteya.com/", "tripadvisor_url": "https://www.tripadvisor.com/Restaurant_Review-g294202-d1194635-Reviews-Andrea_Mariouteya-Giza_Giza_Governorate.html", "map_url": "https://maps.google.com/maps?cid=5052419225158885587", "nile_view": false}, {"id": "em-sherif-park-st", "name_en": "Em Sherif Cafe Park St.", "name_ar": "أم شريف كافيه — بارك ستريت", "city": "Giza", "area_en": "Sheikh Zayed (Park St.)", "area_ar": "الشيخ زايد (بارك ستريت)", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Upscale Lebanese Dining & Café", "cuisine_ar": "مطبخ لبناني راقٍ وكافيه", "rating": 4.5, "reviews_count": 1308, "price_range": "$$$", "hours": "12:00–01:00", "phone": "+20 12 22355430", "booking_method_en": "Website or phone reservation", "booking_method_ar": "الحجز عبر الموقع أو الهاتف", "website": "https://emsherif-cafe.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Em+Sherif+Cafe+Sheikh+Zayed+Giza", "map_url": "https://maps.google.com/maps?cid=6911768618704113083", "nile_view": false}, {"id": "crimson-zamalek", "name_en": "Crimson Bar & Grill", "name_ar": "كريمسون بار آند جريل", "city": "Cairo", "area_en": "Zamalek", "area_ar": "الزمالك", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Steakhouse, International & Nile Rooftop", "cuisine_ar": "ستيك هاوس وعالمي على روفتوب النيل", "rating": 4.4, "reviews_count": 4554, "price_range": "$$$", "hours": "08:00–02:00", "phone": "+20 12 75055555", "booking_method_en": "Reservations required via crimsoncairo.com or phone", "booking_method_ar": "يتطلب حجزاً عبر الموقع أو الهاتف", "website": "http://www.crimsoncairo.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Crimson+Bar+and+Grill+Cairo", "map_url": "https://maps.google.com/maps?cid=1132265426548463568", "nile_view": true}, {"id": "pier88-zamalek", "name_en": "Pier88 Nile River", "name_ar": "بيير 88 على النيل", "city": "Cairo", "area_en": "Zamalek", "area_ar": "الزمالك", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Fine Italian & Nile River Dining", "cuisine_ar": "إيطالي فاخر مباشرة على النيل", "rating": 4.4, "reviews_count": 2790, "price_range": "EGP 2,000+", "hours": "13:00–01:00 (Fri/Sat from 10:00)", "phone": "+20 10 80888840", "booking_method_en": "Reservations required via pier88group.com or phone", "booking_method_ar": "يتطلب حجزاً مسبقاً عبر الموقع أو الهاتف", "website": "http://pier88group.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Pier+88+Nile+River+Cairo", "map_url": "https://maps.google.com/maps?cid=1655341128557573970", "nile_view": true}, {"id": "zooba-zamalek", "name_en": "Zööba", "name_ar": "زوبا", "city": "Cairo", "area_en": "Zamalek", "area_ar": "الزمالك", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Modern Egyptian Street Food", "cuisine_ar": "أكل شوارع مصري بلمسة عصرية", "rating": 4.3, "reviews_count": 7103, "price_range": "EGP 200–400", "hours": "08:00–23:59", "phone": null, "booking_method_en": "Walk-in / no reservations (online menu at zoobaeats.com)", "booking_method_ar": "دخول مباشر بدون حجز مسبق", "website": "https://www.zoobaeats.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Zooba+Zamalek+Cairo", "map_url": "https://maps.google.com/maps?cid=7498062221118471334", "nile_view": false}, {"id": "abou-el-sid-zamalek", "name_en": "Abou El Sid Restaurant", "name_ar": "أبو السيد", "city": "Cairo", "area_en": "Zamalek", "area_ar": "الزمالك", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Classic Egyptian Cuisine", "cuisine_ar": "مطبخ مصري كلاسيكي", "rating": 3.8, "reviews_count": 7582, "price_range": "EGP 400–1,600", "hours": "13:00–01:00", "phone": "+20 2 27359640", "booking_method_en": "Phone or abouelsid.com reservation recommended", "booking_method_ar": "يفضل الحجز via الهاتف أو الموقع", "website": "http://www.abouelsid.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Abou+El+Sid+Zamalek+Cairo", "map_url": "https://maps.google.com/maps?cid=2714039524833916229", "nile_view": false}, {"id": "le-pacha-1901", "name_en": "Le Pacha 1901", "name_ar": "الباشا 1901", "city": "Cairo", "area_en": "Zamalek", "area_ar": "الزمالك", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Floating Multi-Cuisine Nile Boat", "cuisine_ar": "مركب عائم يضم عدة مطاعم على النيل", "rating": 4.3, "reviews_count": 7369, "price_range": "$$$", "hours": "09:00–02:00", "phone": "+20 2 27356730", "booking_method_en": "Website lepacha.com or phone reservation", "booking_method_ar": "الحجز عبر lepacha.com أو الهاتف", "website": "http://www.lepacha.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Le+Pacha+1901+Cairo", "map_url": "https://maps.google.com/maps?cid=16952848551415221464", "nile_view": true}, {"id": "antique-khana-zamalek", "name_en": "Antique Khana", "name_ar": "أنتيك خانة", "city": "Cairo", "area_en": "Zamalek", "area_ar": "الزمالك", "type": "cafe", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Vintage Café, Coffee & Comfort Food", "cuisine_ar": "كافيه كلاسيكي بتحف فنية وقهوة", "rating": 4.4, "reviews_count": 1266, "price_range": "EGP 200–400", "hours": "10:00–00:00", "phone": "+20 12 22168458", "booking_method_en": "Phone reservation or walk-in", "booking_method_ar": "حجز بالهاتف أو دخول مباشر", "website": "https://www.facebook.com/antiquekhana/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Antique+Khana+Zamalek+Cairo", "map_url": "https://maps.google.com/maps?cid=1342687246429377582", "nile_view": false}, {"id": "naguib-mahfouz-cafe", "name_en": "Khan El Khalili Restaurant & Naguib Mahfouz Cafe", "name_ar": "مطعم ومقهى نجيب محفوظ — خان الخليلي", "city": "Cairo", "area_en": "Khan El Khalili (Islamic Cairo)", "area_ar": "خان الخليلي (القاهرة التاريخية)", "type": "cafe", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Historic Egyptian Café & Oriental Dining (Oberoi)", "cuisine_ar": "مقهى ومطعم شرقي تاريخي (إدارة أوبروي)", "rating": 4.2, "reviews_count": 5101, "price_range": "$$$", "hours": "10:00–00:00", "phone": "+20 2 25903788", "booking_method_en": "Phone reservation recommended", "booking_method_ar": "يفضل الحجز المسبق عبر الهاتف", "website": "http://w.facebook.com/KhanElKhaliliRestaurantAndCafe/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Naguib+Mahfouz+Cafe+Cairo", "map_url": "https://maps.google.com/maps?cid=256378926670757763", "nile_view": false}, {"id": "el-fishawy-cafe", "name_en": "El Fishawy Cafe", "name_ar": "مقهى الفيشاوي", "city": "Cairo", "area_en": "Khan El Khalili", "area_ar": "خان الخليلي", "type": "cafe", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Historic 1771 Coffeehouse, Mint Tea & Shisha", "cuisine_ar": "أقدم مقاهي القاهرة منذ 1771، شاي بالنعناع وقهوة", "rating": 3.8, "reviews_count": 6352, "price_range": "EGP 1–400", "hours": "12:30–01:00", "phone": "+20 10 99555417", "booking_method_en": "Walk-in seating (phone available for inquiries)", "booking_method_ar": "دخول مباشر (الهاتف للاستفسار)", "website": null, "tripadvisor_url": "https://www.tripadvisor.com/Search?q=El+Fishawy+Cafe+Cairo", "map_url": "https://maps.google.com/maps?cid=12664704149983824337", "nile_view": false}, {"id": "koshary-abou-tarek", "name_en": "Koshary Abou Tarek", "name_ar": "كشري أبو طارق", "city": "Cairo", "area_en": "Downtown Cairo", "area_ar": "وسط البلد", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Iconic Egyptian Koshary", "cuisine_ar": "أشهر مطعم كشري مصري في وسط البلد", "rating": 4.3, "reviews_count": 45322, "price_range": "EGP 1–200", "hours": "07:00–01:00", "phone": "+20 2 25775935", "booking_method_en": "Walk-in fast service or koshary-aboutarek.com", "booking_method_ar": "دخول مباشر سريع أو عبر الموقع", "website": "http://www.koshary-aboutarek.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Koshary+Abou+Tarek+Cairo", "map_url": "https://maps.google.com/maps?cid=4382149306164785495", "nile_view": false}, {"id": "felfela-downtown", "name_en": "Felfela Downtown", "name_ar": "فلفلة — وسط البلد", "city": "Cairo", "area_en": "Downtown Cairo", "area_ar": "وسط البلد", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Traditional Egyptian Since 1959", "cuisine_ar": "مأكولات مصرية تقليدية منذ 1959", "rating": 3.6, "reviews_count": 2166, "price_range": "EGP 200–1,200", "hours": "10:00–00:00", "phone": "+20 2 23900784", "booking_method_en": "Walk-in or phone / info@felfelaegypt.com", "booking_method_ar": "دخول مباشر أو الحجز بالهاتف", "website": null, "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Felfela+Cairo", "map_url": "https://maps.google.com/maps?cid=3831742861559350410", "nile_view": false}, {"id": "sabaya-semiramis", "name_en": "Sabaya by the Nile", "name_ar": "صبايا على النيل — سميراميس", "city": "Cairo", "area_en": "Downtown (Nile Corniche)", "area_ar": "وسط البلد (كورنيش النيل)", "type": "restaurant", "inside_hotel": true, "hotel_en": "InterContinental Cairo Semiramis", "hotel_ar": "فندق إنتركونتيننتال القاهرة سميراميس", "tripadvisor_pick": false, "cuisine_en": "Lebanese & Grills", "cuisine_ar": "لبناني ومشويات", "rating": 4.4, "reviews_count": 728, "price_range": "$$$", "hours": "12:00–00:00", "phone": "+20 2 27988000", "booking_method_en": "Phone reservation recommended", "booking_method_ar": "يفضل الحجز المسبق بالهاتف", "website": "https://www.ihg.com/intercontinental/hotels/gb/en/cairo/croha/hoteldetail/dining", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Sabaya+Semiramis+Cairo", "map_url": "https://maps.google.com/maps?cid=16550224764991671713", "nile_view": true}, {"id": "rooftop-kempinski", "name_en": "The Rooftop Kempinski", "name_ar": "ذا روفتوب — كمبينسكي النيل", "city": "Cairo", "area_en": "Garden City", "area_ar": "جاردن سيتي", "type": "cafe", "inside_hotel": true, "hotel_en": "Kempinski Nile Hotel Garden City", "hotel_ar": "فندق كمبينسكي النيل جاردن سيتي", "tripadvisor_pick": false, "cuisine_en": "Rooftop Lounge, Cocktails & Light Bites", "cuisine_ar": "لاونج روفتوب، مشروبات ومأكولات خفيفة", "rating": 4.4, "reviews_count": 215, "price_range": "$$$", "hours": "09:00–02:00", "phone": "+20 2 27980000", "booking_method_en": "Reservations required via Kempinski website or phone", "booking_method_ar": "يتطلب الحجز المسبق عبر موقع الفندق أو الهاتف", "website": "https://www.kempinski.com/en/nile-hotel/restaurants-bars/the-rooftop", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=The+Rooftop+Kempinski+Cairo", "map_url": "https://maps.google.com/maps?cid=17726083963784160451", "nile_view": true}, {"id": "ristorante-tuscany-marriott", "name_en": "Ristorante Tuscany", "name_ar": "مطعم توسكانى — ماريوت القاهرة", "city": "Cairo", "area_en": "Zamalek", "area_ar": "الزمالك", "type": "restaurant", "inside_hotel": true, "hotel_en": "Cairo Marriott Hotel", "hotel_ar": "فندق ماريوت القاهرة", "tripadvisor_pick": false, "cuisine_en": "Classic Italian", "cuisine_ar": "إيطالي كلاسيكي", "rating": 4.3, "reviews_count": 132, "price_range": "$$$", "hours": "18:00–00:00", "phone": "+20 2 27283000", "booking_method_en": "Cairo Marriott dining reservation", "booking_method_ar": "حجز عبر مطاعم ماريوت القاهرة", "website": "https://www.marriott.com/en-us/hotels/caieg-cairo-marriott-hotel/dining/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Ristorante+Tuscany+Cairo+Marriott", "map_url": "https://www.google.com/maps/search/?api=1&query=Ristorante+Tuscany+Cairo+Marriott", "nile_view": false}, {"id": "pyramids-cave-lounge", "name_en": "Pyramids Cave Lounge", "name_ar": "بيراميدز كيف لاونج", "city": "Giza", "area_en": "Nazlet El-Semman, Pyramids", "area_ar": "نزلة السمان، الأهرامات", "type": "cafe", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": false, "cuisine_en": "Rooftop Café & Egyptian Grills", "cuisine_ar": "كافيه ومطعم روفتوب أمام مدخل الأهرامات", "rating": 4.7, "reviews_count": 852, "price_range": "EGP 400–600", "hours": "07:30–23:30", "phone": "+20 11 25573666", "booking_method_en": "Phone or WhatsApp reservation", "booking_method_ar": "الحجز عبر الهاتف أو الواتساب", "website": "http://www.egyptiansandforhospitalty.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Pyramids+Cave+Lounge+Giza", "map_url": "https://maps.google.com/maps?cid=12295602244967711279", "nile_view": false}, {"id": "sahara-lounge-giza", "name_en": "Sahara Lounge", "name_ar": "صحارى لاونج — فندق صحارى بيراميدز إن", "city": "Giza", "area_en": "Al Haram (Sound & Light Gate)", "area_ar": "الهرم (أمام بوابة الصوت والضوء)", "type": "cafe", "inside_hotel": true, "hotel_en": "Sahara Pyramids Inn", "hotel_ar": "فندق صحارى بيراميدز إن", "tripadvisor_pick": false, "cuisine_en": "Egyptian & Sunset Rooftop", "cuisine_ar": "مأكولات مصرية وجلسات غروب أمام الأهرامات", "rating": 4.7, "reviews_count": 1282, "price_range": "EGP 200–1,000", "hours": "09:00–00:00", "phone": "+20 11 13946743", "booking_method_en": "WhatsApp/phone reservation for front-row tables", "booking_method_ar": "حجز عبر الواتساب أو الهاتف لطاولات الصف الأول", "website": "http://www.saharapyramidsinn.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Sahara+Lounge+Giza", "map_url": "https://maps.google.com/maps?cid=12453920363561612057", "nile_view": false}, {"id": "tree-lounge-pyramids", "name_en": "Tree Lounge Pyramids Branch", "name_ar": "تري لاونج — فرع الأهرامات", "city": "Giza", "area_en": "Al Haram (Sound & Light Gate)", "area_ar": "الهرم (أمام الصوت والضوء)", "type": "cafe", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": false, "cuisine_en": "Rooftop Café & International", "cuisine_ar": "كافيه روفتوب ومأكولات متنوعة", "rating": 4.3, "reviews_count": 1025, "price_range": "$$", "hours": "07:00–23:59", "phone": "+20 10 25579192", "booking_method_en": "Phone or Facebook page", "booking_method_ar": "الحجز عبر الهاتف أو صفحة فيسبوك", "website": "http://www.facebook.com/Tree.Lounge1", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Tree+Lounge+Pyramids+Giza", "map_url": "https://maps.google.com/maps?cid=16381839859096652333", "nile_view": false}, {"id": "odoriko-arkan", "name_en": "Odoriko", "name_ar": "أودوريكو — أركان بلازا", "city": "Giza", "area_en": "Sheikh Zayed (Arkan Plaza)", "area_ar": "الشيخ زايد (أركان بلازا)", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": false, "cuisine_en": "Japanese & Asian Fusion", "cuisine_ar": "ياباني وآسيوي فيوجن", "rating": 4.6, "reviews_count": 1092, "price_range": "$$$", "hours": "09:00–00:00", "phone": null, "booking_method_en": "Walk-in or on-site reservation at Arkan Plaza", "booking_method_ar": "دخول مباشر أو حجز من أركان بلازا", "website": null, "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Odoriko+Arkan+Plaza+Giza", "map_url": "https://maps.google.com/maps?cid=8189018093911179116", "nile_view": false}, {"id": "sapporo-dokki", "name_en": "Sapporo Japanese Restaurant", "name_ar": "مطعم سابورو الياباني", "city": "Giza", "area_en": "Dokki (Galae Square)", "area_ar": "الدقي (ميدان الجلاء)", "type": "restaurant", "inside_hotel": true, "hotel_en": "Sheraton Cairo Hotel & Casino", "hotel_ar": "فندق شيراتون القاهرة", "tripadvisor_pick": false, "cuisine_en": "Japanese & Teppanyaki", "cuisine_ar": "مطبخ ياباني وتيبانياكي", "rating": 4.8, "reviews_count": 1116, "price_range": "$$$", "hours": "17:00–00:00 (Fri from 15:00)", "phone": "+20 10 22216883", "booking_method_en": "Phone reservation recommended", "booking_method_ar": "يفضل الحجز المسبق بالهاتف", "website": null, "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Sapporo+Japanese+Restaurant+Giza+Cairo", "map_url": "https://www.google.com/maps/search/?api=1&query=Sapporo+Japanese+Restaurant+Galae+Square+Dokki", "nile_view": false}, {"id": "lavender-zamalek", "name_en": "Lavender Restaurant & Lounge", "name_ar": "لافندر ريستورانت آند لاونج", "city": "Cairo", "area_en": "Zamalek", "area_ar": "الزمالك", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": false, "cuisine_en": "International & Nile View", "cuisine_ar": "مطبخ عالمي بإطلالة نيلية", "rating": 4.7, "reviews_count": 2291, "price_range": "EGP 400–1,600", "hours": "09:00–01:30", "phone": "+20 10 29476926", "booking_method_en": "Phone/WhatsApp or lavender-restaurants.com", "booking_method_ar": "الحجز بالهاتف أو عبر الموقع", "website": "https://lavender-restaurants.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Lavender+Restaurant+Zamalek+Cairo", "map_url": "https://maps.google.com/maps?cid=4367158886601448626", "nile_view": false}, {"id": "os-pasta-zamalek", "name_en": "O's Pasta", "name_ar": "أوز باستا", "city": "Cairo", "area_en": "Zamalek", "area_ar": "الزمالك", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": false, "cuisine_en": "Artisanal Italian Pasta", "cuisine_ar": "باستا إيطالية طازجة", "rating": 4.4, "reviews_count": 3123, "price_range": "EGP 400–600", "hours": "12:00–01:00", "phone": "+20 10 04155756", "booking_method_en": "Phone or ospasta.com reservation recommended", "booking_method_ar": "يفضل الحجز بالهاتف أو عبر ospasta.com", "website": "http://www.ospasta.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=O%27s+Pasta+Zamalek+Cairo", "map_url": "https://maps.google.com/maps?cid=4545408887032488090", "nile_view": false}, {"id": "tree-trunk-heliopolis", "name_en": "Tree Trunk", "name_ar": "تري ترانك — الكوربة", "city": "Cairo", "area_en": "Korba, Heliopolis", "area_ar": "الكوربة، مصر الجديدة", "type": "cafe", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": false, "cuisine_en": "Bohemian Bistro, Coffee & Brunch", "cuisine_ar": "بيسترو وكافيه بوهيمي", "rating": 4.7, "reviews_count": 13187, "price_range": "EGP 200–1,200", "hours": "10:00–00:00", "phone": "+20 11 53466893", "booking_method_en": "Phone or WhatsApp reservation", "booking_method_ar": "حجز بالهاتف أو الواتساب", "website": "https://www.facebook.com/treetrunkbistro/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Tree+Trunk+Heliopolis+Cairo", "map_url": "https://maps.google.com/maps?cid=12127674762349381821", "nile_view": false}, {"id": "bouchee-heliopolis", "name_en": "Bouchée", "name_ar": "بوشيه — الكوربة", "city": "Cairo", "area_en": "Korba, Heliopolis", "area_ar": "الكوربة، مصر الجديدة", "type": "cafe", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": false, "cuisine_en": "French Bakery, Pastries & Specialty Coffee", "cuisine_ar": "مخبوزات فرنسية وقهوة مختصة", "rating": 4.7, "reviews_count": 2534, "price_range": "$$", "hours": "07:00–01:00", "phone": "+20 10 94722271", "booking_method_en": "Walk-in or phone / bouchee.co", "booking_method_ar": "دخول مباشر أو عبر الموقع bouchee.co", "website": "https://bouchee.co/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Bouchee+Heliopolis+Cairo", "map_url": "https://maps.google.com/maps?cid=11763415133294584026", "nile_view": false}, {"id": "bab-el-sharq-ritz", "name_en": "Bab El-Sharq", "name_ar": "باب الشرق — النيل ريتز كارلتون", "city": "Cairo", "area_en": "Qasr El Nil (Nile Corniche)", "area_ar": "قصر النيل (كورنيش النيل)", "type": "restaurant", "inside_hotel": true, "hotel_en": "The Nile Ritz-Carlton, Cairo", "hotel_ar": "فندق النيل ريتز كارلتون", "tripadvisor_pick": true, "nile_view": true, "cuisine_en": "Middle Eastern / Oriental", "cuisine_ar": "شرقي ومصري", "rating": 4.3, "reviews_count": 881, "price_range": "1,200–2,800 EGP", "hours": "5:00 PM – 1:30 AM", "phone": "+201277233582", "booking_method_en": "Phone / Hotel Concierge", "booking_method_ar": "حجز هاتفي أو عبر الكونسييرج", "website": "https://www.ritzcarlton.com", "tripadvisor_url": "https://www.tripadvisor.com", "map_url": "https://maps.google.com/?q=Bab+El-Sharq+Cairo"}, {"id": "kebabgy-sofitel", "name_en": "Kebabgy — Sofitel El Gezirah", "name_ar": "كبابجي — سوفيتل الجزيرة", "city": "Cairo", "area_en": "Zamalek (Nile Terrace)", "area_ar": "الزمالك (تراس النيل)", "type": "restaurant", "inside_hotel": true, "hotel_en": "Sofitel Cairo Nile El Gezirah", "hotel_ar": "سوفيتل القاهرة النيل الجزيرة", "tripadvisor_pick": true, "nile_view": true, "cuisine_en": "Egyptian Grill & Nile Terrace", "cuisine_ar": "مشويات مصرية على النيل", "rating": 4.5, "reviews_count": 1200, "price_range": "1,000–2,400 EGP", "hours": "1:00 PM – 1:00 AM", "phone": "+20227373737", "booking_method_en": "Hotel Concierge / Walk-in", "booking_method_ar": "حجز عبر الفندق", "website": "https://www.sofitel-cairo-nile-elgezirah.com", "tripadvisor_url": "https://www.tripadvisor.com", "map_url": "https://maps.google.com/?q=Kebabgy+Sofitel+Cairo"}, {"id": "upper-deck-corniche", "name_en": "Upper Deck Lounge", "name_ar": "أبر ديك لاونج — كورنيش النيل", "city": "Cairo", "area_en": "Garden City (1089 Nile Corniche)", "area_ar": "جاردن سيتي (1089 كورنيش النيل)", "type": "cafe", "inside_hotel": true, "hotel_en": "Four Seasons Nile Plaza", "hotel_ar": "فور سيزونز نايل بلازا", "tripadvisor_pick": false, "nile_view": true, "cuisine_en": "Lounge & International", "cuisine_ar": "لاونج ومشروبات عالمية", "rating": 4.3, "reviews_count": 196, "price_range": "800–2,000 EGP", "hours": "4:00 PM – 1:00 AM", "phone": "+20227917027", "booking_method_en": "Phone Reservation", "booking_method_ar": "حجز هاتفي", "website": "https://www.fourseasons.com/cairo/", "tripadvisor_url": "", "map_url": "https://maps.google.com/?q=Upper+Deck+Lounge+Cairo"}, {"id": "nile-view-zamalek", "name_en": "Nile View — Zamalek", "name_ar": "نايل فيو — الزمالك", "city": "Cairo", "area_en": "El Gabalaya St, Zamalek", "area_ar": "شارع الجبلاية، الزمالك", "type": "cafe", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": false, "nile_view": true, "cuisine_en": "Café & Nile Lounge", "cuisine_ar": "كافيه وإطلالة نيلية", "rating": 4.2, "reviews_count": 36, "price_range": "350–900 EGP", "hours": "10:00 AM – 2:00 AM", "phone": "+201211169711", "booking_method_en": "Walk-in / Phone", "booking_method_ar": "دخول مباشر أو هاتف", "website": "", "tripadvisor_url": "", "map_url": "https://maps.google.com/?q=Nile+View+Zamalek+Cairo"}, {"id": "sachi-heliopolis", "name_en": "SACHI Heliopolis", "name_ar": "ساتشي — مصر الجديدة", "city": "Cairo", "area_en": "3 Cleopatra St, Heliopolis", "area_ar": "3 شارع كليوباترا، مصر الجديدة", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "nile_view": false, "cuisine_en": "Mediterranean & Asian Fusion", "cuisine_ar": "متوسطي وآسيوي راقٍ", "rating": 4.6, "reviews_count": 1839, "price_range": "1,400–3,000 EGP", "hours": "2:00 PM – 1:00 AM", "phone": "+201280902028", "booking_method_en": "Advance Phone Booking", "booking_method_ar": "حجز مسبق بالهاتف", "website": "", "tripadvisor_url": "https://www.tripadvisor.com", "map_url": "https://maps.google.com/?q=SACHI+Heliopolis+Cairo"}, {"id": "zeeyara-rooftop", "name_en": "Zeeyara Restaurant", "name_ar": "زيارة — روف المعز", "city": "Cairo", "area_en": "114 El Moez St, Islamic Cairo", "area_ar": "114 شارع المعز، القاهرة الإسلامية", "type": "restaurant", "inside_hotel": true, "hotel_en": "Le Riad Hotel de Charme", "hotel_ar": "فندق لو رياض", "tripadvisor_pick": true, "nile_view": false, "cuisine_en": "Egyptian Rooftop Dining", "cuisine_ar": "مأكولات مصرية بإطلالة تاريخية", "rating": 4.5, "reviews_count": 950, "price_range": "600–1,400 EGP", "hours": "7:00 AM – 1:00 AM", "phone": "+201022338401", "booking_method_en": "Phone / Walk-in", "booking_method_ar": "هاتف أو دخول مباشر", "website": "", "tripadvisor_url": "https://www.tripadvisor.com", "map_url": "https://maps.google.com/?q=Zeeyara+Restaurant+Cairo"}];
+    let DINING_PLACES = [{"id": "zitouni-four-seasons", "name_en": "Zitouni", "name_ar": "زيتوني — فورسيزونز نايل بلازا", "city": "Cairo", "area_en": "Garden City (Nile Corniche)", "area_ar": "جاردن سيتي (كورنيش النيل)", "type": "restaurant", "inside_hotel": true, "hotel_en": "Four Seasons Hotel Cairo at Nile Plaza", "hotel_ar": "فندق فورسيزونز نايل بلازا", "tripadvisor_pick": true, "cuisine_en": "Traditional Egyptian, Nile View", "cuisine_ar": "مصري تقليدي، إطلالة على النيل", "rating": 4.6, "reviews_count": 1360, "price_range": "EGP 2,000+", "hours": "06:00–11:30, 13:00–17:00, 18:00–00:00", "phone": "+20 2 27916877", "booking_method_en": "Hotel reservation via website or phone", "booking_method_ar": "حجز مسبق عبر موقع الفندق أو الهاتف", "website": "https://www.fourseasons.com/caironp/dining/restaurants/zitouni/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Zitouni+Four+Seasons+Cairo", "map_url": "https://maps.google.com/maps?cid=16813216896265918216", "nile_view": true}, {"id": "birdcage-semiramis", "name_en": "Birdcage", "name_ar": "بيرد كيدج — إنتركونتيننتال سميراميس", "city": "Cairo", "area_en": "Downtown (Nile Corniche)", "area_ar": "وسط البلد (كورنيش النيل)", "type": "restaurant", "inside_hotel": true, "hotel_en": "InterContinental Cairo Semiramis", "hotel_ar": "فندق إنتركونتيننتال القاهرة سميراميس", "tripadvisor_pick": true, "cuisine_en": "Thai Fine Dining", "cuisine_ar": "مطبخ تايلاندي فاخر", "rating": 4.6, "reviews_count": 708, "price_range": "$$$$", "hours": "12:00–00:00", "phone": "+20 2 27988000", "booking_method_en": "Phone or InterContinental dining desk", "booking_method_ar": "الحجز عبر الهاتف أو موقع إنتركونتيننتال", "website": "https://www.ihg.com/intercontinental/hotels/gb/en/cairo/croha/hoteldetail/dining", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Birdcage+Semiramis+Cairo", "map_url": "https://maps.google.com/maps?cid=12198799758529664733", "nile_view": true}, {"id": "pane-vino-semiramis", "name_en": "Pane Vino", "name_ar": "باني فينو — إنتركونتيننتال سميراميس", "city": "Cairo", "area_en": "Downtown (Nile Corniche)", "area_ar": "وسط البلد (كورنيش النيل)", "type": "restaurant", "inside_hotel": true, "hotel_en": "InterContinental Cairo Semiramis", "hotel_ar": "فندق إنتركونتيننتال القاهرة سميراميس", "tripadvisor_pick": true, "cuisine_en": "Italian, Nile Terrace", "cuisine_ar": "إيطالي وتراس على النيل", "rating": 4.5, "reviews_count": 1194, "price_range": "$$$", "hours": "12:30–01:00", "phone": "+20 2 27988000", "booking_method_en": "Phone or InterContinental dining desk", "booking_method_ar": "الحجز عبر الهاتف أو موقع إنتركونتيننتال", "website": "https://www.ihg.com/intercontinental/hotels/gb/en/cairo/croha/hoteldetail/dining", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Pane+Vino+Cairo", "map_url": "https://maps.google.com/maps?cid=6328185941469892539", "nile_view": true}, {"id": "vivo-ritz-carlton", "name_en": "Vivo — The Nile Ritz-Carlton", "name_ar": "فيفو — النيل ريتز كارلتون", "city": "Cairo", "area_en": "Tahrir / Nile Corniche", "area_ar": "التحرير / كورنيش النيل", "type": "restaurant", "inside_hotel": true, "hotel_en": "The Nile Ritz-Carlton, Cairo", "hotel_ar": "فندق النيل ريتز كارلتون", "tripadvisor_pick": true, "cuisine_en": "Contemporary Italian, Nile View", "cuisine_ar": "إيطالي معاصر بإطلالة نيلية", "rating": 4.7, "reviews_count": 633, "price_range": "EGP 2,000+", "hours": "12:30–15:30, 18:00–00:00", "phone": "+20 12 77233582", "booking_method_en": "Ritz-Carlton website or WhatsApp/phone", "booking_method_ar": "الحجز عبر موقع الفندق أو الهاتف", "website": "https://www.ritzcarlton.com/en/hotels/middle-east/cairo/dining/vivo", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Vivo+Nile+Ritz+Carlton+Cairo", "map_url": "https://maps.google.com/maps?cid=3666497537030150315", "nile_view": true}, {"id": "osmanly-kempinski", "name_en": "Osmanly Restaurant", "name_ar": "مطعم عثمانلي — كمبينسكي النيل", "city": "Cairo", "area_en": "Garden City", "area_ar": "جاردن سيتي", "type": "restaurant", "inside_hotel": true, "hotel_en": "Kempinski Nile Hotel Garden City", "hotel_ar": "فندق كمبينسكي النيل جاردن سيتي", "tripadvisor_pick": true, "cuisine_en": "Ottoman & Turkish Fine Dining", "cuisine_ar": "مطبخ عثماني وتركي فاخر", "rating": 4.2, "reviews_count": 750, "price_range": "$$$$", "hours": "13:00–00:00", "phone": "+20 2 27980000", "booking_method_en": "Kempinski concierge / email restaurant.cairo@kempinski.com", "booking_method_ar": "الحجز عبر الفندق أو البريد الإلكتروني", "website": "https://www.kempinski.com/en/nile-hotel", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Osmanly+Restaurant+Kempinski+Cairo", "map_url": "https://maps.google.com/maps?cid=6471557006648838520", "nile_view": true}, {"id": "luliveto-fairmont", "name_en": "L'ULIVETO", "name_ar": "لوليفيتو — فيرمونت نايل سيتي", "city": "Cairo", "area_en": "Ramlet Beaulac (Nile Corniche)", "area_ar": "رملة بولاق (كورنيش النيل)", "type": "restaurant", "inside_hotel": true, "hotel_en": "Fairmont Nile City", "hotel_ar": "فندق فيرمونت نايل سيتي", "tripadvisor_pick": true, "cuisine_en": "Italian & Mediterranean", "cuisine_ar": "إيطالي ومتوسطي", "rating": 4.5, "reviews_count": 204, "price_range": "EGP 2,000+", "hours": "06:00–23:00", "phone": "+20 12 02088781", "booking_method_en": "Phone or Fairmont dining page", "booking_method_ar": "الحجز بالهاتف أو عبر صفحة مطاعم فيرمونت", "website": "https://www.fairmont.com/nile-city-cairo/dining/l-uliveto/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=L+Uliveto+Fairmont+Nile+City+Cairo", "map_url": "https://maps.google.com/maps?cid=13018266291823150384", "nile_view": true}, {"id": "garden-promenade-marriott", "name_en": "Garden Promenade Café", "name_ar": "جاردن بروميناد كافيه — ماريوت القاهرة", "city": "Cairo", "area_en": "Zamalek", "area_ar": "الزمالك", "type": "cafe", "inside_hotel": true, "hotel_en": "Cairo Marriott Hotel", "hotel_ar": "فندق ماريوت القاهرة", "tripadvisor_pick": true, "cuisine_en": "Garden Café, Pastries & International", "cuisine_ar": "كافيه حدائق، مخبوزات ومأكولات عالمية", "rating": 4.3, "reviews_count": 839, "price_range": "$$$", "hours": "Open 24 hours", "phone": "+20 2 27394631", "booking_method_en": "Walk-in or phone reservation via Cairo Marriott", "booking_method_ar": "دخول مباشر أو حجز عبر هاتف ماريوت القاهرة", "website": "https://www.marriott.com/en-us/hotels/caieg-cairo-marriott-hotel/dining/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Garden+Promenade+Cafe+Cairo+Marriott", "map_url": "https://maps.google.com/maps?cid=8093407683380782303", "nile_view": true}, {"id": "alfredo-mena-house", "name_en": "Alfredo — Marriott Mena House", "name_ar": "ألفريدو — ماريوت مينا هاوس", "city": "Giza", "area_en": "Pyramids / Al Haram", "area_ar": "الأهرامات / الهرم", "type": "restaurant", "inside_hotel": true, "hotel_en": "Marriott Mena House, Cairo", "hotel_ar": "فندق ماريوت مينا هاوس", "tripadvisor_pick": true, "cuisine_en": "Italian & Wood-Fired Pizza", "cuisine_ar": "إيطالي وبيتزا فرن حطب", "rating": 4.5, "reviews_count": 150, "price_range": "$$$", "hours": "11:00–23:00", "phone": "+20 2 33773222", "booking_method_en": "Phone reservation via Marriott Mena House", "booking_method_ar": "حجز بالهاتف عبر ماريوت مينا هاوس", "website": "https://www.marriott.com/hotels", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Alfredo+Marriott+Mena+House+Giza", "map_url": "https://maps.google.com/maps?cid=939327171470813674", "nile_view": false}, {"id": "khufus-restaurant", "name_en": "Khufu's Restaurant", "name_ar": "مطعم خوفو", "city": "Giza", "area_en": "Giza Pyramids Plateau", "area_ar": "هضبة أهرامات الجيزة", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Modern Egyptian, Direct Pyramids View", "cuisine_ar": "مصري حديث بإطلالة مباشرة على الأهرامات", "rating": 4.3, "reviews_count": 4165, "price_range": "EGP 2,000+", "hours": "09:00–16:00", "phone": "+20 10 80058888", "booking_method_en": "Advance online reservation required via khufus.com", "booking_method_ar": "يتطلب حجزاً مسبقاً عبر الموقع khufus.com", "website": "https://khufus.com/khufus/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Khufu%27s+Restaurant+Giza", "map_url": "https://maps.google.com/maps?cid=4037717018046666194", "nile_view": false}, {"id": "nine-pyramids-lounge", "name_en": "9 Pyramids Lounge", "name_ar": "لاونج ٩ بيراميدز", "city": "Giza", "area_en": "Giza Pyramids Plateau", "area_ar": "هضبة أهرامات الجيزة", "type": "cafe", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Egyptian Breakfast, Mezze & Lounge", "cuisine_ar": "إفطار مصري، مقبلات ولاونج أمام الأهرامات", "rating": 4.2, "reviews_count": 3809, "price_range": "$$$", "hours": "09:00–15:30", "phone": "+20 12 12299999", "booking_method_en": "Reservations essential via phone or Facebook page", "booking_method_ar": "الحجز المسبق ضروري عبر الهاتف أو الصفحة", "website": "https://www.facebook.com/9PyramidsLounge/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=9+Pyramids+Lounge+Giza", "map_url": "https://maps.google.com/maps?cid=6023485540628994221", "nile_view": false}, {"id": "rooftop-7000", "name_en": "Rooftop 7000", "name_ar": "روفتوب 7000 — جريت بيراميد إن", "city": "Giza", "area_en": "Nazlet El-Semman, Pyramids", "area_ar": "نزلة السمان، الأهرامات", "type": "restaurant", "inside_hotel": true, "hotel_en": "Great Pyramid Inn", "hotel_ar": "فندق جريت بيراميد إن", "tripadvisor_pick": true, "cuisine_en": "Egyptian & Rooftop Sphinx View", "cuisine_ar": "مصري على الروفتوب بإطلالة أبو الهول والأهرامات", "rating": 4.4, "reviews_count": 5564, "price_range": "$$", "hours": "07:00–23:30", "phone": "+20 11 21298123", "booking_method_en": "Online at rooftop7000.com or WhatsApp/phone", "booking_method_ar": "الحجز عبر rooftop7000.com أو الهاتف", "website": "https://rooftop7000.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Rooftop+7000+Giza", "map_url": "https://maps.google.com/maps?cid=4068311724060174228", "nile_view": false}, {"id": "139-pyramids-lounge", "name_en": "139 Pyramids Lounge", "name_ar": "139 بيراميدز لاونج", "city": "Giza", "area_en": "Nazlet El-Semman, Pyramids", "area_ar": "نزلة السمان، الأهرامات", "type": "cafe", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Oriental & Egyptian Rooftop Lounge", "cuisine_ar": "شرقي ومصري بإطلالة بانورامية على الأهرامات", "rating": 4.8, "reviews_count": 4362, "price_range": "EGP 200–1,000", "hours": "07:00–01:00", "phone": "+20 10 93092222", "booking_method_en": "Website or WhatsApp/phone", "booking_method_ar": "الحجز عبر الموقع أو الواتساب/الهاتف", "website": "https://pyramidsspiritualgate.com/139pyramidslounge/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=139+Pyramids+Lounge+Giza", "map_url": "https://maps.google.com/maps?cid=1004956189763234960", "nile_view": false}, {"id": "zeeyara-pyramids-elite", "name_en": "Zeeyara Pyramids Elite", "name_ar": "زيارة بيراميدز إيليت", "city": "Giza", "area_en": "Kafr Nassar, Pyramids", "area_ar": "كفر نصار، الأهرامات", "type": "restaurant", "inside_hotel": true, "hotel_en": "Elite Pyramids Hotel", "hotel_ar": "فندق إيليت بيراميدز", "tripadvisor_pick": true, "cuisine_en": "Elevated Egyptian Fine Dining", "cuisine_ar": "مطبخ مصري فاخر بإطلالة الأهرامات", "rating": 4.5, "reviews_count": 707, "price_range": "EGP 600–1,600", "hours": "06:30–00:00", "phone": "+20 10 22338401", "booking_method_en": "Reservations required via phone/WhatsApp", "booking_method_ar": "يتطلب حجزاً عبر الهاتف أو الواتساب", "website": "https://www.ashranda.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Zeeyara+Pyramids+Giza", "map_url": "https://maps.google.com/maps?cid=608204748725312785", "nile_view": false}, {"id": "andrea-mariouteya", "name_en": "Andrea El Mariouteya New Giza", "name_ar": "أندريا المريوطية — نيو جيزة", "city": "Giza", "area_en": "New Giza / 6th of October", "area_ar": "نيو جيزة / ٦ أكتوبر", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Egyptian BBQ, Grilled Chicken & Mezze", "cuisine_ar": "مشويات مصرية، فراخ مشوية ومقبلات", "rating": 4.2, "reviews_count": 6186, "price_range": "EGP 600–1,400", "hours": "12:00–23:00 (Thu 12:00–14:00)", "phone": "+20 10 03531000", "booking_method_en": "Website or phone reservation recommended", "booking_method_ar": "يفضل الحجز عبر الموقع أو الهاتف", "website": "http://www.andreamariouteya.com/", "tripadvisor_url": "https://www.tripadvisor.com/Restaurant_Review-g294202-d1194635-Reviews-Andrea_Mariouteya-Giza_Giza_Governorate.html", "map_url": "https://maps.google.com/maps?cid=5052419225158885587", "nile_view": false}, {"id": "em-sherif-park-st", "name_en": "Em Sherif Cafe Park St.", "name_ar": "أم شريف كافيه — بارك ستريت", "city": "Giza", "area_en": "Sheikh Zayed (Park St.)", "area_ar": "الشيخ زايد (بارك ستريت)", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Upscale Lebanese Dining & Café", "cuisine_ar": "مطبخ لبناني راقٍ وكافيه", "rating": 4.5, "reviews_count": 1308, "price_range": "$$$", "hours": "12:00–01:00", "phone": "+20 12 22355430", "booking_method_en": "Website or phone reservation", "booking_method_ar": "الحجز عبر الموقع أو الهاتف", "website": "https://emsherif-cafe.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Em+Sherif+Cafe+Sheikh+Zayed+Giza", "map_url": "https://maps.google.com/maps?cid=6911768618704113083", "nile_view": false}, {"id": "crimson-zamalek", "name_en": "Crimson Bar & Grill", "name_ar": "كريمسون بار آند جريل", "city": "Cairo", "area_en": "Zamalek", "area_ar": "الزمالك", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Steakhouse, International & Nile Rooftop", "cuisine_ar": "ستيك هاوس وعالمي على روفتوب النيل", "rating": 4.4, "reviews_count": 4554, "price_range": "$$$", "hours": "08:00–02:00", "phone": "+20 12 75055555", "booking_method_en": "Reservations required via crimsoncairo.com or phone", "booking_method_ar": "يتطلب حجزاً عبر الموقع أو الهاتف", "website": "http://www.crimsoncairo.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Crimson+Bar+and+Grill+Cairo", "map_url": "https://maps.google.com/maps?cid=1132265426548463568", "nile_view": true}, {"id": "pier88-zamalek", "name_en": "Pier88 Nile River", "name_ar": "بيير 88 على النيل", "city": "Cairo", "area_en": "Zamalek", "area_ar": "الزمالك", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Fine Italian & Nile River Dining", "cuisine_ar": "إيطالي فاخر مباشرة على النيل", "rating": 4.4, "reviews_count": 2790, "price_range": "EGP 2,000+", "hours": "13:00–01:00 (Fri/Sat from 10:00)", "phone": "+20 10 80888840", "booking_method_en": "Reservations required via pier88group.com or phone", "booking_method_ar": "يتطلب حجزاً مسبقاً عبر الموقع أو الهاتف", "website": "http://pier88group.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Pier+88+Nile+River+Cairo", "map_url": "https://maps.google.com/maps?cid=1655341128557573970", "nile_view": true}, {"id": "zooba-zamalek", "name_en": "Zööba", "name_ar": "زوبا", "city": "Cairo", "area_en": "Zamalek", "area_ar": "الزمالك", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Modern Egyptian Street Food", "cuisine_ar": "أكل شوارع مصري بلمسة عصرية", "rating": 4.3, "reviews_count": 7103, "price_range": "EGP 200–400", "hours": "08:00–23:59", "phone": null, "booking_method_en": "Walk-in / no reservations (online menu at zoobaeats.com)", "booking_method_ar": "دخول مباشر بدون حجز مسبق", "website": "https://www.zoobaeats.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Zooba+Zamalek+Cairo", "map_url": "https://maps.google.com/maps?cid=7498062221118471334", "nile_view": false}, {"id": "abou-el-sid-zamalek", "name_en": "Abou El Sid Restaurant", "name_ar": "أبو السيد", "city": "Cairo", "area_en": "Zamalek", "area_ar": "الزمالك", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Classic Egyptian Cuisine", "cuisine_ar": "مطبخ مصري كلاسيكي", "rating": 3.8, "reviews_count": 7582, "price_range": "EGP 400–1,600", "hours": "13:00–01:00", "phone": "+20 2 27359640", "booking_method_en": "Phone or abouelsid.com reservation recommended", "booking_method_ar": "يفضل الحجز via الهاتف أو الموقع", "website": "http://www.abouelsid.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Abou+El+Sid+Zamalek+Cairo", "map_url": "https://maps.google.com/maps?cid=2714039524833916229", "nile_view": false}, {"id": "le-pacha-1901", "name_en": "Le Pacha 1901", "name_ar": "الباشا 1901", "city": "Cairo", "area_en": "Zamalek", "area_ar": "الزمالك", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Floating Multi-Cuisine Nile Boat", "cuisine_ar": "مركب عائم يضم عدة مطاعم على النيل", "rating": 4.3, "reviews_count": 7369, "price_range": "$$$", "hours": "09:00–02:00", "phone": "+20 2 27356730", "booking_method_en": "Website lepacha.com or phone reservation", "booking_method_ar": "الحجز عبر lepacha.com أو الهاتف", "website": "http://www.lepacha.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Le+Pacha+1901+Cairo", "map_url": "https://maps.google.com/maps?cid=16952848551415221464", "nile_view": true}, {"id": "antique-khana-zamalek", "name_en": "Antique Khana", "name_ar": "أنتيك خانة", "city": "Cairo", "area_en": "Zamalek", "area_ar": "الزمالك", "type": "cafe", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Vintage Café, Coffee & Comfort Food", "cuisine_ar": "كافيه كلاسيكي بتحف فنية وقهوة", "rating": 4.4, "reviews_count": 1266, "price_range": "EGP 200–400", "hours": "10:00–00:00", "phone": "+20 12 22168458", "booking_method_en": "Phone reservation or walk-in", "booking_method_ar": "حجز بالهاتف أو دخول مباشر", "website": "https://www.facebook.com/antiquekhana/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Antique+Khana+Zamalek+Cairo", "map_url": "https://maps.google.com/maps?cid=1342687246429377582", "nile_view": false}, {"id": "naguib-mahfouz-cafe", "name_en": "Khan El Khalili Restaurant & Naguib Mahfouz Cafe", "name_ar": "مطعم ومقهى نجيب محفوظ — خان الخليلي", "city": "Cairo", "area_en": "Khan El Khalili (Islamic Cairo)", "area_ar": "خان الخليلي (القاهرة التاريخية)", "type": "cafe", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Historic Egyptian Café & Oriental Dining (Oberoi)", "cuisine_ar": "مقهى ومطعم شرقي تاريخي (إدارة أوبروي)", "rating": 4.2, "reviews_count": 5101, "price_range": "$$$", "hours": "10:00–00:00", "phone": "+20 2 25903788", "booking_method_en": "Phone reservation recommended", "booking_method_ar": "يفضل الحجز المسبق عبر الهاتف", "website": "http://w.facebook.com/KhanElKhaliliRestaurantAndCafe/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Naguib+Mahfouz+Cafe+Cairo", "map_url": "https://maps.google.com/maps?cid=256378926670757763", "nile_view": false}, {"id": "el-fishawy-cafe", "name_en": "El Fishawy Cafe", "name_ar": "مقهى الفيشاوي", "city": "Cairo", "area_en": "Khan El Khalili", "area_ar": "خان الخليلي", "type": "cafe", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Historic 1771 Coffeehouse, Mint Tea & Shisha", "cuisine_ar": "أقدم مقاهي القاهرة منذ 1771، شاي بالنعناع وقهوة", "rating": 3.8, "reviews_count": 6352, "price_range": "EGP 1–400", "hours": "12:30–01:00", "phone": "+20 10 99555417", "booking_method_en": "Walk-in seating (phone available for inquiries)", "booking_method_ar": "دخول مباشر (الهاتف للاستفسار)", "website": null, "tripadvisor_url": "https://www.tripadvisor.com/Search?q=El+Fishawy+Cafe+Cairo", "map_url": "https://maps.google.com/maps?cid=12664704149983824337", "nile_view": false}, {"id": "koshary-abou-tarek", "name_en": "Koshary Abou Tarek", "name_ar": "كشري أبو طارق", "city": "Cairo", "area_en": "Downtown Cairo", "area_ar": "وسط البلد", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Iconic Egyptian Koshary", "cuisine_ar": "أشهر مطعم كشري مصري في وسط البلد", "rating": 4.3, "reviews_count": 45322, "price_range": "EGP 1–200", "hours": "07:00–01:00", "phone": "+20 2 25775935", "booking_method_en": "Walk-in fast service or koshary-aboutarek.com", "booking_method_ar": "دخول مباشر سريع أو عبر الموقع", "website": "http://www.koshary-aboutarek.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Koshary+Abou+Tarek+Cairo", "map_url": "https://maps.google.com/maps?cid=4382149306164785495", "nile_view": false}, {"id": "felfela-downtown", "name_en": "Felfela Downtown", "name_ar": "فلفلة — وسط البلد", "city": "Cairo", "area_en": "Downtown Cairo", "area_ar": "وسط البلد", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "cuisine_en": "Traditional Egyptian Since 1959", "cuisine_ar": "مأكولات مصرية تقليدية منذ 1959", "rating": 3.6, "reviews_count": 2166, "price_range": "EGP 200–1,200", "hours": "10:00–00:00", "phone": "+20 2 23900784", "booking_method_en": "Walk-in or phone / info@felfelaegypt.com", "booking_method_ar": "دخول مباشر أو الحجز بالهاتف", "website": null, "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Felfela+Cairo", "map_url": "https://maps.google.com/maps?cid=3831742861559350410", "nile_view": false}, {"id": "sabaya-semiramis", "name_en": "Sabaya by the Nile", "name_ar": "صبايا على النيل — سميراميس", "city": "Cairo", "area_en": "Downtown (Nile Corniche)", "area_ar": "وسط البلد (كورنيش النيل)", "type": "restaurant", "inside_hotel": true, "hotel_en": "InterContinental Cairo Semiramis", "hotel_ar": "فندق إنتركونتيننتال القاهرة سميراميس", "tripadvisor_pick": false, "cuisine_en": "Lebanese & Grills", "cuisine_ar": "لبناني ومشويات", "rating": 4.4, "reviews_count": 728, "price_range": "$$$", "hours": "12:00–00:00", "phone": "+20 2 27988000", "booking_method_en": "Phone reservation recommended", "booking_method_ar": "يفضل الحجز المسبق بالهاتف", "website": "https://www.ihg.com/intercontinental/hotels/gb/en/cairo/croha/hoteldetail/dining", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Sabaya+Semiramis+Cairo", "map_url": "https://maps.google.com/maps?cid=16550224764991671713", "nile_view": true}, {"id": "rooftop-kempinski", "name_en": "The Rooftop Kempinski", "name_ar": "ذا روفتوب — كمبينسكي النيل", "city": "Cairo", "area_en": "Garden City", "area_ar": "جاردن سيتي", "type": "cafe", "inside_hotel": true, "hotel_en": "Kempinski Nile Hotel Garden City", "hotel_ar": "فندق كمبينسكي النيل جاردن سيتي", "tripadvisor_pick": false, "cuisine_en": "Rooftop Lounge, Cocktails & Light Bites", "cuisine_ar": "لاونج روفتوب، مشروبات ومأكولات خفيفة", "rating": 4.4, "reviews_count": 215, "price_range": "$$$", "hours": "09:00–02:00", "phone": "+20 2 27980000", "booking_method_en": "Reservations required via Kempinski website or phone", "booking_method_ar": "يتطلب الحجز المسبق عبر موقع الفندق أو الهاتف", "website": "https://www.kempinski.com/en/nile-hotel/restaurants-bars/the-rooftop", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=The+Rooftop+Kempinski+Cairo", "map_url": "https://maps.google.com/maps?cid=17726083963784160451", "nile_view": true}, {"id": "ristorante-tuscany-marriott", "name_en": "Ristorante Tuscany", "name_ar": "مطعم توسكانى — ماريوت القاهرة", "city": "Cairo", "area_en": "Zamalek", "area_ar": "الزمالك", "type": "restaurant", "inside_hotel": true, "hotel_en": "Cairo Marriott Hotel", "hotel_ar": "فندق ماريوت القاهرة", "tripadvisor_pick": false, "cuisine_en": "Classic Italian", "cuisine_ar": "إيطالي كلاسيكي", "rating": 4.3, "reviews_count": 132, "price_range": "$$$", "hours": "18:00–00:00", "phone": "+20 2 27283000", "booking_method_en": "Cairo Marriott dining reservation", "booking_method_ar": "حجز عبر مطاعم ماريوت القاهرة", "website": "https://www.marriott.com/en-us/hotels/caieg-cairo-marriott-hotel/dining/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Ristorante+Tuscany+Cairo+Marriott", "map_url": "https://www.google.com/maps/search/?api=1&query=Ristorante+Tuscany+Cairo+Marriott", "nile_view": false}, {"id": "pyramids-cave-lounge", "name_en": "Pyramids Cave Lounge", "name_ar": "بيراميدز كيف لاونج", "city": "Giza", "area_en": "Nazlet El-Semman, Pyramids", "area_ar": "نزلة السمان، الأهرامات", "type": "cafe", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": false, "cuisine_en": "Rooftop Café & Egyptian Grills", "cuisine_ar": "كافيه ومطعم روفتوب أمام مدخل الأهرامات", "rating": 4.7, "reviews_count": 852, "price_range": "EGP 400–600", "hours": "07:30–23:30", "phone": "+20 11 25573666", "booking_method_en": "Phone or WhatsApp reservation", "booking_method_ar": "الحجز عبر الهاتف أو الواتساب", "website": "http://www.egyptiansandforhospitalty.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Pyramids+Cave+Lounge+Giza", "map_url": "https://maps.google.com/maps?cid=12295602244967711279", "nile_view": false}, {"id": "sahara-lounge-giza", "name_en": "Sahara Lounge", "name_ar": "صحارى لاونج — فندق صحارى بيراميدز إن", "city": "Giza", "area_en": "Al Haram (Sound & Light Gate)", "area_ar": "الهرم (أمام بوابة الصوت والضوء)", "type": "cafe", "inside_hotel": true, "hotel_en": "Sahara Pyramids Inn", "hotel_ar": "فندق صحارى بيراميدز إن", "tripadvisor_pick": false, "cuisine_en": "Egyptian & Sunset Rooftop", "cuisine_ar": "مأكولات مصرية وجلسات غروب أمام الأهرامات", "rating": 4.7, "reviews_count": 1282, "price_range": "EGP 200–1,000", "hours": "09:00–00:00", "phone": "+20 11 13946743", "booking_method_en": "WhatsApp/phone reservation for front-row tables", "booking_method_ar": "حجز عبر الواتساب أو الهاتف لطاولات الصف الأول", "website": "http://www.saharapyramidsinn.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Sahara+Lounge+Giza", "map_url": "https://maps.google.com/maps?cid=12453920363561612057", "nile_view": false}, {"id": "tree-lounge-pyramids", "name_en": "Tree Lounge Pyramids Branch", "name_ar": "تري لاونج — فرع الأهرامات", "city": "Giza", "area_en": "Al Haram (Sound & Light Gate)", "area_ar": "الهرم (أمام الصوت والضوء)", "type": "cafe", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": false, "cuisine_en": "Rooftop Café & International", "cuisine_ar": "كافيه روفتوب ومأكولات متنوعة", "rating": 4.3, "reviews_count": 1025, "price_range": "$$", "hours": "07:00–23:59", "phone": "+20 10 25579192", "booking_method_en": "Phone or Facebook page", "booking_method_ar": "الحجز عبر الهاتف أو صفحة فيسبوك", "website": "http://www.facebook.com/Tree.Lounge1", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Tree+Lounge+Pyramids+Giza", "map_url": "https://maps.google.com/maps?cid=16381839859096652333", "nile_view": false}, {"id": "odoriko-arkan", "name_en": "Odoriko", "name_ar": "أودوريكو — أركان بلازا", "city": "Giza", "area_en": "Sheikh Zayed (Arkan Plaza)", "area_ar": "الشيخ زايد (أركان بلازا)", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": false, "cuisine_en": "Japanese & Asian Fusion", "cuisine_ar": "ياباني وآسيوي فيوجن", "rating": 4.6, "reviews_count": 1092, "price_range": "$$$", "hours": "09:00–00:00", "phone": null, "booking_method_en": "Walk-in or on-site reservation at Arkan Plaza", "booking_method_ar": "دخول مباشر أو حجز من أركان بلازا", "website": null, "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Odoriko+Arkan+Plaza+Giza", "map_url": "https://maps.google.com/maps?cid=8189018093911179116", "nile_view": false}, {"id": "sapporo-dokki", "name_en": "Sapporo Japanese Restaurant", "name_ar": "مطعم سابورو الياباني", "city": "Giza", "area_en": "Dokki (Galae Square)", "area_ar": "الدقي (ميدان الجلاء)", "type": "restaurant", "inside_hotel": true, "hotel_en": "Sheraton Cairo Hotel & Casino", "hotel_ar": "فندق شيراتون القاهرة", "tripadvisor_pick": false, "cuisine_en": "Japanese & Teppanyaki", "cuisine_ar": "مطبخ ياباني وتيبانياكي", "rating": 4.8, "reviews_count": 1116, "price_range": "$$$", "hours": "17:00–00:00 (Fri from 15:00)", "phone": "+20 10 22216883", "booking_method_en": "Phone reservation recommended", "booking_method_ar": "يفضل الحجز المسبق بالهاتف", "website": null, "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Sapporo+Japanese+Restaurant+Giza+Cairo", "map_url": "https://www.google.com/maps/search/?api=1&query=Sapporo+Japanese+Restaurant+Galae+Square+Dokki", "nile_view": false}, {"id": "lavender-zamalek", "name_en": "Lavender Restaurant & Lounge", "name_ar": "لافندر ريستورانت آند لاونج", "city": "Cairo", "area_en": "Zamalek", "area_ar": "الزمالك", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": false, "cuisine_en": "International & Nile View", "cuisine_ar": "مطبخ عالمي بإطلالة نيلية", "rating": 4.7, "reviews_count": 2291, "price_range": "EGP 400–1,600", "hours": "09:00–01:30", "phone": "+20 10 29476926", "booking_method_en": "Phone/WhatsApp or lavender-restaurants.com", "booking_method_ar": "الحجز بالهاتف أو عبر الموقع", "website": "https://lavender-restaurants.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Lavender+Restaurant+Zamalek+Cairo", "map_url": "https://maps.google.com/maps?cid=4367158886601448626", "nile_view": false}, {"id": "os-pasta-zamalek", "name_en": "O's Pasta", "name_ar": "أوز باستا", "city": "Cairo", "area_en": "Zamalek", "area_ar": "الزمالك", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": false, "cuisine_en": "Artisanal Italian Pasta", "cuisine_ar": "باستا إيطالية طازجة", "rating": 4.4, "reviews_count": 3123, "price_range": "EGP 400–600", "hours": "12:00–01:00", "phone": "+20 10 04155756", "booking_method_en": "Phone or ospasta.com reservation recommended", "booking_method_ar": "يفضل الحجز بالهاتف أو عبر ospasta.com", "website": "http://www.ospasta.com/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=O%27s+Pasta+Zamalek+Cairo", "map_url": "https://maps.google.com/maps?cid=4545408887032488090", "nile_view": false}, {"id": "tree-trunk-heliopolis", "name_en": "Tree Trunk", "name_ar": "تري ترانك — الكوربة", "city": "Cairo", "area_en": "Korba, Heliopolis", "area_ar": "الكوربة، مصر الجديدة", "type": "cafe", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": false, "cuisine_en": "Bohemian Bistro, Coffee & Brunch", "cuisine_ar": "بيسترو وكافيه بوهيمي", "rating": 4.7, "reviews_count": 13187, "price_range": "EGP 200–1,200", "hours": "10:00–00:00", "phone": "+20 11 53466893", "booking_method_en": "Phone or WhatsApp reservation", "booking_method_ar": "حجز بالهاتف أو الواتساب", "website": "https://www.facebook.com/treetrunkbistro/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Tree+Trunk+Heliopolis+Cairo", "map_url": "https://maps.google.com/maps?cid=12127674762349381821", "nile_view": false}, {"id": "bouchee-heliopolis", "name_en": "Bouchée", "name_ar": "بوشيه — الكوربة", "city": "Cairo", "area_en": "Korba, Heliopolis", "area_ar": "الكوربة، مصر الجديدة", "type": "cafe", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": false, "cuisine_en": "French Bakery, Pastries & Specialty Coffee", "cuisine_ar": "مخبوزات فرنسية وقهوة مختصة", "rating": 4.7, "reviews_count": 2534, "price_range": "$$", "hours": "07:00–01:00", "phone": "+20 10 94722271", "booking_method_en": "Walk-in or phone / bouchee.co", "booking_method_ar": "دخول مباشر أو عبر الموقع bouchee.co", "website": "https://bouchee.co/", "tripadvisor_url": "https://www.tripadvisor.com/Search?q=Bouchee+Heliopolis+Cairo", "map_url": "https://maps.google.com/maps?cid=11763415133294584026", "nile_view": false}, {"id": "khufus-cairo360", "name_en": "Khufu's (MENA's 50 Best #4)", "name_ar": "خوفو — هضبة الأهرامات (Cairo360)", "city": "Giza", "area_en": "Pyramids Plateau, Nazlet El Semman", "area_ar": "هضبة الأهرامات، نزلة السمان", "type": "restaurant", "inside_hotel": false, "tripadvisor_pick": true, "nile_view": false, "cuisine_en": "Modern Egyptian Fine Dining", "cuisine_ar": "مصري فاخر أمام الأهرامات", "rating": 4.8, "reviews_count": 1450, "price_range": "1,500–3,200 EGP", "hours": "9:00 AM – 4:00 PM", "phone": "+201080058888", "booking_method_en": "Advance Reservation Required", "booking_method_ar": "حجز مسبق مطلوب", "website": "https://www.cairo360.com/ar/article/%D9%85%D8%B7%D8%A7%D8%B9%D9%85/best-restaurants-cairo-2025-2/", "tripadvisor_url": "https://www.tripadvisor.com", "map_url": "https://maps.google.com/?q=Khufu's+Restaurant+Pyramids+Giza"}, {"id": "sachi-heliopolis-cairo360", "name_en": "Sachi Heliopolis (MENA's 50 Best #27)", "name_ar": "ساتشي مصر الجديدة — قريب من الفندق", "city": "Cairo", "area_en": "Heliopolis (3 Cleopatra St — 10 min from Hotel)", "area_ar": "مصر الجديدة (3 ش كليوباترا — 10 د من الفندق)", "type": "restaurant", "inside_hotel": false, "tripadvisor_pick": true, "nile_view": false, "cuisine_en": "Asian-Mediterranean Fine Dining", "cuisine_ar": "آسيوي ومتوسطي فاخر", "rating": 4.6, "reviews_count": 1839, "price_range": "1,400–3,000 EGP", "hours": "2:00 PM – 1:00 AM", "phone": "+201280902028", "booking_method_en": "Reservation Required", "booking_method_ar": "بالحجز المسبق", "website": "https://www.cairo360.com/ar/article/%D9%85%D8%B7%D8%A7%D8%B9%D9%85/best-restaurants-cairo-2025-2/", "tripadvisor_url": "https://www.tripadvisor.com", "map_url": "https://maps.google.com/?q=Sachi+Heliopolis+Cairo"}, {"id": "sachi-giza-cairo360", "name_en": "Sachi Giza / Sheikh Zayed (MENA's 50 Best #40)", "name_ar": "ساتشي الجيزة — الشيخ زايد", "city": "Giza", "area_en": "Sheikh Zayed (Open Terrace)", "area_ar": "الشيخ زايد (تراس مفتوح)", "type": "restaurant", "inside_hotel": false, "tripadvisor_pick": true, "nile_view": false, "cuisine_en": "Contemporary Fine Dining", "cuisine_ar": "مطبخ عالمي معاصر", "rating": 4.7, "reviews_count": 920, "price_range": "1,400–3,000 EGP", "hours": "2:00 PM – 1:00 AM", "phone": "", "booking_method_en": "Reservation Required", "booking_method_ar": "بالحجز المسبق", "website": "https://www.cairo360.com/ar/article/%D9%85%D8%B7%D8%A7%D8%B9%D9%85/best-restaurants-cairo-2025-2/", "tripadvisor_url": "https://www.tripadvisor.com", "map_url": "https://maps.google.com/?q=Sachi+Park+St+Sheikh+Zayed"}, {"id": "kazoku-cairo360", "name_en": "Kazoku Egypt (MENA's 50 Best #24)", "name_ar": "كازوكو — القاهرة الجديدة (Cairo360)", "city": "Cairo", "area_en": "New Cairo (Swan Lake)", "area_ar": "القاهرة الجديدة (سوان ليك)", "type": "restaurant", "inside_hotel": false, "tripadvisor_pick": true, "nile_view": false, "cuisine_en": "Contemporary Japanese & Sushi", "cuisine_ar": "ياباني وسوشي فاخر", "rating": 4.7, "reviews_count": 1100, "price_range": "1,500–3,200 EGP", "hours": "1:00 PM – 1:00 AM", "phone": "", "booking_method_en": "Reservation Required", "booking_method_ar": "بالحجز المسبق", "website": "https://www.cairo360.com/ar/article/%D9%85%D8%B7%D8%A7%D8%B9%D9%85/best-restaurants-cairo-2025-2/", "tripadvisor_url": "https://www.tripadvisor.com", "map_url": "https://maps.google.com/?q=Kazoku+New+Cairo"}, {"id": "reif-kushiyaki-cairo360", "name_en": "Reif Kushiyaki Cairo (MENA's 50 Best #47)", "name_ar": "ريف كوشياكي — ذا ووترواي التجمع", "city": "Cairo", "area_en": "New Cairo (The Waterway)", "area_ar": "القاهرة الجديدة (ذا ووترواي)", "type": "restaurant", "inside_hotel": false, "tripadvisor_pick": true, "nile_view": false, "cuisine_en": "Japanese Grill & 18h Ramen", "cuisine_ar": "مشاوي يابانية ورامن", "rating": 4.6, "reviews_count": 640, "price_range": "1,100–2,400 EGP", "hours": "1:00 PM – 12:30 AM", "phone": "", "booking_method_en": "Reservation / Walk-in", "booking_method_ar": "حجز أو دخول مباشر", "website": "https://www.cairo360.com/ar/article/%D9%85%D8%B7%D8%A7%D8%B9%D9%85/best-restaurants-cairo-2025-2/", "tripadvisor_url": "https://www.tripadvisor.com", "map_url": "https://maps.google.com/?q=Reif+Kushiyaki+The+Waterway+New+Cairo"}, {"id": "izakaya-cairo360", "name_en": "Izakaya Cairo (MENA's 50 Best #34)", "name_ar": "إيزاكايا — الشيخ زايد (Cairo360)", "city": "Giza", "area_en": "Sheikh Zayed (Palm Hills)", "area_ar": "الشيخ زايد (بالم هيلز)", "type": "restaurant", "inside_hotel": false, "tripadvisor_pick": true, "nile_view": false, "cuisine_en": "Japanese-Peruvian Nikkei", "cuisine_ar": "ياباني لاتيني نيكي", "rating": 4.6, "reviews_count": 780, "price_range": "1,300–2,800 EGP", "hours": "2:00 PM – 1:00 AM", "phone": "", "booking_method_en": "Reservation Recommended", "booking_method_ar": "يفضل الحجز المسبق", "website": "https://www.cairo360.com/ar/article/%D9%85%D8%B7%D8%A7%D8%B9%D9%85/best-restaurants-cairo-2025-2/", "tripadvisor_url": "https://www.tripadvisor.com", "map_url": "https://maps.google.com/?q=Izakaya+Sheikh+Zayed+Cairo"}, {"id": "haty-ahmed-nada-cairo360", "name_en": "Haty Ahmed Nada (Cairo360 Pick)", "name_ar": "حاتي أحمد ندا — التجمع الأول (Cairo360)", "city": "Cairo", "area_en": "New Cairo (First Settlement, The Place Mall)", "area_ar": "القاهرة الجديدة (التجمع الأول، ذا بليس مول)", "type": "restaurant", "inside_hotel": false, "tripadvisor_pick": false, "nile_view": false, "cuisine_en": "Modern Egyptian Charcoal Grill", "cuisine_ar": "مشويات مصرية عصرية", "rating": 4.5, "reviews_count": 510, "price_range": "500–1,100 EGP", "hours": "12:00 PM – 1:00 AM", "phone": "", "booking_method_en": "Walk-in / Phone", "booking_method_ar": "دخول مباشر أو هاتف", "website": "https://www.cairo360.com/directory/restaurants/", "tripadvisor_url": "", "map_url": "https://maps.google.com/?q=Haty+Ahmed+Nada+New+Cairo"}, {"id": "kazlak-cairo360", "name_en": "Kazlak Steakhouse (Cairo360 Pick)", "name_ar": "كازلاك ستيك هاوس — ميفيدا التجمع (Cairo360)", "city": "Cairo", "area_en": "New Cairo (Boulevard Mivida, 5th Settlement)", "area_ar": "القاهرة الجديدة (بوليفارد ميفيدا، التجمع الخامس)", "type": "restaurant", "inside_hotel": false, "tripadvisor_pick": false, "nile_view": false, "cuisine_en": "Steakhouse & Fine Cuts", "cuisine_ar": "ستيك هاوس ولحوم فاخرة", "rating": 4.6, "reviews_count": 320, "price_range": "1,400–3,000 EGP", "hours": "1:00 PM – 12:30 AM", "phone": "", "booking_method_en": "Reservation Recommended", "booking_method_ar": "يفضل الحجز", "website": "https://www.cairo360.com/directory/restaurants/", "tripadvisor_url": "", "map_url": "https://maps.google.com/?q=Kazlak+Mivida+New+Cairo"}, {"id": "eleve-uptown-cairo360", "name_en": "Èlevè Restaurant (Cairo360 Pick)", "name_ar": "إيليفيه — أبتاون كايرو المقطم (Cairo360)", "city": "Cairo", "area_en": "Mokattam (Uptown Cairo, 96 Al Ahram St)", "area_ar": "المقطم (أبتاون كايرو، 96 ش الأهرام)", "type": "restaurant", "inside_hotel": false, "tripadvisor_pick": false, "nile_view": false, "cuisine_en": "Sculptural Fine Dining & Date Night", "cuisine_ar": "فاين دايننج بإطلالة مرتفعة", "rating": 4.6, "reviews_count": 280, "price_range": "1,300–2,800 EGP", "hours": "2:00 PM – 1:00 AM", "phone": "", "booking_method_en": "Reservation Required", "booking_method_ar": "بالحجز المسبق", "website": "https://www.cairo360.com/directory/restaurants/", "tripadvisor_url": "", "map_url": "https://maps.google.com/?q=Eleve+Uptown+Cairo"}, {"id": "willows-district5-cairo360", "name_en": "Willow's Restaurant (Cairo360 Pick)", "name_ar": "ويلوز — ديستريكت 5 القاهرة الجديدة", "city": "Cairo", "area_en": "New Cairo (Marakez District 5)", "area_ar": "القاهرة الجديدة (ديستريكت 5)", "type": "restaurant", "inside_hotel": false, "tripadvisor_pick": false, "nile_view": false, "cuisine_en": "Contemporary Bistro", "cuisine_ar": "بيسترو ومطبخ عالمي", "rating": 4.5, "reviews_count": 210, "price_range": "800–1,800 EGP", "hours": "10:00 AM – 12:00 AM", "phone": "", "booking_method_en": "Walk-in / Reservation", "booking_method_ar": "دخول مباشر أو حجز", "website": "https://www.cairo360.com/directory/restaurants/", "tripadvisor_url": "", "map_url": "https://maps.google.com/?q=District+5+New+Cairo"}, {"id": "osteria-newcairo-cairo360", "name_en": "Osteria (Cairo360 Pick)", "name_ar": "أوستيريا — القاهرة الجديدة (Cairo360)", "city": "Cairo", "area_en": "New Cairo (Chueifat Road)", "area_ar": "القاهرة الجديدة (طريق الشويفات)", "type": "restaurant", "inside_hotel": false, "tripadvisor_pick": false, "nile_view": false, "cuisine_en": "Italian Bistro & Pasta", "cuisine_ar": "إيطالي وباستا أصلية", "rating": 4.5, "reviews_count": 260, "price_range": "850–1,900 EGP", "hours": "1:00 PM – 12:30 AM", "phone": "", "booking_method_en": "Reservation / Walk-in", "booking_method_ar": "حجز أو دخول مباشر", "website": "https://www.cairo360.com/directory/restaurants/", "tripadvisor_url": "", "map_url": "https://maps.google.com/?q=Osteria+New+Cairo"}, {"id": "tabali-cairo360", "name_en": "Tabali Bistro (Cairo360 Pick)", "name_ar": "طبالي — مطبخ مصري عصري (Cairo360)", "city": "Cairo", "area_en": "Zamalek / New Cairo / Maadi", "area_ar": "الزمالك · القاهرة الجديدة · المعادي", "type": "restaurant", "inside_hotel": false, "tripadvisor_pick": true, "nile_view": false, "cuisine_en": "Modern Egyptian Breakfast & Tagines", "cuisine_ar": "إفطار وطواجن مصرية عصرية", "rating": 4.4, "reviews_count": 1350, "price_range": "350–800 EGP", "hours": "7:30 AM – 12:00 AM", "phone": "", "booking_method_en": "Walk-in / Phone", "booking_method_ar": "دخول مباشر", "website": "https://www.cairo360.com/ar/article/%D9%85%D8%B7%D8%A7%D8%B9%D9%85/best-restaurants-cairo-2025/", "tripadvisor_url": "https://www.tripadvisor.com", "map_url": "https://maps.google.com/?q=Tabali+Cairo"}, {"id": "bab-el-sharq-ritz", "name_en": "Bab El-Sharq", "name_ar": "باب الشرق — النيل ريتز كارلتون", "city": "Cairo", "area_en": "Qasr El Nil (Nile Corniche)", "area_ar": "قصر النيل (كورنيش النيل)", "type": "restaurant", "inside_hotel": true, "hotel_en": "The Nile Ritz-Carlton, Cairo", "hotel_ar": "فندق النيل ريتز كارلتون", "tripadvisor_pick": true, "nile_view": true, "cuisine_en": "Middle Eastern / Oriental", "cuisine_ar": "شرقي ومصري", "rating": 4.3, "reviews_count": 881, "price_range": "1,200–2,800 EGP", "hours": "5:00 PM – 1:30 AM", "phone": "+201277233582", "booking_method_en": "Phone / Hotel Concierge", "booking_method_ar": "حجز هاتفي أو عبر الكونسييرج", "website": "https://www.ritzcarlton.com", "tripadvisor_url": "https://www.tripadvisor.com", "map_url": "https://maps.google.com/?q=Bab+El-Sharq+Cairo"}, {"id": "kebabgy-sofitel", "name_en": "Kebabgy — Sofitel El Gezirah", "name_ar": "كبابجي — سوفيتل الجزيرة", "city": "Cairo", "area_en": "Zamalek (Nile Terrace)", "area_ar": "الزمالك (تراس النيل)", "type": "restaurant", "inside_hotel": true, "hotel_en": "Sofitel Cairo Nile El Gezirah", "hotel_ar": "سوفيتل القاهرة النيل الجزيرة", "tripadvisor_pick": true, "nile_view": true, "cuisine_en": "Egyptian Grill & Nile Terrace", "cuisine_ar": "مشويات مصرية على النيل", "rating": 4.5, "reviews_count": 1200, "price_range": "1,000–2,400 EGP", "hours": "1:00 PM – 1:00 AM", "phone": "+20227373737", "booking_method_en": "Hotel Concierge / Walk-in", "booking_method_ar": "حجز عبر الفندق", "website": "https://www.sofitel-cairo-nile-elgezirah.com", "tripadvisor_url": "https://www.tripadvisor.com", "map_url": "https://maps.google.com/?q=Kebabgy+Sofitel+Cairo"}, {"id": "upper-deck-corniche", "name_en": "Upper Deck Lounge", "name_ar": "أبر ديك لاونج — كورنيش النيل", "city": "Cairo", "area_en": "Garden City (1089 Nile Corniche)", "area_ar": "جاردن سيتي (1089 كورنيش النيل)", "type": "cafe", "inside_hotel": true, "hotel_en": "Four Seasons Nile Plaza", "hotel_ar": "فور سيزونز نايل بلازا", "tripadvisor_pick": false, "nile_view": true, "cuisine_en": "Lounge & International", "cuisine_ar": "لاونج ومشروبات عالمية", "rating": 4.3, "reviews_count": 196, "price_range": "800–2,000 EGP", "hours": "4:00 PM – 1:00 AM", "phone": "+20227917027", "booking_method_en": "Phone Reservation", "booking_method_ar": "حجز هاتفي", "website": "https://www.fourseasons.com/cairo/", "tripadvisor_url": "", "map_url": "https://maps.google.com/?q=Upper+Deck+Lounge+Cairo"}, {"id": "nile-view-zamalek", "name_en": "Nile View — Zamalek", "name_ar": "نايل فيو — الزمالك", "city": "Cairo", "area_en": "El Gabalaya St, Zamalek", "area_ar": "شارع الجبلاية، الزمالك", "type": "cafe", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": false, "nile_view": true, "cuisine_en": "Café & Nile Lounge", "cuisine_ar": "كافيه وإطلالة نيلية", "rating": 4.2, "reviews_count": 36, "price_range": "350–900 EGP", "hours": "10:00 AM – 2:00 AM", "phone": "+201211169711", "booking_method_en": "Walk-in / Phone", "booking_method_ar": "دخول مباشر أو هاتف", "website": "", "tripadvisor_url": "", "map_url": "https://maps.google.com/?q=Nile+View+Zamalek+Cairo"}, {"id": "sachi-heliopolis", "name_en": "SACHI Heliopolis", "name_ar": "ساتشي — مصر الجديدة", "city": "Cairo", "area_en": "3 Cleopatra St, Heliopolis", "area_ar": "3 شارع كليوباترا، مصر الجديدة", "type": "restaurant", "inside_hotel": false, "hotel_en": null, "hotel_ar": null, "tripadvisor_pick": true, "nile_view": false, "cuisine_en": "Mediterranean & Asian Fusion", "cuisine_ar": "متوسطي وآسيوي راقٍ", "rating": 4.6, "reviews_count": 1839, "price_range": "1,400–3,000 EGP", "hours": "2:00 PM – 1:00 AM", "phone": "+201280902028", "booking_method_en": "Advance Phone Booking", "booking_method_ar": "حجز مسبق بالهاتف", "website": "", "tripadvisor_url": "https://www.tripadvisor.com", "map_url": "https://maps.google.com/?q=SACHI+Heliopolis+Cairo"}, {"id": "zeeyara-rooftop", "name_en": "Zeeyara Restaurant", "name_ar": "زيارة — روف المعز", "city": "Cairo", "area_en": "114 El Moez St, Islamic Cairo", "area_ar": "114 شارع المعز، القاهرة الإسلامية", "type": "restaurant", "inside_hotel": true, "hotel_en": "Le Riad Hotel de Charme", "hotel_ar": "فندق لو رياض", "tripadvisor_pick": true, "nile_view": false, "cuisine_en": "Egyptian Rooftop Dining", "cuisine_ar": "مأكولات مصرية بإطلالة تاريخية", "rating": 4.5, "reviews_count": 950, "price_range": "600–1,400 EGP", "hours": "7:00 AM – 1:00 AM", "phone": "+201022338401", "booking_method_en": "Phone / Walk-in", "booking_method_ar": "هاتف أو دخول مباشر", "website": "", "tripadvisor_url": "https://www.tripadvisor.com", "map_url": "https://maps.google.com/?q=Zeeyara+Restaurant+Cairo"}];
 
     const TOURNAMENTS = [
       { id: 'egyptian_pl', scope: 'egyptian', name_ar: 'الدوري المصري الممتاز', name_en: 'Egyptian Premier League', url: 'https://www.filgoal.com/championships/1184' },
@@ -167,68 +196,48 @@
     ];
 
     let MATCHES = [
-      { id: 'm_epl_eg_1', t: 'egyptian_pl', status: 'result', date: '2026-12-10', time: 'FT', home_ar: 'غزل المحلة', home_en: 'Ghazl El Mahalla', away_ar: 'الأهلي', away_en: 'Al Ahly', score: '1 - 2', round_ar: 'الجولة 10', round_en: 'Round 10', channel: 'ON Time Sports' },
-      { id: 'm_epl_eg_2', t: 'egyptian_pl', status: 'result', date: '2026-12-10', time: 'FT', home_ar: 'بتروجيت', home_en: 'Suez Petrojet', away_ar: 'بيراميدز', away_en: 'Pyramids FC', score: '0 - 2', round_ar: 'الجولة 10', round_en: 'Round 10', channel: 'ON Time Sports' },
-      { id: 'm_epl_eg_3', t: 'egyptian_pl', status: 'result', date: '2026-12-10', time: 'FT', home_ar: 'أبو قير للأسمدة', home_en: 'Abou Qir Fertilizers', away_ar: 'سموحة', away_en: 'Smouha', score: '1 - 0', round_ar: 'الجولة 10', round_en: 'Round 10', channel: 'ON Time Sports' },
-      { id: 'm_epl_eg_4', t: 'egyptian_pl', status: 'result', date: '2026-12-10', time: 'FT', home_ar: 'بترول أسيوط', home_en: 'Asyut Petroleum', away_ar: 'زد إف سي', away_en: 'ZED FC', score: '0 - 2', round_ar: 'الجولة 10', round_en: 'Round 10', channel: 'ON Time Sports' },
-      { id: 'm_epl_eg_5', t: 'egyptian_pl', status: 'result', date: '2026-12-09', time: 'FT', home_ar: 'المصري', home_en: 'Al Masry', away_ar: 'الزمالك', away_en: 'Zamalek', score: '1 - 1', round_ar: 'الجولة 10', round_en: 'Round 10', channel: 'ON Time Sports' },
-      { id: 'm_epl_eg_6', t: 'egyptian_pl', status: 'result', date: '2026-12-08', time: 'FT', home_ar: 'البنك الأهلي', home_en: 'National Bank', away_ar: 'الجونة', away_en: 'El Gouna', score: '3 - 0', round_ar: 'الجولة 10', round_en: 'Round 10', channel: 'ON Time Sports' },
-      { id: 'm_epl_eg_7', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-14', time: '17:00', home_ar: 'سموحة', home_en: 'Smouha', away_ar: 'الزمالك', away_en: 'Zamalek', score: 'vs', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports' },
-      { id: 'm_epl_eg_8', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-14', time: '20:00', home_ar: 'بيراميدز', home_en: 'Pyramids FC', away_ar: 'البنك الأهلي', away_en: 'National Bank', score: 'vs', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports' },
-      { id: 'm_epl_eg_9', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-15', time: '17:00', home_ar: 'الأهلي', home_en: 'Al Ahly', away_ar: 'بترول أسيوط', away_en: 'Asyut Petroleum', score: 'vs', round_ar: 'الجولة 11 · ستاد القاهرة', round_en: 'Round 11 · Cairo Int’l Stadium', channel: 'ON Time Sports' },
-      { id: 'm_epl_eg_10', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-16', time: '20:00', home_ar: 'المصري', home_en: 'Al Masry', away_ar: 'غزل المحلة', away_en: 'Ghazl El Mahalla', score: 'vs', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports' },
-      { id: 'm_epl_eg_11', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-28', time: '20:00', home_ar: 'الزمالك', home_en: 'Zamalek', away_ar: 'بيراميدز', away_en: 'Pyramids FC', score: 'vs', round_ar: 'الجولة 13 · 30 يونيو', round_en: 'Round 13 · 30 June Stadium', channel: 'ON Time Sports' },
+      { id: 'm_epl_eg_7', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-14', time: '17:00', home_ar: 'سموحة', home_en: 'Smouha', away_ar: 'الزمالك', away_en: 'Zamalek', score: 'vs', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_epl_eg_8', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-14', time: '20:00', home_ar: 'بيراميدز', home_en: 'Pyramids FC', away_ar: 'البنك الأهلي', away_en: 'National Bank', score: 'vs', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports 2', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_epl_eg_9', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-15', time: '17:00', home_ar: 'الأهلي', home_en: 'Al Ahly', away_ar: 'بترول أسيوط', away_en: 'Asyut Petroleum', score: 'vs', round_ar: 'الجولة 11 · ستاد القاهرة', round_en: 'Round 11 · Cairo Int’l Stadium', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_epl_eg_10', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-16', time: '20:00', home_ar: 'المصري', home_en: 'Al Masry', away_ar: 'غزل المحلة', away_en: 'Ghazl El Mahalla', score: 'vs', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_epl_eg_11', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-28', time: '20:00', home_ar: 'الزمالك', home_en: 'Zamalek', away_ar: 'بيراميدز', away_en: 'Pyramids FC', score: 'vs', round_ar: 'الجولة 13 · 30 يونيو', round_en: 'Round 13 · 30 June Stadium', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
 
-      { id: 'm_cafcl_1', t: 'caf_cl', status: 'result', date: '2026-12-06', time: 'FT', home_ar: 'حوريا كوناكري', home_en: 'Horoya AC', away_ar: 'بيراميدز', away_en: 'Pyramids FC', score: '0 - 3', round_ar: 'دور المجموعات · ج2', round_en: 'Group Stage · MD2', channel: 'beIN SPORTS' },
-      { id: 'm_cafcl_2', t: 'caf_cl', status: 'upcoming', date: '2026-12-18', time: '18:00', home_ar: 'بيراميدز', home_en: 'Pyramids FC', away_ar: 'الهلال السوداني', away_en: 'Al-Hilal S.C.', score: 'vs', round_ar: 'المجموعة D · ج3', round_en: 'Group D · MD3', channel: 'beIN SPORTS' },
-      { id: 'm_cafcl_3', t: 'caf_cl', status: 'upcoming', date: '2026-12-19', time: 'TBD', home_ar: 'الزمالك', home_en: 'Zamalek', away_ar: 'يانغ أفريكانز', away_en: 'Young Africans', score: 'vs', round_ar: 'دور المجموعات · ج3', round_en: 'Group Stage · MD3', channel: 'beIN SPORTS' },
+      { id: 'm_cafcl_2', t: 'caf_cl', status: 'upcoming', date: '2026-12-18', time: '18:00', home_ar: 'بيراميدز', home_en: 'Pyramids FC', away_ar: 'الهلال السوداني', away_en: 'Al-Hilal S.C.', score: 'vs', round_ar: 'المجموعة D · ج3', round_en: 'Group D · MD3', channel: 'beIN SPORTS HD 6', commentator_ar: 'علي محمد علي (متوقع)', commentator_en: 'Ali Mohamed Ali (TBC)' },
+      { id: 'm_cafcl_3', t: 'caf_cl', status: 'upcoming', date: '2026-12-19', time: 'TBD', home_ar: 'الزمالك', home_en: 'Zamalek', away_ar: 'يانغ أفريكانز', away_en: 'Young Africans', score: 'vs', round_ar: 'دور المجموعات · ج3', round_en: 'Group Stage · MD3', channel: 'beIN SPORTS HD 6', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
 
-      { id: 'm_cafcc_1', t: 'caf_cc', status: 'result', date: '2026-12-06', time: 'FT', home_ar: 'الأهلي', home_en: 'Al Ahly', away_ar: 'أسكو دي كارا', away_en: 'ASKO de Kara', score: 'فوز (6 نقاط)', round_ar: 'صدارة المجموعة A', round_en: 'Group A Leaders (6 pts)', channel: 'beIN SPORTS' },
-      { id: 'm_cafcc_2', t: 'caf_cc', status: 'upcoming', date: '2026-12-18', time: 'TBD', home_ar: 'الأهلي', home_en: 'Al Ahly', away_ar: 'الرجاء البيضاوي', away_en: 'Raja Casablanca', score: 'vs', round_ar: 'المجموعة A · ج3', round_en: 'Group A · MD3', channel: 'beIN SPORTS' },
+      { id: 'm_cafcc_2', t: 'caf_cc', status: 'upcoming', date: '2026-12-18', time: 'TBD', home_ar: 'الأهلي', home_en: 'Al Ahly', away_ar: 'الرجاء البيضاوي', away_en: 'Raja Casablanca', score: 'vs', round_ar: 'المجموعة A · ج3', round_en: 'Group A · MD3', channel: 'beIN SPORTS HD 6', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_cafcc_3', t: 'caf_cc', status: 'upcoming', date: '2026-12-12', time: '21:00', home_ar: 'شباب بلوزداد', home_en: 'CR Belouizdad', away_ar: 'ريد أروز', away_en: 'Red Arrows', score: 'vs', round_ar: 'الكونفدرالية · ج2', round_en: 'CAF Confed · MD2', channel: 'beIN SPORTS HD 8', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
 
-      { id: 'm_epl_1', t: 'epl', status: 'upcoming', date: '2026-12-12', time: '17:00', home_ar: 'ليفربول', home_en: 'Liverpool', away_ar: 'ليدز يونايتد', away_en: 'Leeds United', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'beIN SPORTS' },
-      { id: 'm_epl_2', t: 'epl', status: 'upcoming', date: '2026-12-12', time: '17:00', home_ar: 'فولهام', home_en: 'Fulham', away_ar: 'برينتفورد', away_en: 'Brentford', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'beIN SPORTS' },
-      { id: 'm_epl_3', t: 'epl', status: 'upcoming', date: '2026-12-12', time: '19:30', home_ar: 'مانشستر سيتي', home_en: 'Manchester City', away_ar: 'تشيلسي', away_en: 'Chelsea', score: 'vs', round_ar: 'قمة الأسبوع 15', round_en: 'Matchweek 15 Clash', channel: 'beIN SPORTS 1' },
-      { id: 'm_epl_4', t: 'epl', status: 'upcoming', date: '2026-12-13', time: '16:00', home_ar: 'أرسنال', home_en: 'Arsenal', away_ar: 'بورنموث', away_en: 'Bournemouth', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'beIN SPORTS' },
-      { id: 'm_epl_5', t: 'epl', status: 'upcoming', date: '2026-12-13', time: '18:30', home_ar: 'كوفنتري سيتي', home_en: 'Coventry City', away_ar: 'أستون فيلا', away_en: 'Aston Villa', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'beIN SPORTS' },
-      { id: 'm_epl_6', t: 'epl', status: 'upcoming', date: '2026-12-13', time: '21:00', home_ar: 'كريستال بالاس', home_en: 'Crystal Palace', away_ar: 'مانشستر يونايتد', away_en: 'Manchester United', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'beIN SPORTS 1' },
-      { id: 'm_epl_7', t: 'epl', status: 'upcoming', date: '2026-12-14', time: '22:00', home_ar: 'هال سيتي', home_en: 'Hull City', away_ar: 'توتنهام', away_en: 'Tottenham', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'beIN SPORTS 1' },
+      { id: 'm_epl_1', t: 'epl', status: 'upcoming', date: '2026-12-12', time: '17:00', home_ar: 'ليفربول', home_en: 'Liverpool', away_ar: 'ليدز يونايتد', away_en: 'Leeds United', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'beIN SPORTS HD 1', commentator_ar: 'عصام الشوالي', commentator_en: 'Issam Chaouali' },
+      { id: 'm_epl_2', t: 'epl', status: 'upcoming', date: '2026-12-12', time: '17:00', home_ar: 'فولهام', home_en: 'Fulham', away_ar: 'برينتفورد', away_en: 'Brentford', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'beIN SPORTS HD 4', commentator_ar: 'أحمد عبده', commentator_en: 'Ahmed Abdo' },
+      { id: 'm_epl_2b', t: 'epl', status: 'upcoming', date: '2026-12-12', time: '17:00', home_ar: 'إيبسويتش تاون', home_en: 'Ipswich Town', away_ar: 'نيوكاسل يونايتد', away_en: 'Newcastle United', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'beIN SPORTS HD 5', commentator_ar: 'جواد بدة', commentator_en: 'Jawad Badda' },
+      { id: 'm_epl_3', t: 'epl', status: 'upcoming', date: '2026-12-12', time: '19:30', home_ar: 'مانشستر سيتي', home_en: 'Manchester City', away_ar: 'تشيلسي', away_en: 'Chelsea', score: 'vs', round_ar: 'قمة الأسبوع 15', round_en: 'Matchweek 15 Clash', channel: 'beIN SPORTS HD 1', commentator_ar: 'أحمد البلوشي', commentator_en: 'Ahmed Al-Balushi' },
+      { id: 'm_epl_4', t: 'epl', status: 'upcoming', date: '2026-12-13', time: '16:00', home_ar: 'أرسنال', home_en: 'Arsenal', away_ar: 'بورنموث', away_en: 'Bournemouth', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'beIN SPORTS HD 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_epl_5', t: 'epl', status: 'upcoming', date: '2026-12-13', time: '18:30', home_ar: 'كوفنتري سيتي', home_en: 'Coventry City', away_ar: 'أستون فيلا', away_en: 'Aston Villa', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'beIN SPORTS HD 2', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_epl_6', t: 'epl', status: 'upcoming', date: '2026-12-13', time: '21:00', home_ar: 'كريستال بالاس', home_en: 'Crystal Palace', away_ar: 'مانشستر يونايتد', away_en: 'Manchester United', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'beIN SPORTS HD 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_epl_7', t: 'epl', status: 'upcoming', date: '2026-12-14', time: '22:00', home_ar: 'هال سيتي', home_en: 'Hull City', away_ar: 'توتنهام', away_en: 'Tottenham', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'beIN SPORTS HD 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
 
-      { id: 'm_laliga_1', t: 'laliga', status: 'upcoming', date: '2026-12-11', time: '22:00', home_ar: 'إلتشي', home_en: 'Elche', away_ar: 'إشبيلية', away_en: 'Sevilla', score: 'vs', round_ar: 'الليلة · الليجا', round_en: 'Tonight · La Liga', channel: 'beIN SPORTS 3' },
-      { id: 'm_laliga_2', t: 'laliga', status: 'upcoming', date: '2026-12-12', time: '19:30', home_ar: 'مالاجا', home_en: 'Malaga', away_ar: 'برشلونة', away_en: 'Barcelona', score: 'vs', round_ar: 'السبت', round_en: 'Saturday', channel: 'beIN SPORTS 3' },
-      { id: 'm_laliga_3', t: 'laliga', status: 'upcoming', date: '2026-12-13', time: '15:00', home_ar: 'أتلتيكو مدريد', home_en: 'Atlético Madrid', away_ar: 'فالنسيا', away_en: 'Valencia', score: 'vs', round_ar: 'الأحد', round_en: 'Sunday', channel: 'beIN SPORTS 3' },
-      { id: 'm_laliga_4', t: 'laliga', status: 'upcoming', date: '2026-12-13', time: '22:00', home_ar: 'ريال مدريد', home_en: 'Real Madrid', away_ar: 'أوساسونا', away_en: 'Osasuna', score: 'vs', round_ar: 'الأحد', round_en: 'Sunday', channel: 'beIN SPORTS 3' },
-      { id: 'm_laliga_5', t: 'laliga', status: 'upcoming', date: '2026-12-14', time: '22:00', home_ar: 'إسبانيول', home_en: 'Espanyol', away_ar: 'سيلتا فيجو', away_en: 'Celta Vigo', score: 'vs', round_ar: 'الإثنين', round_en: 'Monday', channel: 'beIN SPORTS 3' },
+      { id: 'm_laliga_2', t: 'laliga', status: 'upcoming', date: '2026-12-12', time: '19:30', home_ar: 'مالاجا', home_en: 'Málaga', away_ar: 'برشلونة', away_en: 'Barcelona', score: 'vs', round_ar: 'الجولة 16 · السبت', round_en: 'MD 16 · Saturday', channel: 'beIN SPORTS HD 4', commentator_ar: 'حسن العيدروس', commentator_en: 'Hassan El-Aidarous' },
+      { id: 'm_laliga_2b', t: 'laliga', status: 'upcoming', date: '2026-12-12', time: '22:00', home_ar: 'ريال بيتيس', home_en: 'Real Betis', away_ar: 'راسينج سانتاندير', away_en: 'Racing Santander', score: 'vs', round_ar: 'الجولة 16 · السبت', round_en: 'MD 16 · Saturday', channel: 'beIN SPORTS HD 4', commentator_ar: 'أحمد فؤاد', commentator_en: 'Ahmed Fouad' },
+      { id: 'm_laliga_3', t: 'laliga', status: 'upcoming', date: '2026-12-13', time: '15:00', home_ar: 'أتلتيكو مدريد', home_en: 'Atlético Madrid', away_ar: 'فالنسيا', away_en: 'Valencia', score: 'vs', round_ar: 'الأحد', round_en: 'Sunday', channel: 'beIN SPORTS HD 3', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_laliga_4', t: 'laliga', status: 'upcoming', date: '2026-12-13', time: '22:00', home_ar: 'ريال مدريد', home_en: 'Real Madrid', away_ar: 'أوساسونا', away_en: 'Osasuna', score: 'vs', round_ar: 'الأحد', round_en: 'Sunday', channel: 'beIN SPORTS HD 3', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_laliga_5', t: 'laliga', status: 'upcoming', date: '2026-12-14', time: '22:00', home_ar: 'إسبانيول', home_en: 'Espanyol', away_ar: 'سيلتا فيجو', away_en: 'Celta Vigo', score: 'vs', round_ar: 'الإثنين', round_en: 'Monday', channel: 'beIN SPORTS HD 3', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
 
-      { id: 'm_seriea_1', t: 'seriea', status: 'upcoming', date: '2026-12-11', time: '21:45', home_ar: 'أودينيزي', home_en: 'Udinese', away_ar: 'فروسينوني', away_en: 'Frosinone', score: 'vs', round_ar: 'الأسبوع 15 · الليلة', round_en: 'MW 15 · Tonight', channel: 'AD Sports Premium' },
-      { id: 'm_seriea_2', t: 'seriea', status: 'upcoming', date: '2026-12-13', time: '13:30', home_ar: 'لاتسيو', home_en: 'Lazio', away_ar: 'روما', away_en: 'AS Roma', score: 'vs', round_ar: 'ديربي روما', round_en: 'Derby della Capitale', channel: 'AD Sports Premium' },
-      { id: 'm_seriea_3', t: 'seriea', status: 'upcoming', date: '2026-12-13', time: '16:00', home_ar: 'إنتر ميلان', home_en: 'Inter Milan', away_ar: 'تورينو', away_en: 'Torino', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'AD Sports Premium' },
-      { id: 'm_seriea_4', t: 'seriea', status: 'upcoming', date: '2026-12-13', time: '21:45', home_ar: 'نابولي', home_en: 'Napoli', away_ar: 'ميلان', away_en: 'AC Milan', score: 'vs', round_ar: 'قمة الأسبوع 15', round_en: 'MW 15 Clash', channel: 'AD Sports Premium' },
-      { id: 'm_seriea_5', t: 'seriea', status: 'upcoming', date: '2026-12-14', time: '21:45', home_ar: 'يوفنتوس', home_en: 'Juventus', away_ar: 'مونزا', away_en: 'Monza', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'AD Sports Premium' },
+      { id: 'm_seriea_1b', t: 'seriea', status: 'upcoming', date: '2026-12-12', time: '19:00', home_ar: 'ليتشي', home_en: 'Lecce', away_ar: 'ساسولو', away_en: 'Sassuolo', score: 'vs', round_ar: 'الأسبوع 15 · السبت', round_en: 'MW 15 · Saturday', channel: 'stc tv / STARZPLAY', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_seriea_1c', t: 'seriea', status: 'upcoming', date: '2026-12-12', time: '21:45', home_ar: 'كومو', home_en: 'Como', away_ar: 'بولونيا', away_en: 'Bologna', score: 'vs', round_ar: 'الأسبوع 15 · السبت', round_en: 'MW 15 · Saturday', channel: 'stc tv / STARZPLAY', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_seriea_2', t: 'seriea', status: 'upcoming', date: '2026-12-13', time: '13:30', home_ar: 'لاتسيو', home_en: 'Lazio', away_ar: 'روما', away_en: 'AS Roma', score: 'vs', round_ar: 'ديربي روما', round_en: 'Derby della Capitale', channel: 'stc tv / STARZPLAY', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_seriea_3', t: 'seriea', status: 'upcoming', date: '2026-12-13', time: '16:00', home_ar: 'إنتر ميلان', home_en: 'Inter Milan', away_ar: 'تورينو', away_en: 'Torino', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'stc tv / STARZPLAY', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_seriea_4', t: 'seriea', status: 'upcoming', date: '2026-12-13', time: '21:45', home_ar: 'نابولي', home_en: 'Napoli', away_ar: 'ميلان', away_en: 'AC Milan', score: 'vs', round_ar: 'قمة الأسبوع 15', round_en: 'MW 15 Clash', channel: 'stc tv / STARZPLAY', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_seriea_5', t: 'seriea', status: 'upcoming', date: '2026-12-14', time: '21:45', home_ar: 'يوفنتوس', home_en: 'Juventus', away_ar: 'مونزا', away_en: 'Monza', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'stc tv / STARZPLAY', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
 
-      { id: 'm_turk_1', t: 'superlig', status: 'upcoming', date: '2026-12-11', time: '19:00', home_ar: 'تشوروم', home_en: 'Çorum FK', away_ar: 'آمد سبور', away_en: 'Amed SK', score: 'vs', round_ar: 'الأسبوع 15 · الليلة', round_en: 'MW 15 · Tonight', channel: 'beIN SPORTS TR' },
-      { id: 'm_turk_2', t: 'superlig', status: 'upcoming', date: '2026-12-12', time: '18:00', home_ar: 'أيوب سبور', home_en: 'Eyüpspor', away_ar: 'جالطة سراي', away_en: 'Galatasaray', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'beIN SPORTS TR' },
-      { id: 'm_turk_3', t: 'superlig', status: 'upcoming', date: '2026-12-13', time: '18:00', home_ar: 'فنربخشة', home_en: 'Fenerbahçe', away_ar: 'طرابزون سبور', away_en: 'Trabzonspor', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'beIN SPORTS TR' },
-      { id: 'm_turk_4', t: 'superlig', status: 'upcoming', date: '2026-12-14', time: '19:00', home_ar: 'غازي عنتاب', home_en: 'Gaziantep FK', away_ar: 'بشكتاش', away_en: 'Beşiktaş', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'beIN SPORTS TR' },
+      { id: 'm_turk_2', t: 'superlig', status: 'upcoming', date: '2026-12-12', time: '18:00', home_ar: 'أيوب سبور', home_en: 'Eyüpspor', away_ar: 'جالطة سراي', away_en: 'Galatasaray', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'beIN SPORTS TR', commentator_ar: 'تعليق تركي / دولي', commentator_en: 'Turkish / Int’l Feed' },
+      { id: 'm_turk_3', t: 'superlig', status: 'upcoming', date: '2026-12-13', time: '18:00', home_ar: 'فنربخشة', home_en: 'Fenerbahçe', away_ar: 'طرابزون سبور', away_en: 'Trabzonspor', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'beIN SPORTS TR', commentator_ar: 'تعليق تركي / دولي', commentator_en: 'Turkish / Int’l Feed' },
+      { id: 'm_turk_4', t: 'superlig', status: 'upcoming', date: '2026-12-14', time: '19:00', home_ar: 'غازي عنتاب', home_en: 'Gaziantep FK', away_ar: 'بشكتاش', away_en: 'Beşiktaş', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'beIN SPORTS TR', commentator_ar: 'تعليق تركي / دولي', commentator_en: 'Turkish / Int’l Feed' },
 
-      { id: 'm_bund_1', t: 'bundesliga', status: 'upcoming', date: '2026-12-11', time: '21:30', home_ar: 'هامبورج', home_en: 'Hamburger SV', away_ar: 'شالكه 04', away_en: 'Schalke 04', score: 'vs', round_ar: 'الجولة 13 · الليلة', round_en: 'MD 13 · Tonight', channel: 'beIN SPORTS' },
-      { id: 'm_bund_2', t: 'bundesliga', status: 'upcoming', date: '2026-12-12', time: '16:30', home_ar: 'بوروسيا دورتموند', home_en: 'Borussia Dortmund', away_ar: 'أوجسبورج', away_en: 'Augsburg', score: 'vs', round_ar: 'الجولة 13', round_en: 'Matchday 13', channel: 'beIN SPORTS' },
-      { id: 'm_bund_3', t: 'bundesliga', status: 'upcoming', date: '2026-12-12', time: '16:30', home_ar: 'كولن', home_en: '1. FC Köln', away_ar: 'لايبزيج', away_en: 'RB Leipzig', score: 'vs', round_ar: 'الجولة 13', round_en: 'Matchday 13', channel: 'beIN SPORTS' },
-      { id: 'm_bund_4', t: 'bundesliga', status: 'upcoming', date: '2026-12-13', time: '18:30', home_ar: 'هوفنهايم', home_en: 'Hoffenheim', away_ar: 'بايرن ميونخ', away_en: 'Bayern Munich', score: 'vs', round_ar: 'الجولة 13', round_en: 'Matchday 13', channel: 'beIN SPORTS' },
-      { id: 'm_bund_5', t: 'bundesliga', status: 'upcoming', date: '2026-12-13', time: '20:30', home_ar: 'فيردر بريمن', home_en: 'Werder Bremen', away_ar: 'باير ليفركوزن', away_en: 'Bayer Leverkusen', score: 'vs', round_ar: 'الجولة 13', round_en: 'Matchday 13', channel: 'beIN SPORTS' },
-
-      { id: 'm_ucl_1', t: 'ucl', status: 'result', date: '2026-12-09', time: 'FT', home_ar: 'أرسنال', home_en: 'Arsenal', away_ar: 'ريال مدريد', away_en: 'Real Madrid', score: '2 - 4', round_ar: 'الجولة 6', round_en: 'Matchday 6', channel: 'beIN SPORTS' },
-      { id: 'm_ucl_2', t: 'ucl', status: 'result', date: '2026-12-09', time: 'FT', home_ar: 'برشلونة', home_en: 'FC Barcelona', away_ar: 'مانشستر سيتي', away_en: 'Manchester City', score: '2 - 1', round_ar: 'الجولة 6', round_en: 'Matchday 6', channel: 'beIN SPORTS' },
-      { id: 'm_ucl_3', t: 'ucl', status: 'result', date: '2026-12-09', time: 'FT', home_ar: 'ليفربول', home_en: 'Liverpool', away_ar: 'بورتو', away_en: 'FC Porto', score: '1 - 2', round_ar: 'الجولة 6', round_en: 'Matchday 6', channel: 'beIN SPORTS' },
-      { id: 'm_ucl_4', t: 'ucl', status: 'result', date: '2026-12-08', time: 'FT', home_ar: 'بايرن ميونخ', home_en: 'Bayern Munich', away_ar: 'سلافيا براج', away_en: 'Slavia Prague', score: '3 - 5', round_ar: 'الجولة 6', round_en: 'Matchday 6', channel: 'beIN SPORTS' },
-      { id: 'm_ucl_5', t: 'ucl', status: 'result', date: '2026-12-08', time: 'FT', home_ar: 'أستون فيلا', home_en: 'Aston Villa', away_ar: 'باريس سان جيرمان', away_en: 'PSG', score: '1 - 1', round_ar: 'الجولة 6', round_en: 'Matchday 6', channel: 'beIN SPORTS' },
-      { id: 'm_ucl_6', t: 'ucl', status: 'result', date: '2026-12-08', time: 'FT', home_ar: 'بوروسيا دورتموند', home_en: 'Borussia Dortmund', away_ar: 'إنتر ميلان', away_en: 'Inter Milan', score: '2 - 1', round_ar: 'الجولة 6', round_en: 'Matchday 6', channel: 'beIN SPORTS' },
-
-      { id: 'm_uel_1', t: 'uel', status: 'result', date: '2026-12-10', time: 'FT', home_ar: 'باير ليفركوزن', home_en: 'Bayer Leverkusen', away_ar: 'بشكتاش', away_en: 'Beşiktaş', score: '4 - 0', round_ar: 'الجولة 6', round_en: 'Matchday 6', channel: 'beIN SPORTS' },
-      { id: 'm_uel_2', t: 'uel', status: 'result', date: '2026-12-10', time: 'FT', home_ar: 'ميلان', home_en: 'AC Milan', away_ar: 'سندرلاند', away_en: 'Sunderland', score: '3 - 0', round_ar: 'الجولة 6', round_en: 'Matchday 6', channel: 'beIN SPORTS' },
-      { id: 'm_uel_3', t: 'uel', status: 'result', date: '2026-12-10', time: 'FT', home_ar: 'بنفيكا', home_en: 'Benfica', away_ar: 'أوفي كريت', away_en: 'OFI Crete', score: '6 - 1', round_ar: 'الجولة 6', round_en: 'Matchday 6', channel: 'beIN SPORTS' },
-      { id: 'm_uel_4', t: 'uel', status: 'result', date: '2026-12-10', time: 'FT', home_ar: 'مارسيليا', home_en: 'Marseille', away_ar: 'سيلتا فيجو', away_en: 'Celta Vigo', score: '1 - 1', round_ar: 'الجولة 6', round_en: 'Matchday 6', channel: 'beIN SPORTS' },
-      { id: 'm_uel_5', t: 'uel', status: 'result', date: '2026-12-10', time: 'FT', home_ar: 'أندرلخت', home_en: 'Anderlecht', away_ar: 'هوفنهايم', away_en: 'Hoffenheim', score: '1 - 4', round_ar: 'الجولة 6', round_en: 'Matchday 6', channel: 'beIN SPORTS' }
+      { id: 'm_bund_2', t: 'bundesliga', status: 'upcoming', date: '2026-12-12', time: '16:30', home_ar: 'بوروسيا دورتموند', home_en: 'Borussia Dortmund', away_ar: 'أوجسبورج', away_en: 'Augsburg', score: 'vs', round_ar: 'الجولة 13', round_en: 'Matchday 13', channel: 'beIN SPORTS HD', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_bund_3', t: 'bundesliga', status: 'upcoming', date: '2026-12-12', time: '16:30', home_ar: 'كولن', home_en: '1. FC Köln', away_ar: 'لايبزيج', away_en: 'RB Leipzig', score: 'vs', round_ar: 'الجولة 13', round_en: 'Matchday 13', channel: 'beIN SPORTS HD', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_bund_4', t: 'bundesliga', status: 'upcoming', date: '2026-12-13', time: '18:30', home_ar: 'هوفنهايم', home_en: 'Hoffenheim', away_ar: 'بايرن ميونخ', away_en: 'Bayern Munich', score: 'vs', round_ar: 'الجولة 13', round_en: 'Matchday 13', channel: 'beIN SPORTS HD', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_bund_5', t: 'bundesliga', status: 'upcoming', date: '2026-12-13', time: '20:30', home_ar: 'فيردر بريمن', home_en: 'Werder Bremen', away_ar: 'باير ليفركوزن', away_en: 'Bayer Leverkusen', score: 'vs', round_ar: 'الجولة 13', round_en: 'Matchday 13', channel: 'beIN SPORTS HD', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' }
     ];
 
     let THEATRES_SHOWS = [
@@ -252,6 +261,21 @@
       { id: 'th_15', kind: 'culture', eventDate: '2026-12-18', eventTime: '20:00', title_ar: 'بوكس العيلة — مسرح جراند طيبة (مدينة نصر)', title_en: 'Box El 3eela — Grand Tiba Theatre (Nasr City)', venue_ar: 'جراند طيبة، مدينة نصر (قريب من الفندق)', venue_en: 'Grand Tiba Theatre, Nasr City (Near Hotel)', date_ar: 'الجمعة 18 ديسمبر 2026 · 8:00 م', date_en: 'Fri Dec 18, 2026 · 8:00 PM', price: '200–1,000 EGP', cat_ar: 'مسرحية كوميدية عائلية', cat_en: 'Family Comedy Play', url: 'https://oazis.app/en/whats-on/cairo/this-weekend' },
       { id: 'th_16', kind: 'culture', eventDate: '2026-12-23', eventTime: '20:00', title_ar: 'مسرحية جت سليمة — مسرح الفلكي', title_en: 'Gat Saleema (Comedy Play) — Falaki Theater', venue_ar: 'مسرح الفلكي، عابدين، القاهرة', venue_en: 'Falaki Mainstage Theater, Abdeen', date_ar: 'الأربعاء 23 ديسمبر 2026 · 8:00 م', date_en: 'Wed Dec 23, 2026 · 8:00 PM', price: '300 EGP', cat_ar: 'مسرح كوميدي', cat_en: 'Comedy Theatre', url: 'https://oazis.app/en/whats-on/cairo/this-weekend' },
       { id: 'th_17', kind: 'opera', eventDate: '2026-12-29', eventTime: '11:00', title_ar: 'باليه كسارة البندق — دار الأوبرا المصرية', title_en: 'The Nutcracker Ballet — Cairo Opera House Main Hall', venue_ar: 'المسرح الكبير، دار الأوبرا بالزمالك', venue_en: 'Main Hall, Cairo Opera House (Zamalek)', date_ar: 'الثلاثاء 29 ديسمبر 2026 · 11:00 ص', date_en: 'Tue Dec 29, 2026 · 11:00 AM', price: 'cairoopera.org', cat_ar: 'باليه وأوركسترا', cat_en: 'Ballet & Orchestra', url: 'https://oazis.app/en/event/the-nutcracker-ballet-cairo-opera-ballet-company-cairo-cairo-2026-12-29' },
+
+      // Parties & Live Singers (Dec 2026 Cairo)
+      { id: 'pt_1', kind: 'parties', eventDate: '2026-12-14', eventTime: '20:00', title_ar: 'حفل الكريسماس — فرقة أوبرا القاهرة', title_en: 'Christmas Concert — Cairo Opera Company', venue_ar: 'المسرح الكبير، دار الأوبرا بالزمالك', venue_en: 'Main Hall, Cairo Opera House (Zamalek)', date_ar: 'الإثنين 14 ديسمبر 2026 · 8:00 م', date_en: 'Mon Dec 14, 2026 · 8:00 PM', price: 'Opera Box Office', cat_ar: 'حفل غنائي وكورال', cat_en: 'Christmas Gala & Choir', url: 'https://cairoopera.org/en/calendar/' },
+      { id: 'pt_2', kind: 'parties', eventDate: '2026-12-15', eventTime: '20:00', title_ar: 'نصير شمة — حفل بيت العود (المسرح الكبير)', title_en: 'Naseer Shamma — Oud House Concert', venue_ar: 'المسرح الكبير، دار الأوبرا بالزمالك', venue_en: 'Main Hall, Cairo Opera House (Zamalek)', date_ar: 'الثلاثاء 15 ديسمبر 2026 · 8:00 م', date_en: 'Tue Dec 15, 2026 · 8:00 PM', price: 'Opera Box Office', cat_ar: 'حفل موسيقي ومطربين', cat_en: 'Live Music & Oud', url: 'https://cairoopera.org/en/calendar/oud-15-12/' },
+      { id: 'pt_3', kind: 'parties', eventDate: '2026-12-16', eventTime: '21:00', title_ar: 'حفل Elijah Fox — كايرو جاز كلوب 610', title_en: 'Elijah Fox Live Party — Cairo Jazz Club 610', venue_ar: 'كايرو جاز كلوب 610، الشيخ زايد', venue_en: 'Cairo Jazz Club 610, Sheikh Zayed', date_ar: 'الأربعاء 16 ديسمبر 2026 · 9:00 م', date_en: 'Wed Dec 16, 2026 · 9:00 PM', price: 'Oazis / CJC 610', cat_ar: 'سهرة وحفلة ليلية', cat_en: 'Nightlife & Live Party', url: 'https://oazis.app/en/event/elijah-fox-sheikh-zayed' },
+      { id: 'pt_4', kind: 'parties', eventDate: '2026-12-18', eventTime: '20:00', title_ar: 'حفل الكريسماس — لارا جوخدار والمايسترو ناير ناجي', title_en: 'Christmas Concert — Lara Jokhadar & Nayer Nagui', venue_ar: 'قاعة إيوارت، الجامعة الأمريكية بالتحرير', venue_en: 'Ewart Memorial Hall, AUC Tahrir Square', date_ar: 'الجمعة 18 ديسمبر 2026 · 8:00 م', date_en: 'Fri Dec 18, 2026 · 8:00 PM', price: '600–1,000 EGP', cat_ar: 'حفل غنائي وكورال', cat_en: 'Live Singers & Orchestra', url: 'https://www.ticketsmarche.com/event/christmas_concert_9768' },
+      { id: 'pt_5', kind: 'parties', eventDate: '2026-12-19', eventTime: '17:00', title_ar: 'حفل التسعينات (Winter Village 90s Concert)', title_en: 'Winter Village — 90s Nostalgia Concert Party', venue_ar: 'البروج الثقافي، القاهرة', venue_en: 'ALBUROUJ Cultural Hub, Cairo', date_ar: 'السبت 19 ديسمبر 2026 · 5:00 م', date_en: 'Sat Dec 19, 2026 · 5:00 PM', price: '750–1,250 EGP', cat_ar: 'حفلة ومطربين', cat_en: '90s Concert Party', url: 'https://www.ticketsmarche.com/' },
+      { id: 'pt_6', kind: 'parties', eventDate: '2026-12-19', eventTime: '20:00', title_ar: 'حفل المطرب مصطفى شوقي — ساقية الصاوي', title_en: 'Mostafa Shawky Live — El Sawy Culturewheel', venue_ar: 'قاعة الحكمة، ساقية الصاوي، الزمالك', venue_en: 'Wisdom Hall, El Sawy Culturewheel (Zamalek)', date_ar: 'السبت 19 ديسمبر 2026 · 8:00 م', date_en: 'Sat Dec 19, 2026 · 8:00 PM', price: '450 EGP', cat_ar: 'حفل مطربين', cat_en: 'Live Singer', url: 'https://www.culturewheel.com/en/events' },
+      { id: 'pt_7', kind: 'parties', eventDate: '2026-12-21', eventTime: '20:00', title_ar: 'أندروميدا لايف — بوم روم مدينتي', title_en: 'Andromida Live — Boom Room Madinaty', venue_ar: 'بوم روم، أوبن إير مول، مدينتي', venue_en: 'Boom Room, Open Air Mall, Madinaty', date_ar: 'الإثنين 21 ديسمبر 2026 · 8:00 م', date_en: 'Mon Dec 21, 2026 · 8:00 PM', price: '450 EGP', cat_ar: 'حفل روك مباشر', cat_en: 'Live Band Party', url: 'https://www.ticketsmarche.com/' },
+      { id: 'pt_8', kind: 'parties', eventDate: '2026-12-22', eventTime: '20:00', title_ar: 'فيروز × سيناترا مع جابي بشارة — بوم روم مدينتي', title_en: 'Fairouz × Sinatra with Gaby Bishara — Boom Room', venue_ar: 'بوم روم، أوبن إير مول، مدينتي', venue_en: 'Boom Room, Open Air Mall, Madinaty', date_ar: 'الثلاثاء 22 ديسمبر 2026 · 8:00 م', date_en: 'Tue Dec 22, 2026 · 8:00 PM', price: '650 EGP', cat_ar: 'سهرة غنائية', cat_en: 'Live Singer Tribute', url: 'https://www.ticketsmarche.com/' },
+      { id: 'pt_9', kind: 'parties', eventDate: '2026-12-23', eventTime: '20:30', title_ar: 'حفل النجم علي الحجار — ساقية الصاوي', title_en: 'Ali El Haggar Live — El Sawy Culturewheel', venue_ar: 'قاعة النهر، ساقية الصاوي، الزمالك', venue_en: 'River Hall, El Sawy Culturewheel (Zamalek)', date_ar: 'الأربعاء 23 ديسمبر 2026 · 8:30 م', date_en: 'Wed Dec 23, 2026 · 8:30 PM', price: 'From 400 EGP', cat_ar: 'حفل طرب ومطربين', cat_en: 'Classic Egyptian Singer', url: 'https://www.culturewheel.com/en/events' },
+      { id: 'pt_10', kind: 'parties', eventDate: '2026-12-25', eventTime: '19:00', title_ar: 'حفلة الكريسماس في القاهرة — Oazis', title_en: 'Christmas Party in Cairo — Oazis', venue_ar: 'وسط البلد، شارع رمسيس، القاهرة', venue_en: 'Downtown Cairo (Ramses St)', date_ar: 'الجمعة 25 ديسمبر 2026 · 7:00 م', date_en: 'Fri Dec 25, 2026 · 7:00 PM', price: 'Oazis / Allevents', cat_ar: 'حفلة كريسماس', cat_en: 'Christmas Party', url: 'https://oazis.app/en/event/christmas-party-cairo' },
+      { id: 'pt_11', kind: 'parties', eventDate: '2026-12-26', eventTime: '20:00', title_ar: 'مروة ناجي — ليلة أم كلثوم (تياترو 90)', title_en: 'Marwa Nagy — A Tribute to Umm Kulthum', venue_ar: 'تياترو 90، التجمع الخامس، القاهرة الجديدة', venue_en: 'Teatro 90, Fifth Settlement, New Cairo', date_ar: 'السبت 26 ديسمبر 2026 · 8:00 م', date_en: 'Sat Dec 26, 2026 · 8:00 PM', price: '1,000–2,500 EGP', cat_ar: 'طرب أصيل ومطربين', cat_en: 'Live Singer Tribute', url: 'https://www.ticketsmarche.com/' },
+      { id: 'pt_12', kind: 'parties', eventDate: '2026-12-31', eventTime: '20:00', title_ar: 'حفلة رأس السنة X Concert — ستاد 30 يونيو', title_en: 'X Concert NYE / New Capital Countdown Festival', venue_ar: 'ستاد 30 يونيو، القاهرة الجديدة', venue_en: '30 June Stadium, New Cairo', date_ar: 'الخميس 31 ديسمبر 2026 · 8:00 م', date_en: 'Thu Dec 31, 2026 · 8:00 PM', price: 'Tazkarti', cat_ar: 'حفلة رأس السنة', cat_en: 'NYE Party & Singers', url: 'https://tazkarti.co/m/Events' }
+,
       { id: 'th_18', kind: 'opera', eventDate: '2026-12-31', eventTime: '20:00', title_ar: 'كلثوميات (معهد الموسيقى) وروم آرت سبيس', title_en: 'Kulthumiat (Arab Music Inst.) & Room Art Space', venue_ar: 'رمسيس / جاردن سيتي (10 اتحاد المحامين)', venue_en: 'Ramses St & Room Garden City', date_ar: 'الخميس 31 ديسمبر 8:00 م · عروض أسبوعية', date_en: 'Thu Dec 31 8:00 PM · Weekly Jazz', price: '150–300 EGP', cat_ar: 'طرب وجاز', cat_en: 'Arabic Classic & Jazz', url: 'https://cairoopera.org/en/calendar/kulthumiat-31-12-26/' }
     ];
 
@@ -336,9 +360,9 @@
         tabs: {
           all: 'الكل',
           football: '⚽ كرة القدم (10)',
-          dining: '🍽️ المطاعم والنيل (43)',
+          dining: '🍽️ المطاعم والنيل (55)',
           localfood: '🥙 أكلات شعبية وسريعة (7)',
-          theatres: '🎭 المسارح والعروض (18)',
+          theatres: '🎭🎤 مسارح وحفلات ومطربين (30)',
           cinema: '🎬 السينما (9)',
           landmarks: '🏛️ المعالم، المساجد، الكنائس ومصر القديمة (28)',
           medical: '🏥 الطوارئ (6)'
@@ -346,7 +370,7 @@
         scopes: { all: 'كل الأقسام', egyptian: 'الكرة المصرية والدوري', african: 'الكرة الإفريقية (CAF)', european: 'الكرة الأوروبية والعالمية' },
         statusFilters: { all: 'الكل', upcoming: 'مباريات قادمة', result: 'نتائج حديثة' },
         diningFilters: {
-          all: 'الكل (43)',
+          all: 'الكل (55)',
           cairo: 'أفضل أماكن القاهرة (30)',
           nile: '🌊 إطلالة على النيل (16)',
           tripadvisor: 'اختيارات Tripadvisor (29)',
@@ -394,9 +418,9 @@
         tabs: {
           all: 'All',
           football: '⚽ Football (10)',
-          dining: '🍽️ Dining & Nile (43)',
+          dining: '🍽️ Dining & Nile (55)',
           localfood: '🥙 Local & Fast Food (7)',
-          theatres: '🎭 Theatres & Shows (18)',
+          theatres: '🎭🎤 Theatres, Parties & Singers (30)',
           cinema: '🎬 Cinema (9)',
           landmarks: '🏛️ Landmarks, Mosques & Old Cairo (28)',
           medical: '🏥 Medical (6)'
@@ -404,12 +428,12 @@
         scopes: { all: 'All Scopes', egyptian: 'Egyptian Football & League', african: 'African Cups (CAF)', european: 'European & International' },
         statusFilters: { all: 'All', upcoming: 'Upcoming', result: 'Results' },
         diningFilters: {
-          all: 'All (43)',
-          cairo: 'Best in Cairo (30)',
+          all: 'All (55)',
+          cairo: 'Best in Cairo + Cairo360 (39)',
           nile: '🌊 Nile View (16)',
           tripadvisor: 'Tripadvisor Picks (29)',
           hotel: 'Hotel Dining (18)',
-          giza: 'Giza (13)'
+          giza: 'Giza (16)'
         },
         nileBadge: '🌊 Nile View',
         saveBtn: 'Save',
@@ -445,6 +469,11 @@
       diningFilter: 'all',
       landmarkRegion: 'all',
       theatreKind: 'all',
+      dateFilter: 'all',
+      customFrom: '',
+      customTo: '',
+      areaFilter: 'all',
+      statusFilter: 'all',
       search: '',
       saved: new Set()
     };
@@ -470,96 +499,62 @@
 
     function t(key) { return I18N[state.lang][key]; }
 
+    function getCairoTodayStr() {
+      // Current date in Cairo (UTC+2)
+      const cairoNow = new Date(Date.now() + 2 * 3600 * 1000);
+      return cairoNow.toISOString().slice(0, 10);
+    }
+
+    function isPastCairoDay(dateStr) {
+      if (!dateStr) return false;
+      return dateStr < getCairoTodayStr();
+    }
+
     function isExpired(dateStr, timeStr) {
       if (!dateStr) return false;
+      if (isPastCairoDay(dateStr)) return true;
       if (!timeStr || timeStr === 'FT' || timeStr === 'TBD') {
-        if (timeStr === 'FT') return false; // Keep recent results in Results filter
+        if (timeStr === 'FT') return false;
         const endOfDay = new Date(dateStr + 'T23:59:59+02:00').getTime();
         return Date.now() > endOfDay;
       }
-      // Kickoff/show + 2.5 hours buffer before auto-removal
       const startMs = new Date(dateStr + 'T' + timeStr + ':00+02:00').getTime();
       if (isNaN(startMs)) return false;
       return Date.now() > (startMs + 2.5 * 3600 * 1000);
+    }
+
+    function matchesGlobalDate(dateStr) {
+      if (state.dateFilter === 'all' || !dateStr) return true;
+      const today = getCairoTodayStr();
+      if (state.dateFilter === 'today') return dateStr === today;
+      if (state.dateFilter === 'week') {
+        const d0 = new Date(today + 'T00:00:00Z').getTime();
+        const d1 = new Date(dateStr + 'T00:00:00Z').getTime();
+        return d1 >= d0 && d1 <= d0 + 7 * 86400 * 1000;
+      }
+      if (state.dateFilter === 'month') return dateStr.slice(0, 7) === today.slice(0, 7);
+      if (state.dateFilter === 'custom') {
+        if (state.customFrom && dateStr < state.customFrom) return false;
+        if (state.customTo && dateStr > state.customTo) return false;
+      }
+      return true;
+    }
+
+    function matchesGlobalArea(text) {
+      if (state.areaFilter === 'all') return true;
+      const tLow = (text || '').toLowerCase();
+      if (state.areaFilter === 'near') return /citystars|nasr city|heliopolis|almaza|airport|سيتي ستارز|مدينة نصر|مصر الجديدة|ألماظة|المطار|النزهة/.test(tLow);
+      if (state.areaFilter === 'newcairo') return /new cairo|tagamoo|fifth settlement|madinaty|mivida|waterway|district 5|mokattam|uptown|التجمع|القاهرة الجديدة|مدينتي|ميفيدا|المقطم|الرحاب/.test(tLow);
+      if (state.areaFilter === 'downtown') return /downtown|zamalek|tahrir|abdeen|corniche|garden city|nile|bulaq|islamic|old cairo|وسط البلد|الزمالك|التحرير|عابدين|جاردن سيتي|كورنيش|النيل|الأزهر|الحسين|القلعة/.test(tLow);
+      if (state.areaFilter === 'giza') return /giza|pyramids|zayed|october|agouza|dokki|mohandessin|saqqara|الجيزة|الأهرام|الشيخ زايد|أكتوبر|العجوزة|الدقي|المهندسين|سقارة/.test(tLow);
+      return true;
     }
 
     function toggleSave(id) {
       if (state.saved.has(id)) state.saved.delete(id);
       else state.saved.add(id);
       persistSaved();
-  
-    // === Firebase Firestore Live Sync ===
-    // Replace the placeholder values below with your Firebase Project Config from Firebase Console
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyDlk8dd9K1d8VBMa9zvlv0weJiBjPrwPqk",
-      authDomain: "hi-citystars-concierge.firebaseapp.com",
-      projectId: "hi-citystars-concierge",
-      storageBucket: "hi-citystars-concierge.firebasestorage.app",
-      messagingSenderId: "506843250014",
-      appId: "1:506843250014:web:021bb12dbb68bf962c23cf",
-      measurementId: "G-HSW7Y5TZEH"
-    };
-
-    function initFirebaseSync() {
-      const badge = document.getElementById('syncBadge');
-      const isConfigured = FIREBASE_CONFIG.projectId && !FIREBASE_CONFIG.projectId.startsWith('YOUR_') && typeof firebase !== 'undefined';
-      if (!isConfigured) {
-        if (badge) badge.textContent = state.lang === 'ar' ? 'بيانات محلية (جاهز لـ Firebase)' : 'Local Data (Firebase Ready)';
-        return;
-      }
-      try {
-        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-        const db = firebase.firestore();
-        if (badge) badge.textContent = state.lang === 'ar' ? 'متصل بـ Firebase مباشر' : 'Firebase Live Sync';
-
-        const bindings = [
-          ['matches', rows => { if (rows.length) MATCHES = rows; }],
-          ['theatres_shows', rows => { if (rows.length) THEATRES_SHOWS = rows; }],
-          ['dining_places', rows => { if (rows.length) DINING_PLACES = rows; }],
-          ['landmarks', rows => { if (rows.length) LANDMARKS_EVENTS = rows; }],
-          ['cinema_movies', rows => { if (rows.length) CINEMA_MOVIES = rows; }],
-          ['local_food', rows => { if (rows.length) LOCAL_FOOD = rows; }],
-          ['medical_places', rows => { if (rows.length) MEDICAL_PLACES = rows; }]
-        ];
-
-        bindings.forEach(([col, apply]) => {
-          db.collection(col).onSnapshot(snap => {
-            const rows = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-            apply(rows);
-            render();
-          }, err => {
-            if (badge) badge.textContent = state.lang === 'ar' ? 'وضع عدم الاتصال' : 'Offline Fallback';
-          });
-        });
-      } catch (e) {
-        if (badge) badge.textContent = state.lang === 'ar' ? 'بيانات محلية' : 'Local Fallback';
-      }
-    }
-
-    document.getElementById('exportFirebaseBtn').addEventListener('click', () => {
-      const payload = {
-        matches: MATCHES,
-        theatres_shows: THEATRES_SHOWS,
-        dining_places: DINING_PLACES,
-        landmarks: LANDMARKS_EVENTS,
-        cinema_movies: CINEMA_MOVIES,
-        local_food: LOCAL_FOOD,
-        medical_places: MEDICAL_PLACES
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'citystars_firestore_seed.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast(state.lang === 'ar' ? 'تم تصدير ملف البيانات لـ Firebase!' : 'Exported Firestore seed JSON!');
-    });
-
-    initFirebaseSync();
-    render();
+      render();
       if (!document.getElementById('privateGuideModal').classList.contains('hidden')) renderModalSaved();
     }
 
@@ -614,79 +609,7 @@
       container.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.activeTab = btn.dataset.tab;
-      
-    // === Firebase Firestore Live Sync ===
-    // Replace the placeholder values below with your Firebase Project Config from Firebase Console
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyDlk8dd9K1d8VBMa9zvlv0weJiBjPrwPqk",
-      authDomain: "hi-citystars-concierge.firebaseapp.com",
-      projectId: "hi-citystars-concierge",
-      storageBucket: "hi-citystars-concierge.firebasestorage.app",
-      messagingSenderId: "506843250014",
-      appId: "1:506843250014:web:021bb12dbb68bf962c23cf",
-      measurementId: "G-HSW7Y5TZEH"
-    };
-
-    function initFirebaseSync() {
-      const badge = document.getElementById('syncBadge');
-      const isConfigured = FIREBASE_CONFIG.projectId && !FIREBASE_CONFIG.projectId.startsWith('YOUR_') && typeof firebase !== 'undefined';
-      if (!isConfigured) {
-        if (badge) badge.textContent = state.lang === 'ar' ? 'بيانات محلية (جاهز لـ Firebase)' : 'Local Data (Firebase Ready)';
-        return;
-      }
-      try {
-        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-        const db = firebase.firestore();
-        if (badge) badge.textContent = state.lang === 'ar' ? 'متصل بـ Firebase مباشر' : 'Firebase Live Sync';
-
-        const bindings = [
-          ['matches', rows => { if (rows.length) MATCHES = rows; }],
-          ['theatres_shows', rows => { if (rows.length) THEATRES_SHOWS = rows; }],
-          ['dining_places', rows => { if (rows.length) DINING_PLACES = rows; }],
-          ['landmarks', rows => { if (rows.length) LANDMARKS_EVENTS = rows; }],
-          ['cinema_movies', rows => { if (rows.length) CINEMA_MOVIES = rows; }],
-          ['local_food', rows => { if (rows.length) LOCAL_FOOD = rows; }],
-          ['medical_places', rows => { if (rows.length) MEDICAL_PLACES = rows; }]
-        ];
-
-        bindings.forEach(([col, apply]) => {
-          db.collection(col).onSnapshot(snap => {
-            const rows = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-            apply(rows);
-            render();
-          }, err => {
-            if (badge) badge.textContent = state.lang === 'ar' ? 'وضع عدم الاتصال' : 'Offline Fallback';
-          });
-        });
-      } catch (e) {
-        if (badge) badge.textContent = state.lang === 'ar' ? 'بيانات محلية' : 'Local Fallback';
-      }
-    }
-
-    document.getElementById('exportFirebaseBtn').addEventListener('click', () => {
-      const payload = {
-        matches: MATCHES,
-        theatres_shows: THEATRES_SHOWS,
-        dining_places: DINING_PLACES,
-        landmarks: LANDMARKS_EVENTS,
-        cinema_movies: CINEMA_MOVIES,
-        local_food: LOCAL_FOOD,
-        medical_places: MEDICAL_PLACES
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'citystars_firestore_seed.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast(state.lang === 'ar' ? 'تم تصدير ملف البيانات لـ Firebase!' : 'Exported Firestore seed JSON!');
-    });
-
-    initFirebaseSync();
-    render();
+      render();
         });
       });
     }
@@ -702,12 +625,15 @@
         state.footballTournament = 'all';
       }
 
-      const activeMatches = MATCHES.filter(m => m.status === 'result' || !isExpired(m.date, m.time));
+      const activeMatches = MATCHES.filter(m => !isPastCairoDay(m.date) && (m.status === 'result' || !isExpired(m.date, m.time)));
       const filteredMatches = activeMatches.filter(m => {
         const tour = TOURNAMENTS.find(tr => tr.id === m.t);
         if (state.footballScope !== 'all' && tour.scope !== state.footballScope) return false;
         if (state.footballTournament !== 'all' && m.t !== state.footballTournament) return false;
         if (state.footballStatus !== 'all' && m.status !== state.footballStatus) return false;
+        if (state.statusFilter === 'upcoming' && m.status !== 'upcoming') return false;
+        if (state.statusFilter === 'result' && m.status !== 'result') return false;
+        if (!matchesGlobalDate(m.date)) return false;
         if (q) {
           const hay = `${m.home_ar} ${m.home_en} ${m.away_ar} ${m.away_en} ${tour.name_ar} ${tour.name_en} ${m.channel}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -746,9 +672,12 @@
               <div class="px-3 py-1.5 rounded-xl font-extrabold text-sm ${isUp ? 'bg-emerald-950 text-amber-300' : 'bg-slate-900 text-white'}">${m.score}</div>
               <div class="flex-1 font-extrabold text-sm sm:text-base text-slate-900 text-end">${isAr ? m.away_ar : m.away_en}</div>
             </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 border-t border-slate-100 pt-2.5">
-              <span>📅 ${m.date} · ⏰ ${m.time} (${t('cairoTime')})</span>
-              <span>📺 ${m.channel}</span>
+            <div class="flex flex-col gap-1 text-xs text-slate-600 border-t border-slate-100 pt-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span>📅 ${m.date} · ⏰ ${m.time} (${t('cairoTime')})</span>
+                <span class="font-bold text-emerald-900">📺 ${m.channel}</span>
+              </div>
+              <div class="text-slate-500">🎙️ ${isAr ? ('المعلق: ' + (m.commentator_ar || 'يُعلن لاحقاً')) : ('Commentator: ' + (m.commentator_en || 'TBA'))}</div>
             </div>
             <div class="flex items-center justify-between gap-2 text-xs">
               <span class="text-slate-500">${isAr ? m.round_ar : m.round_en}</span>
@@ -788,6 +717,7 @@
         if (state.diningFilter === 'hotel' && !p.inside_hotel) return false;
         if (state.diningFilter === 'cairo' && p.city !== 'Cairo') return false;
         if (state.diningFilter === 'giza' && p.city !== 'Giza') return false;
+        if (!matchesGlobalArea(`${p.city} ${p.area_ar} ${p.area_en} ${p.name_ar} ${p.name_en}`)) return false;
         if (q) {
           const hay = `${p.name_ar} ${p.name_en} ${p.area_ar} ${p.area_en} ${p.cuisine_ar} ${p.cuisine_en} ${p.hotel_ar || ''} ${p.hotel_en || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -836,7 +766,7 @@
         <section class="space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 class="text-xl font-extrabold text-slate-900">🍽️ ${isAr ? 'أفضل مطاعم وكافيهات القاهرة والجيزة (43 مكانًا · 16 على النيل)' : 'Best Restaurants & Cafes in Cairo & Giza (43 · 16 Nile View)'}</h2>
+              <h2 class="text-xl font-extrabold text-slate-900">🍽️ ${isAr ? 'أفضل مطاعم وكافيهات القاهرة والجيزة + Cairo360 (55 مكانًا · 16 على النيل)' : 'Best Restaurants & Cafes in Cairo & Giza + Cairo360 (55 · 16 Nile View)'}</h2>
               <p class="text-xs text-slate-500">${isAr ? '30 مكانًا في القاهرة (منها 16 بإطلالة مباشرة على النيل) + 13 بالجيزة' : '30 top Cairo venues (16 with direct Nile views) + 13 in Giza'}</p>
             </div>
             <div class="flex flex-wrap gap-2">${filterBtns}</div>
@@ -891,12 +821,15 @@
       const isAr = state.lang === 'ar';
       const q = state.search.trim().toLowerCase();
       const kindLabels = isAr
-        ? { all: 'الكل (18)', state: 'مسارح الدولة والسيرك (6)', opera: 'دار الأوبرا والباليه (5)', concerts: 'TicketsMarche وحفلات (4)', culture: 'Oazis وساقية الصاوي (3)' }
-        : { all: 'All (18)', state: 'State Theatres & Circus (6)', opera: 'Cairo Opera & Ballet (5)', concerts: 'TicketsMarche & Concerts (4)', culture: 'Oazis & Culturewheel (3)' };
+        ? { all: 'الكل (30)', parties: '🎤 حفلات ومطربين (12)', state: 'مسارح الدولة والسيرك (6)', opera: 'دار الأوبرا والباليه (5)', concerts: 'TicketsMarche وعروض (4)', culture: 'Oazis وساقية الصاوي (3)' }
+        : { all: 'All (30)', parties: '🎤 Parties & Singers (12)', state: 'State Theatres & Circus (6)', opera: 'Cairo Opera & Ballet (5)', concerts: 'TicketsMarche & Shows (4)', culture: 'Oazis & Culturewheel (3)' };
 
       const activeShows = THEATRES_SHOWS.filter(th => !th.eventDate || !isExpired(th.eventDate, th.eventTime));
       const filtered = activeShows.filter(th => {
         if (state.theatreKind !== 'all' && th.kind !== state.theatreKind) return false;
+        if (th.eventDate && !matchesGlobalDate(th.eventDate)) return false;
+        if (!matchesGlobalArea(`${th.venue_ar} ${th.venue_en}`)) return false;
+        if (state.statusFilter === 'free' && !/free|مجاني|0\s*(egp|le)/i.test(th.price || '')) return false;
         if (q) {
           const hay = `${th.title_ar} ${th.title_en} ${th.venue_ar} ${th.venue_en} ${th.cat_ar} ${th.cat_en}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -932,7 +865,7 @@
         <section class="space-y-4">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
-              <h2 class="text-xl font-extrabold text-slate-900">🎭 ${isAr ? 'المسارح والعروض الحية — ديسمبر 2026 (18)' : 'Theatres & Live Shows — December 2026 (18)'}</h2>
+              <h2 class="text-xl font-extrabold text-slate-900">🎭 ${isAr ? 'المسارح، الحفلات والمطربين — ديسمبر 2026 (30)' : 'Theatres, Parties & Live Singers — December 2026 (30)'}</h2>
               <p class="text-xs text-slate-500">${isAr ? 'البالون، الطليعة، القومي، الجمهورية، السيرك القومي، دار الأوبرا، ساقية الصاوي وتياترو 90' : 'Balloon, El Taliaa, National, Gomhouria, National Circus, Opera House, Culturewheel & Teatro 90'}</p>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -1141,234 +1074,48 @@
 
     document.getElementById('langToggleBtn').addEventListener('click', () => {
       state.lang = state.lang === 'ar' ? 'en' : 'ar';
-  
-    // === Firebase Firestore Live Sync ===
-    // Replace the placeholder values below with your Firebase Project Config from Firebase Console
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyDlk8dd9K1d8VBMa9zvlv0weJiBjPrwPqk",
-      authDomain: "hi-citystars-concierge.firebaseapp.com",
-      projectId: "hi-citystars-concierge",
-      storageBucket: "hi-citystars-concierge.firebasestorage.app",
-      messagingSenderId: "506843250014",
-      appId: "1:506843250014:web:021bb12dbb68bf962c23cf",
-      measurementId: "G-HSW7Y5TZEH"
-    };
-
-    function initFirebaseSync() {
-      const badge = document.getElementById('syncBadge');
-      const isConfigured = FIREBASE_CONFIG.projectId && !FIREBASE_CONFIG.projectId.startsWith('YOUR_') && typeof firebase !== 'undefined';
-      if (!isConfigured) {
-        if (badge) badge.textContent = state.lang === 'ar' ? 'بيانات محلية (جاهز لـ Firebase)' : 'Local Data (Firebase Ready)';
-        return;
-      }
-      try {
-        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-        const db = firebase.firestore();
-        if (badge) badge.textContent = state.lang === 'ar' ? 'متصل بـ Firebase مباشر' : 'Firebase Live Sync';
-
-        const bindings = [
-          ['matches', rows => { if (rows.length) MATCHES = rows; }],
-          ['theatres_shows', rows => { if (rows.length) THEATRES_SHOWS = rows; }],
-          ['dining_places', rows => { if (rows.length) DINING_PLACES = rows; }],
-          ['landmarks', rows => { if (rows.length) LANDMARKS_EVENTS = rows; }],
-          ['cinema_movies', rows => { if (rows.length) CINEMA_MOVIES = rows; }],
-          ['local_food', rows => { if (rows.length) LOCAL_FOOD = rows; }],
-          ['medical_places', rows => { if (rows.length) MEDICAL_PLACES = rows; }]
-        ];
-
-        bindings.forEach(([col, apply]) => {
-          db.collection(col).onSnapshot(snap => {
-            const rows = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-            apply(rows);
-            render();
-          }, err => {
-            if (badge) badge.textContent = state.lang === 'ar' ? 'وضع عدم الاتصال' : 'Offline Fallback';
-          });
-        });
-      } catch (e) {
-        if (badge) badge.textContent = state.lang === 'ar' ? 'بيانات محلية' : 'Local Fallback';
-      }
-    }
-
-    document.getElementById('exportFirebaseBtn').addEventListener('click', () => {
-      const payload = {
-        matches: MATCHES,
-        theatres_shows: THEATRES_SHOWS,
-        dining_places: DINING_PLACES,
-        landmarks: LANDMARKS_EVENTS,
-        cinema_movies: CINEMA_MOVIES,
-        local_food: LOCAL_FOOD,
-        medical_places: MEDICAL_PLACES
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'citystars_firestore_seed.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast(state.lang === 'ar' ? 'تم تصدير ملف البيانات لـ Firebase!' : 'Exported Firestore seed JSON!');
-    });
-
-    initFirebaseSync();
-    render();
+      render();
     });
 
     document.getElementById('globalSearch').addEventListener('input', (e) => {
       state.search = e.target.value;
-  
-    // === Firebase Firestore Live Sync ===
-    // Replace the placeholder values below with your Firebase Project Config from Firebase Console
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyDlk8dd9K1d8VBMa9zvlv0weJiBjPrwPqk",
-      authDomain: "hi-citystars-concierge.firebaseapp.com",
-      projectId: "hi-citystars-concierge",
-      storageBucket: "hi-citystars-concierge.firebasestorage.app",
-      messagingSenderId: "506843250014",
-      appId: "1:506843250014:web:021bb12dbb68bf962c23cf",
-      measurementId: "G-HSW7Y5TZEH"
-    };
-
-    function initFirebaseSync() {
-      const badge = document.getElementById('syncBadge');
-      const isConfigured = FIREBASE_CONFIG.projectId && !FIREBASE_CONFIG.projectId.startsWith('YOUR_') && typeof firebase !== 'undefined';
-      if (!isConfigured) {
-        if (badge) badge.textContent = state.lang === 'ar' ? 'بيانات محلية (جاهز لـ Firebase)' : 'Local Data (Firebase Ready)';
-        return;
-      }
-      try {
-        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-        const db = firebase.firestore();
-        if (badge) badge.textContent = state.lang === 'ar' ? 'متصل بـ Firebase مباشر' : 'Firebase Live Sync';
-
-        const bindings = [
-          ['matches', rows => { if (rows.length) MATCHES = rows; }],
-          ['theatres_shows', rows => { if (rows.length) THEATRES_SHOWS = rows; }],
-          ['dining_places', rows => { if (rows.length) DINING_PLACES = rows; }],
-          ['landmarks', rows => { if (rows.length) LANDMARKS_EVENTS = rows; }],
-          ['cinema_movies', rows => { if (rows.length) CINEMA_MOVIES = rows; }],
-          ['local_food', rows => { if (rows.length) LOCAL_FOOD = rows; }],
-          ['medical_places', rows => { if (rows.length) MEDICAL_PLACES = rows; }]
-        ];
-
-        bindings.forEach(([col, apply]) => {
-          db.collection(col).onSnapshot(snap => {
-            const rows = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-            apply(rows);
-            render();
-          }, err => {
-            if (badge) badge.textContent = state.lang === 'ar' ? 'وضع عدم الاتصال' : 'Offline Fallback';
-          });
-        });
-      } catch (e) {
-        if (badge) badge.textContent = state.lang === 'ar' ? 'بيانات محلية' : 'Local Fallback';
-      }
-    }
-
-    document.getElementById('exportFirebaseBtn').addEventListener('click', () => {
-      const payload = {
-        matches: MATCHES,
-        theatres_shows: THEATRES_SHOWS,
-        dining_places: DINING_PLACES,
-        landmarks: LANDMARKS_EVENTS,
-        cinema_movies: CINEMA_MOVIES,
-        local_food: LOCAL_FOOD,
-        medical_places: MEDICAL_PLACES
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'citystars_firestore_seed.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast(state.lang === 'ar' ? 'تم تصدير ملف البيانات لـ Firebase!' : 'Exported Firestore seed JSON!');
+      render();
     });
 
-    initFirebaseSync();
-    render();
+    document.getElementById('dateFilterSelect').addEventListener('change', (e) => {
+      state.dateFilter = e.target.value;
+      document.getElementById('customDateWrap').classList.toggle('hidden', state.dateFilter !== 'custom');
+      render();
+    });
+    document.getElementById('customFromDate').addEventListener('change', (e) => { state.customFrom = e.target.value; render(); });
+    document.getElementById('customToDate').addEventListener('change', (e) => { state.customTo = e.target.value; render(); });
+    document.getElementById('areaFilterSelect').addEventListener('change', (e) => { state.areaFilter = e.target.value; render(); });
+    document.getElementById('statusFilterSelect').addEventListener('change', (e) => { state.statusFilter = e.target.value; render(); });
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      state.search = '';
+      state.dateFilter = 'all';
+      state.customFrom = '';
+      state.customTo = '';
+      state.areaFilter = 'all';
+      state.statusFilter = 'all';
+      state.footballScope = 'all';
+      state.footballTournament = 'all';
+      state.footballStatus = 'all';
+      state.diningFilter = 'all';
+      state.theatreKind = 'all';
+      state.landmarkRegion = 'all';
+      document.getElementById('globalSearch').value = '';
+      document.getElementById('dateFilterSelect').value = 'all';
+      document.getElementById('areaFilterSelect').value = 'all';
+      document.getElementById('statusFilterSelect').value = 'all';
+      document.getElementById('customDateWrap').classList.add('hidden');
+      render();
     });
 
     document.querySelectorAll('.quick-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.activeTab = btn.dataset.quick;
-    
-    // === Firebase Firestore Live Sync ===
-    // Replace the placeholder values below with your Firebase Project Config from Firebase Console
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyDlk8dd9K1d8VBMa9zvlv0weJiBjPrwPqk",
-      authDomain: "hi-citystars-concierge.firebaseapp.com",
-      projectId: "hi-citystars-concierge",
-      storageBucket: "hi-citystars-concierge.firebasestorage.app",
-      messagingSenderId: "506843250014",
-      appId: "1:506843250014:web:021bb12dbb68bf962c23cf",
-      measurementId: "G-HSW7Y5TZEH"
-    };
-
-    function initFirebaseSync() {
-      const badge = document.getElementById('syncBadge');
-      const isConfigured = FIREBASE_CONFIG.projectId && !FIREBASE_CONFIG.projectId.startsWith('YOUR_') && typeof firebase !== 'undefined';
-      if (!isConfigured) {
-        if (badge) badge.textContent = state.lang === 'ar' ? 'بيانات محلية (جاهز لـ Firebase)' : 'Local Data (Firebase Ready)';
-        return;
-      }
-      try {
-        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-        const db = firebase.firestore();
-        if (badge) badge.textContent = state.lang === 'ar' ? 'متصل بـ Firebase مباشر' : 'Firebase Live Sync';
-
-        const bindings = [
-          ['matches', rows => { if (rows.length) MATCHES = rows; }],
-          ['theatres_shows', rows => { if (rows.length) THEATRES_SHOWS = rows; }],
-          ['dining_places', rows => { if (rows.length) DINING_PLACES = rows; }],
-          ['landmarks', rows => { if (rows.length) LANDMARKS_EVENTS = rows; }],
-          ['cinema_movies', rows => { if (rows.length) CINEMA_MOVIES = rows; }],
-          ['local_food', rows => { if (rows.length) LOCAL_FOOD = rows; }],
-          ['medical_places', rows => { if (rows.length) MEDICAL_PLACES = rows; }]
-        ];
-
-        bindings.forEach(([col, apply]) => {
-          db.collection(col).onSnapshot(snap => {
-            const rows = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-            apply(rows);
-            render();
-          }, err => {
-            if (badge) badge.textContent = state.lang === 'ar' ? 'وضع عدم الاتصال' : 'Offline Fallback';
-          });
-        });
-      } catch (e) {
-        if (badge) badge.textContent = state.lang === 'ar' ? 'بيانات محلية' : 'Local Fallback';
-      }
-    }
-
-    document.getElementById('exportFirebaseBtn').addEventListener('click', () => {
-      const payload = {
-        matches: MATCHES,
-        theatres_shows: THEATRES_SHOWS,
-        dining_places: DINING_PLACES,
-        landmarks: LANDMARKS_EVENTS,
-        cinema_movies: CINEMA_MOVIES,
-        local_food: LOCAL_FOOD,
-        medical_places: MEDICAL_PLACES
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'citystars_firestore_seed.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast(state.lang === 'ar' ? 'تم تصدير ملف البيانات لـ Firebase!' : 'Exported Firestore seed JSON!');
-    });
-
-    initFirebaseSync();
-    render();
+      render();
         document.getElementById('mainContent').scrollIntoView({ behavior: 'smooth' });
       });
     });
@@ -1385,79 +1132,7 @@
     document.getElementById('clearSavedBtn').addEventListener('click', () => {
       state.saved.clear();
       persistSaved();
-  
-    // === Firebase Firestore Live Sync ===
-    // Replace the placeholder values below with your Firebase Project Config from Firebase Console
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyDlk8dd9K1d8VBMa9zvlv0weJiBjPrwPqk",
-      authDomain: "hi-citystars-concierge.firebaseapp.com",
-      projectId: "hi-citystars-concierge",
-      storageBucket: "hi-citystars-concierge.firebasestorage.app",
-      messagingSenderId: "506843250014",
-      appId: "1:506843250014:web:021bb12dbb68bf962c23cf",
-      measurementId: "G-HSW7Y5TZEH"
-    };
-
-    function initFirebaseSync() {
-      const badge = document.getElementById('syncBadge');
-      const isConfigured = FIREBASE_CONFIG.projectId && !FIREBASE_CONFIG.projectId.startsWith('YOUR_') && typeof firebase !== 'undefined';
-      if (!isConfigured) {
-        if (badge) badge.textContent = state.lang === 'ar' ? 'بيانات محلية (جاهز لـ Firebase)' : 'Local Data (Firebase Ready)';
-        return;
-      }
-      try {
-        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-        const db = firebase.firestore();
-        if (badge) badge.textContent = state.lang === 'ar' ? 'متصل بـ Firebase مباشر' : 'Firebase Live Sync';
-
-        const bindings = [
-          ['matches', rows => { if (rows.length) MATCHES = rows; }],
-          ['theatres_shows', rows => { if (rows.length) THEATRES_SHOWS = rows; }],
-          ['dining_places', rows => { if (rows.length) DINING_PLACES = rows; }],
-          ['landmarks', rows => { if (rows.length) LANDMARKS_EVENTS = rows; }],
-          ['cinema_movies', rows => { if (rows.length) CINEMA_MOVIES = rows; }],
-          ['local_food', rows => { if (rows.length) LOCAL_FOOD = rows; }],
-          ['medical_places', rows => { if (rows.length) MEDICAL_PLACES = rows; }]
-        ];
-
-        bindings.forEach(([col, apply]) => {
-          db.collection(col).onSnapshot(snap => {
-            const rows = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-            apply(rows);
-            render();
-          }, err => {
-            if (badge) badge.textContent = state.lang === 'ar' ? 'وضع عدم الاتصال' : 'Offline Fallback';
-          });
-        });
-      } catch (e) {
-        if (badge) badge.textContent = state.lang === 'ar' ? 'بيانات محلية' : 'Local Fallback';
-      }
-    }
-
-    document.getElementById('exportFirebaseBtn').addEventListener('click', () => {
-      const payload = {
-        matches: MATCHES,
-        theatres_shows: THEATRES_SHOWS,
-        dining_places: DINING_PLACES,
-        landmarks: LANDMARKS_EVENTS,
-        cinema_movies: CINEMA_MOVIES,
-        local_food: LOCAL_FOOD,
-        medical_places: MEDICAL_PLACES
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'citystars_firestore_seed.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast(state.lang === 'ar' ? 'تم تصدير ملف البيانات لـ Firebase!' : 'Exported Firestore seed JSON!');
-    });
-
-    initFirebaseSync();
-    render();
+      render();
       renderModalSaved();
     });
 
@@ -1551,7 +1226,31 @@
       showToast(state.lang === 'ar' ? 'تم تصدير ملف البيانات لـ Firebase!' : 'Exported Firestore seed JSON!');
     });
 
+
+    async function loadDailyLiveJson() {
+      try {
+        const res = await fetch('./data/daily-live.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.weather) {
+          I18N.ar.weatherBadge = data.weather.ar || I18N.ar.weatherBadge;
+          I18N.en.weatherBadge = data.weather.en || I18N.en.weatherBadge;
+        }
+        if (Array.isArray(data.matches) && data.matches.length) {
+          const byKey = new Map();
+          MATCHES.forEach(m => byKey.set(`${m.date}_${m.home_en}_${m.away_en}`.toLowerCase(), m));
+          data.matches.forEach(m => {
+            const k = `${m.date}_${m.home_en}_${m.away_en}`.toLowerCase();
+            if (!byKey.has(k)) MATCHES.push(m);
+            else Object.assign(byKey.get(k), { score: m.score, status: m.status, time: m.time });
+          });
+        }
+        render();
+      } catch (e) {}
+    }
+
     initFirebaseSync();
+    loadDailyLiveJson();
     render();
   </script>
 </body>
