@@ -46,8 +46,18 @@ jobs:
       - name: Install Capacitor & Generate Android Project
         run: |
           npm install
-          npx cap add android
+          [ -d android ] || npx cap add android
           npx cap sync android
+      - name: Apply Custom App Icon
+        run: |
+          if [ -f "www/assets/logo.png" ]; then
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            for dir in android/app/src/main/res/mipmap-*; do
+              cp www/assets/logo.png "$dir/ic_launcher.png"
+              cp www/assets/logo.png "$dir/ic_launcher_round.png"
+              cp www/assets/logo.png "$dir/ic_launcher_foreground.png"
+            done
+          fi
       - name: Build Debug APK
         run: |
           cd android
