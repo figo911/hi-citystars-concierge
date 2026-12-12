@@ -55,14 +55,14 @@
           </div>
           <h2 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold mb-2">دليل الكونسييرج اليومي — الرياضة، المطاعم، المسارح، السينما والطوارئ</h2>
           <p id="heroDesc" class="text-sm sm:text-base text-emerald-100 leading-relaxed">
-            محدّث تلقائيًا بتوقيت القاهرة (يُخفي المباريات والعروض المنتهية تلقائيًا): جميع البطولات الـ 10، 55 مطعمًا وكافيه (منها 39 بالقاهرة و16 بإطلالة على النيل)، المسارح والعروض، الأكلات الشعبية، سينما سيتي ستارز وVOX ألماظة، والمستشفيات والصيدليات 24 ساعة.
+            محدّث تلقائيًا بتوقيت القاهرة (يُخفي المباريات والعروض المنتهية تلقائيًا): جميع البطولات الـ 13، 55 مطعمًا وكافيه (منها 39 بالقاهرة و16 بإطلالة على النيل)، المسارح والعروض، الأكلات الشعبية، سينما سيتي ستارز وVOX ألماظة، والمستشفيات والصيدليات 24 ساعة.
           </p>
         </div>
 
         <!-- Quick Action Buttons (All Functional) -->
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 shrink-0">
           <button type="button" data-quick="football" class="quick-btn px-3 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs sm:text-sm transition text-center shadow">
-            ⚽ <span data-i18n="qaFootball">بطولات الكرة (10)</span>
+            ⚽ <span data-i18n="qaFootball">بطولات الكرة (13)</span>
           </button>
           <button type="button" data-quick="dining" class="quick-btn px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition text-center">
             🍽️ <span data-i18n="qaDining">المطاعم والنيل (43)</span>
@@ -181,6 +181,9 @@
 
     const TOURNAMENTS = [
       { id: 'egyptian_pl', scope: 'egyptian', name_ar: 'الدوري المصري الممتاز', name_en: 'Egyptian Premier League', url: 'https://www.filgoal.com/championships/1184' },
+      { id: 'egypt_cup', scope: 'egyptian', name_ar: 'كأس مصر', name_en: 'Egypt Cup', url: 'https://www.efa.com.eg/ar/' },
+      { id: 'capital_cup', scope: 'egyptian', name_ar: 'كأس عاصمة مصر', name_en: 'Egypt Capital Cup', url: 'https://www.efa.com.eg/ar/%D8%A8%D8%B7%D9%88%D9%84%D8%A7%D8%AA/%D9%83%D8%A3%D8%B3-%D8%B9%D8%A7%D8%B5%D9%85%D8%A9-%D9%85%D8%B5%D8%B1/' },
+      { id: 'saudi_pl', scope: 'arab', name_ar: 'دوري روشن السعودي', name_en: 'Roshn Saudi League', url: 'https://www.spl.com.sa/' },
       { id: 'caf_cl', scope: 'african', name_ar: 'دوري أبطال إفريقيا', name_en: 'CAF Champions League', url: 'https://www.cafonline.com/caf-champions-league/' },
       { id: 'caf_cc', scope: 'african', name_ar: 'كأس الكونفدرالية الإفريقية', name_en: 'CAF Confederation Cup', url: 'https://www.cafonline.com/caf-confederation-cup/' },
       { id: 'epl', scope: 'european', name_ar: 'الدوري الإنجليزي الممتاز', name_en: 'English Premier League', url: 'https://www.premierleague.com/fixtures' },
@@ -198,6 +201,26 @@
       { id: 'm_epl_eg_9', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-15', time: '17:00', home_ar: 'الأهلي', home_en: 'Al Ahly', away_ar: 'بترول أسيوط', away_en: 'Asyut Petroleum', score: 'vs', round_ar: 'الجولة 11 · ستاد القاهرة', round_en: 'Round 11 · Cairo Int’l Stadium', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
       { id: 'm_epl_eg_10', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-16', time: '20:00', home_ar: 'المصري', home_en: 'Al Masry', away_ar: 'غزل المحلة', away_en: 'Ghazl El Mahalla', score: 'vs', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
       { id: 'm_epl_eg_11', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-28', time: '20:00', home_ar: 'الزمالك', home_en: 'Zamalek', away_ar: 'بيراميدز', away_en: 'Pyramids FC', score: 'vs', round_ar: 'الجولة 13 · 30 يونيو', round_en: 'Round 13 · 30 June Stadium', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+
+      { id: 'm_egcup_1', t: 'egypt_cup', status: 'upcoming', date: '2026-12-31', time: '17:00', home_ar: 'بيراميدز', home_en: 'Pyramids FC', away_ar: 'البنك الأهلي', away_en: 'National Bank', score: 'vs', round_ar: 'دور الـ16 · الدفاع الجوي', round_en: 'Round of 16 · Air Defense Stadium', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_egcup_2', t: 'egypt_cup', status: 'upcoming', date: '2026-12-31', time: '17:00', home_ar: 'الزمالك', home_en: 'Zamalek', away_ar: 'إنبي', away_en: 'ENPPI', score: 'vs', round_ar: 'دور الـ16 · هيئة قناة السويس', round_en: 'Round of 16 · Suez Canal Stadium', channel: 'ON Time Sports 2', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_egcup_3', t: 'egypt_cup', status: 'upcoming', date: '2027-01-01', time: '17:00', home_ar: 'الأهلي', home_en: 'Al Ahly', away_ar: 'بتروجيت', away_en: 'Petrojet', score: 'vs', round_ar: 'دور الـ16 · ستاد السلام', round_en: 'Round of 16 · Al Salam Stadium', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+
+      { id: 'm_capcup_1', t: 'capital_cup', status: 'upcoming', date: '2027-01-12', time: '17:00', home_ar: 'البنك الأهلي', home_en: 'National Bank', away_ar: 'بيراميدز', away_en: 'Pyramids FC', score: 'vs', round_ar: 'دور المجموعات · ج4', round_en: 'Group Stage · R4', channel: 'ON Time Sports 2', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_capcup_2', t: 'capital_cup', status: 'upcoming', date: '2027-01-12', time: '20:00', home_ar: 'الزمالك', home_en: 'Zamalek', away_ar: 'الاتحاد السكندري', away_en: 'Al Ittihad Alexandria', score: 'vs', round_ar: 'دور المجموعات · ج4 · ستاد القاهرة', round_en: 'Group Stage · R4 · Cairo Int’l Stadium', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_capcup_3', t: 'capital_cup', status: 'upcoming', date: '2027-01-12', time: '20:00', home_ar: 'سموحة', home_en: 'Smouha', away_ar: 'القناة', away_en: 'El Qanah', score: 'vs', round_ar: 'دور المجموعات · ج4 · برج العرب', round_en: 'Group Stage · R4 · Borg El Arab', channel: 'ON Time Sports', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_capcup_4', t: 'capital_cup', status: 'upcoming', date: '2027-01-13', time: '17:00', home_ar: 'الجونة', home_en: 'El Gouna', away_ar: 'بترول أسيوط', away_en: 'Asyut Petroleum', score: 'vs', round_ar: 'دور المجموعات · ج4', round_en: 'Group Stage · R4', channel: 'ON Time Sports 2', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_capcup_5', t: 'capital_cup', status: 'upcoming', date: '2027-01-13', time: '20:00', home_ar: 'إنبي', home_en: 'ENPPI', away_ar: 'الأهلي', away_en: 'Al Ahly', score: 'vs', round_ar: 'دور المجموعات · ج4', round_en: 'Group Stage · R4', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_capcup_6', t: 'capital_cup', status: 'upcoming', date: '2027-01-14', time: '20:00', home_ar: 'وادي دجلة', home_en: 'Wadi Degla', away_ar: 'طلائع الجيش', away_en: "Tala'ea El Gaish", score: 'vs', round_ar: 'دور المجموعات · ج4', round_en: 'Group Stage · R4', channel: 'ON Time Sports 2', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_capcup_7', t: 'capital_cup', status: 'upcoming', date: '2027-01-14', time: '20:00', home_ar: 'غزل المحلة', home_en: 'Ghazl El Mahalla', away_ar: 'بتروجيت', away_en: 'Petrojet', score: 'vs', round_ar: 'دور المجموعات · ج4', round_en: 'Group Stage · R4', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+
+      { id: 'm_spl_1', t: 'saudi_pl', status: 'upcoming', date: '2026-12-14', time: '18:30', home_ar: 'الخلود', home_en: 'Al-Kholood', away_ar: 'الاتحاد', away_en: 'Al-Ittihad', score: 'vs', round_ar: 'الجولة 18', round_en: 'Matchweek 18', channel: 'ثمانية (Thmanyah)', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_spl_2', t: 'saudi_pl', status: 'upcoming', date: '2026-12-15', time: '19:30', home_ar: 'الأهلي السعودي', home_en: 'Al-Ahli', away_ar: 'الاتفاق', away_en: 'Al-Ettifaq', score: 'vs', round_ar: 'الجولة 16 · جدة', round_en: 'Matchweek 16 · Jeddah', channel: 'ثمانية (Thmanyah)', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_spl_3', t: 'saudi_pl', status: 'upcoming', date: '2026-12-16', time: '19:30', home_ar: 'الفيحاء', home_en: 'Al-Fayha', away_ar: 'النصر', away_en: 'Al-Nassr', score: 'vs', round_ar: 'الجولة 16 · المجمعة', round_en: 'Matchweek 16 · Al Majma’ah', channel: 'ثمانية (Thmanyah)', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_spl_4', t: 'saudi_pl', status: 'upcoming', date: '2026-12-17', time: '19:30', home_ar: 'الهلال', home_en: 'Al-Hilal', away_ar: 'أبها', away_en: 'Abha', score: 'vs', round_ar: 'الجولة 16 · المملكة أرينا', round_en: 'Matchweek 16 · Kingdom Arena', channel: 'ثمانية (Thmanyah)', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_spl_5', t: 'saudi_pl', status: 'upcoming', date: '2026-12-19', time: '18:30', home_ar: 'الاتحاد', home_en: 'Al-Ittihad', away_ar: 'الشباب', away_en: 'Al-Shabab', score: 'vs', round_ar: 'الجولة 9 · جدة', round_en: 'Matchweek 9 · Jeddah', channel: 'ثمانية (Thmanyah)', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_spl_6', t: 'saudi_pl', status: 'upcoming', date: '2026-12-21', time: '16:45', home_ar: 'الرياض', home_en: 'Al-Riyadh', away_ar: 'الهلال', away_en: 'Al-Hilal', score: 'vs', round_ar: 'الجولة 9 · الرياض', round_en: 'Matchweek 9 · Riyadh', channel: 'ثمانية (Thmanyah)', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_spl_7', t: 'saudi_pl', status: 'upcoming', date: '2027-01-01', time: '19:30', home_ar: 'النصر', home_en: 'Al-Nassr', away_ar: 'الهلال', away_en: 'Al-Hilal', score: 'vs', round_ar: 'ديربي الرياض · الجولة 17', round_en: 'Riyadh Derby · Matchweek 17', channel: 'ثمانية (Thmanyah)', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
 
       { id: 'm_cafcl_2', t: 'caf_cl', status: 'upcoming', date: '2026-12-18', time: '18:00', home_ar: 'بيراميدز', home_en: 'Pyramids FC', away_ar: 'الهلال السوداني', away_en: 'Al-Hilal S.C.', score: 'vs', round_ar: 'المجموعة D · ج3', round_en: 'Group D · MD3', channel: 'beIN SPORTS HD 6', commentator_ar: 'علي محمد علي (متوقع)', commentator_en: 'Ali Mohamed Ali (TBC)' },
       { id: 'm_cafcl_3', t: 'caf_cl', status: 'upcoming', date: '2026-12-19', time: 'TBD', home_ar: 'الزمالك', home_en: 'Zamalek', away_ar: 'يانغ أفريكانز', away_en: 'Young Africans', score: 'vs', round_ar: 'دور المجموعات · ج3', round_en: 'Group Stage · MD3', channel: 'beIN SPORTS HD 6', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
@@ -381,8 +404,8 @@
         langBtn: 'English',
         weatherBadge: 'مدينة نصر: 18°C غائم جزئيًا · احتمال الأمطار 0%',
         heroTitle: 'دليل الكونسييرج اليومي — الرياضة، المطاعم، المسارح، السينما والطوارئ',
-        heroDesc: 'محدّث تلقائيًا بتوقيت القاهرة (يُخفي المباريات والعروض المنتهية تلقائيًا): جميع البطولات الـ 10، 55 مطعمًا وكافيه (منها 39 بالقاهرة و16 بإطلالة على النيل)، المسارح والعروض، الأكلات الشعبية، سينما سيتي ستارز وVOX ألماظة، والمستشفيات والصيدليات 24 ساعة.',
-        qaFootball: 'بطولات الكرة (10)',
+        heroDesc: 'محدّث تلقائيًا بتوقيت القاهرة (يُخفي المباريات والعروض المنتهية تلقائيًا): جميع البطولات الـ 13، 55 مطعمًا وكافيه (منها 39 بالقاهرة و16 بإطلالة على النيل)، المسارح والعروض، الأكلات الشعبية، سينما سيتي ستارز وVOX ألماظة، والمستشفيات والصيدليات 24 ساعة.',
+        qaFootball: 'بطولات الكرة (13)',
         qaDining: 'المطاعم والنيل (43)',
         qaLocalFood: 'أكلات شعبية وسريعة',
         qaTheatres: 'المسارح والعروض',
@@ -391,16 +414,16 @@
         searchPh: 'ابحث عن فريق، مطعم، مسرح، كشري...',
         tabs: {
           all: 'الكل',
-          football: '⚽ كرة القدم (10)',
+          football: '⚽ كرة القدم (13)',
           dining: '🍽️ المطاعم والنيل (55)',
           localfood: '🥙 أكلات شعبية وسريعة (7)',
           parties: '🎤 الحفلات والمطربين (20)',
           theatres: '🎭 المسارح والعروض (18)',
           cinema: '🎬 السينما (9)',
-          landmarks: '🏛️ المعالم، المساجد، الكنائس ومصر القديمة وExperience Egypt (34)',
+          landmarks: '🏛️ Cairo Visits (34)',
           medical: '🏥 الطوارئ (6)'
         },
-        scopes: { all: 'كل الأقسام', egyptian: 'الكرة المصرية والدوري', african: 'الكرة الإفريقية (CAF)', european: 'الكرة الأوروبية والعالمية' },
+        scopes: { all: 'كل الأقسام', egyptian: 'الكرة المصرية (الدوري والكأس)', arab: 'دوري روشن السعودي', african: 'الكرة الإفريقية (CAF)', european: 'الكرة الأوروبية والعالمية' },
         statusFilters: { all: 'الكل', upcoming: 'مباريات قادمة', result: 'نتائج حديثة' },
         diningFilters: {
           all: 'الكل (55)',
@@ -441,7 +464,7 @@
         weatherBadge: 'Nasr City: 18°C Partly cloudy · 0% rain chance',
         heroTitle: 'Daily Concierge Guide — Football, Dining, Theatres, Cinema & Medical',
         heroDesc: 'Auto-filtered to Cairo Time (expired matches & events are removed automatically): all 10 football leagues, 43 dining spots (30 in Cairo & 16 Nile-view), Theatres & Shows, Local Food & Fast Food, VOX Citystars cinema, and 24h hospitals & pharmacies.',
-        qaFootball: 'Football Hub (10)',
+        qaFootball: 'Football Hub (13)',
         qaDining: 'Cairo & Nile Dining (43)',
         qaLocalFood: 'Local & Fast Food',
         qaTheatres: 'Theatres & Shows',
@@ -450,7 +473,7 @@
         searchPh: 'Search team, restaurant, theatre, koshary...',
         tabs: {
           all: 'All',
-          football: '⚽ Football (10)',
+          football: '⚽ Football (13)',
           dining: '🍽️ Dining & Nile (55)',
           localfood: '🥙 Local & Fast Food (7)',
           parties: '🎤 Parties & Singers (20)',
@@ -459,7 +482,7 @@
           landmarks: '🏛️ Landmarks, Mosques & Old Cairo & Experience Egypt (34)',
           medical: '🏥 Medical (6)'
         },
-        scopes: { all: 'All Scopes', egyptian: 'Egyptian Football & League', african: 'African Cups (CAF)', european: 'European & International' },
+        scopes: { all: 'All Scopes', egyptian: 'Egyptian League & Cups', arab: 'Roshn Saudi League', african: 'African Cups (CAF)', european: 'European & International' },
         statusFilters: { all: 'All', upcoming: 'Upcoming', result: 'Results' },
         diningFilters: {
           all: 'All (55)',
@@ -500,6 +523,7 @@
       footballScope: 'all',
       footballTournament: 'all',
       footballStatus: 'all',
+      footballTeam: 'all',
       diningFilter: 'all',
       landmarkRegion: 'all',
       theatreKind: 'all',
@@ -654,6 +678,9 @@
     
     const LEAGUE_MEDIA = {
       egyptian_pl: { logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/2321.png', grad: 'from-emerald-900 via-emerald-800 to-amber-700', icon: '🇪🇬' },
+      egypt_cup: { logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/2321.png', grad: 'from-amber-700 via-red-800 to-slate-950', icon: '🏆' },
+      capital_cup: { logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/2321.png', grad: 'from-emerald-950 via-teal-800 to-amber-700', icon: '🥇' },
+      saudi_pl: { logo: 'https://thumb.wikimedia.org/wikipedia/en/thumb/7/75/Roshn_Saudi_League_Logo.svg/250px-Roshn_Saudi_League_Logo.svg.png', grad: 'from-emerald-800 via-green-900 to-slate-950', icon: '🇸🇦' },
       caf_cl: { logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/2320.png', grad: 'from-amber-700 via-emerald-900 to-slate-900', icon: '🏆' },
       caf_cc: { logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/2322.png', grad: 'from-amber-800 via-orange-900 to-slate-900', icon: '🌍' },
       epl: { logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/23.png', grad: 'from-purple-900 via-indigo-900 to-fuchsia-900', icon: '🦁' },
@@ -680,9 +707,40 @@
       'Al Ahly': 8242, 'Zamalek': 8244, 'Pyramids FC': 19292, 'Raja Casablanca': 8254
     };
 
+    const TEAM_LOGO_MAP = {
+      'Al Ahly': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/JdNbaaw7JlDHvPHZaX2V2A_500x500.png',
+      'Zamalek': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/RDTXHVLGhO3Emt27QslOCw_500x500.png',
+      'Pyramids FC': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/_880UCbaux4wc8GngA9SLw_500x500.png',
+      'Smouha': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/tNPfkGsEtn0ZZdlG1vT6Jg_500x500.png',
+      'Al Masry': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/MMwEkEl3UO9A2Ci3g50-FA_500x500.png',
+      'Ghazl El Mahalla': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/t8Q3eQwe2ZXlf9N5aUEW-Q_500x500.png',
+      'ENPPI': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/e4CzdY1UfotvmvS2wztDDg_500x500.png',
+      'Petrojet': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/_mDTvTVLBn68MuYkMaxxzQ_500x500.png',
+      "Tala'ea El Gaish": 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/cNxQjpgmnFNRp3CzDW8PPw_500x500.png',
+      'El Gouna': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/yRtt7NzQD0M1gRfv0QlQOg_500x500.png',
+      'Wadi Degla': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/eT3S17nByHOKFcdaw9uJvA_500x500.png',
+      'Al Ittihad Alexandria': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/T5_q5gr5Tdu9pPTm-x6-UA_500x500.png',
+      'Al Mokawloon': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Ra_Fuh-xdYTK41_UUigPVA_500x500.png',
+      'Al-Hilal': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/44LCSbthsfHKW9YOATA18A_500x500.png',
+      'Al-Nassr': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Nassr_FC_Logo.svg/330px-Nassr_FC_Logo.svg.png',
+      'Al-Ittihad': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/k761oMcCsgY5nsGkk7aY_Q_500x500.png',
+      'Al-Ahli': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/LHnZxDvePnC86gjTiywYfw_500x500.png',
+      'Al-Ettifaq': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Bh5XzUYZcDLNbGLuQoNlxw_500x500.png',
+      'Al-Fayha': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/4aO-oBaomKRbAgRZlXKa0g_500x500.png',
+      'Al-Kholood': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/oxxRzHA4CRPQSLry5h5wfA_500x500.png',
+      'NEOM SC': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/4P-3UYYZMIYcEpO-Ai2-XQ_500x500.png',
+      'Al-Khaleej': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/QGy2FywhTBelV0weMFtyfQ_500x500.png',
+      'Al-Riyadh': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/BRSvnbLZTqakOrOFM_qKlA_500x500.png',
+      'Al-Taawoun': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Zm46AjNWff-3vv1JOlQKEg_500x500.png',
+      'Al-Fateh': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/NcTpnvqAQvcDSWAurWfwKw_500x500.png',
+      'Al-Hazem': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/NDQmYDlb8i7OL0NdrjQvyQ_500x500.png',
+      'Al-Faisaly': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/2eVvgZ98UBCau6mYkjHp-g_500x500.png'
+    };
+
     function renderTeamCrest(teamNameEn, explicitLogo) {
       const espnId = TEAM_ESPN_IDS[teamNameEn];
-      const logoUrl = explicitLogo || (espnId ? `https://a.espncdn.com/i/teamlogos/soccer/500/${espnId}.png` : '');
+      const mappedLogo = TEAM_LOGO_MAP[teamNameEn];
+      const logoUrl = explicitLogo || mappedLogo || (espnId ? `https://a.espncdn.com/i/teamlogos/soccer/500/${espnId}.png` : '');
       const initials = (teamNameEn || 'FC').replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'FC';
       const colors = ['bg-emerald-800', 'bg-sky-800', 'bg-rose-800', 'bg-indigo-800', 'bg-amber-700'];
       const color = colors[(teamNameEn || '').length % colors.length];
@@ -706,10 +764,37 @@
       }
 
       const activeMatches = MATCHES.filter(m => !isPastCairoDay(m.date) && (m.status === 'result' || !isExpired(m.date, m.time)));
+
+      const teamMap = new Map();
+      activeMatches.forEach(m => {
+        const addTeam = (en, ar) => {
+          if (!en) return;
+          const prev = teamMap.get(en) || { en, ar: ar || en, count: 0 };
+          prev.count += 1;
+          teamMap.set(en, prev);
+        };
+        addTeam(m.home_en, m.home_ar);
+        addTeam(m.away_en, m.away_ar);
+      });
+      if (state.footballTeam !== 'all' && !teamMap.has(state.footballTeam)) {
+        state.footballTeam = 'all';
+      }
+      const allTeams = [...teamMap.values()].sort((a, b) =>
+        (isAr ? a.ar : a.en).localeCompare((isAr ? b.ar : b.en), isAr ? 'ar' : 'en')
+      );
+      const formatTeamLabel = (tm) => {
+        if (tm.en === 'Al Ahly') return isAr ? 'الأهلي (مصر)' : 'Al Ahly (Egypt)';
+        if (tm.en === 'Al-Ahli') return isAr ? 'الأهلي السعودي' : 'Al-Ahli (Saudi)';
+        return isAr ? tm.ar : tm.en;
+      };
+      const featuredKeys = ['Al Ahly', 'Zamalek', 'Pyramids FC', 'Al-Hilal', 'Al-Nassr', 'Al-Ittihad', 'Al-Ahli', 'Liverpool', 'Real Madrid', 'Barcelona'];
+      const featuredTeams = featuredKeys.map(k => teamMap.get(k)).filter(Boolean);
+
       const filteredMatches = activeMatches.filter(m => {
         const tour = TOURNAMENTS.find(tr => tr.id === m.t);
         if (state.footballScope !== 'all' && tour.scope !== state.footballScope) return false;
         if (state.footballTournament !== 'all' && m.t !== state.footballTournament) return false;
+        if (state.footballTeam !== 'all' && m.home_en !== state.footballTeam && m.away_en !== state.footballTeam) return false;
         if (state.footballStatus !== 'all' && m.status !== state.footballStatus) return false;
         if (state.statusFilter === 'upcoming' && m.status !== 'upcoming') return false;
         if (state.statusFilter === 'result' && m.status !== 'result') return false;
@@ -734,11 +819,21 @@
       `).join('');
 
       const tourPills = [
-        `<button type="button" data-tour="all" class="tour-btn px-3 py-1.5 rounded-full text-xs font-bold transition ${state.footballTournament === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${isAr ? 'كل البطولات (10)' : 'All 10 Tournaments'}</button>`,
+        `<button type="button" data-tour="all" class="tour-btn px-3 py-1.5 rounded-full text-xs font-bold transition ${state.footballTournament === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${isAr ? 'كل البطولات (13)' : 'All 13 Tournaments'}</button>`,
         ...scopedTournaments.map(tr => {
           const cnt = activeMatches.filter(m => m.t === tr.id).length;
           return `<button type="button" data-tour="${tr.id}" class="tour-btn px-3 py-1.5 rounded-full text-xs font-bold transition ${state.footballTournament === tr.id ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${isAr ? tr.name_ar : tr.name_en} (${cnt})</button>`;
         })
+      ].join('');
+
+      const teamOptions = [
+        `<option value="all">${isAr ? `كل الأندية (${allTeams.length} نادي)` : `All Clubs (${allTeams.length})`}</option>`,
+        ...allTeams.map(tm => `<option value="${tm.en}" ${state.footballTeam === tm.en ? 'selected' : ''}>${formatTeamLabel(tm)} (${tm.count})</option>`)
+      ].join('');
+
+      const quickTeamPills = [
+        `<button type="button" data-team="all" class="team-pill-btn px-2.5 py-1 rounded-full text-[11px] font-bold transition ${state.footballTeam === 'all' ? 'bg-emerald-800 text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'}">${isAr ? 'كل الأندية' : 'All Clubs'}</button>`,
+        ...featuredTeams.map(tm => `<button type="button" data-team="${tm.en}" class="team-pill-btn px-2.5 py-1 rounded-full text-[11px] font-bold transition ${state.footballTeam === tm.en ? 'bg-emerald-800 text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'}">${formatTeamLabel(tm)} (${tm.count})</button>`)
       ].join('');
 
       const cardsHtml = filteredMatches.length ? filteredMatches.map(m => {
@@ -793,13 +888,23 @@
         <section class="space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 class="text-xl font-extrabold text-slate-900">⚽ ${isAr ? 'جدول ونتائج كرة القدم — البطولات الـ 10' : 'Football Hub — All 10 Tournaments'}</h2>
-              <p class="text-xs text-slate-500">${isAr ? 'توقيت القاهرة (UTC+2) · الدوري المصري، الإفريقية، والأوروبية' : 'Cairo Time (UTC+2) · Egyptian, African CAF & European Competitions'}</p>
+              <h2 class="text-xl font-extrabold text-slate-900">⚽ ${isAr ? 'جدول ونتائج كرة القدم — البطولات الـ 13' : 'Football Hub — All 13 Tournaments'}</h2>
+              <p class="text-xs text-slate-500">${isAr ? 'توقيت القاهرة (UTC+2) · الدوري وكأس مصر وكأس العاصمة، دوري روشن، إفريقيا وأوروبا' : 'Cairo Time (UTC+2) · Egyptian League & Cups, Roshn Saudi League, CAF & Europe'}</p>
             </div>
             <div class="flex flex-wrap gap-2">${statusHtml}</div>
           </div>
           <div class="flex flex-wrap gap-2">${scopeHtml}</div>
           <div class="flex flex-wrap gap-1.5">${tourPills}</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+              <label for="footballTeamSelect" class="text-xs font-extrabold text-emerald-950 shrink-0">🛡️ ${isAr ? 'اختر النادي لعرض كل مبارياته:' : 'Filter by Club:'}</label>
+              <div class="flex items-center gap-2 flex-1">
+                <select id="footballTeamSelect" class="w-full sm:w-72 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">${teamOptions}</select>
+                ${state.footballTeam !== 'all' ? `<button type="button" data-team="all" class="team-pill-btn px-2.5 py-1.5 rounded-xl bg-rose-100 text-rose-800 hover:bg-rose-200 text-xs font-bold shrink-0">✕ ${isAr ? 'مسح' : 'Clear'}</button>` : ''}
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">${quickTeamPills}</div>
+          </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${cardsHtml}</div>
         </section>
       `;
@@ -830,20 +935,23 @@
         return { url: 'https://upload.wikimedia.org/wikipedia/commons/9/95/Fine_Dining.jpg', grad: 'from-emerald-900 to-slate-900', icon: '🍷' };
       }
       if (category === 'parties') {
-        if (txt.includes('opera')) return { url: 'https://upload.wikimedia.org/wikipedia/commons/2/26/Al-Azhar_Mosque_01.jpg', grad: 'from-purple-800 to-slate-950', icon: '🎼' };
-        return { url: 'https://upload.wikimedia.org/wikipedia/commons/f/fe/Rock_Concert%21_%285728003919%29.jpg', grad: 'from-rose-700 to-purple-950', icon: '🎤' };
+        if (txt.includes('opera')) return { url: 'https://upload.wikimedia.org/wikipedia/commons/c/c3/Cairo_opera_house.jpg', grad: 'from-purple-900 to-slate-950', icon: '🎼' };
+        return { url: 'data:image/jpeg;base64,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', grad: 'from-emerald-950 to-slate-900', icon: '🎤', isLogo: true };
       }
       if (category === 'theatres') {
-        return { url: 'https://upload.wikimedia.org/wikipedia/commons/f/fe/Rock_Concert%21_%285728003919%29.jpg', grad: 'from-indigo-800 to-purple-950', icon: '🎭' };
+        if (txt.includes('opera') || txt.includes('ballet')) return { url: 'https://upload.wikimedia.org/wikipedia/commons/c/c3/Cairo_opera_house.jpg', grad: 'from-purple-900 to-slate-950', icon: '🩰' };
+        if (txt.includes('balloon') || txt.includes('state') || txt.includes('national') || txt.includes('puppet') || txt.includes('talia')) return { url: 'https://upload.wikimedia.org/wikipedia/commons/0/0e/Curtain-939464.jpg', grad: 'from-rose-900 to-slate-950', icon: '🎭' };
+        return { url: 'data:image/jpeg;base64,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', grad: 'from-emerald-950 to-slate-900', icon: '🎭', isLogo: true };
       }
       return { url: 'https://upload.wikimedia.org/wikipedia/commons/a/af/All_Gizah_Pyramids.jpg', grad: 'from-emerald-800 to-slate-900', icon: '✨' };
     }
 
+    const DEFAULT_LOGO_FALLBACK = 'data:image/jpeg;base64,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';
     function renderCardBanner(item, category, badgeText, badgeClass) {
       const pic = getCardImage(item, category);
       return `
         <div class="relative h-32 w-full overflow-hidden bg-gradient-to-br ${pic.grad} shrink-0">
-          <img src="${pic.url}" alt="" loading="lazy" onerror="this.style.display='none'" class="w-full h-full object-cover transition duration-300 hover:scale-105">
+          <img src="${pic.url}" alt="" loading="lazy" onerror="if(this.src!==DEFAULT_LOGO_FALLBACK){this.src=DEFAULT_LOGO_FALLBACK;this.className='w-full h-full object-cover opacity-90';}" class="w-full h-full ${pic.isLogo ? 'object-cover opacity-90' : 'object-cover'} transition duration-300 hover:scale-105">
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
           <span class="absolute top-2.5 right-2.5 text-sm bg-white/90 backdrop-blur px-2 py-0.5 rounded-lg shadow-sm">${pic.icon}</span>
           ${badgeText ? `<span class="absolute bottom-2 left-2.5 ${badgeClass || 'bg-emerald-950/85 text-white'} text-[11px] font-bold px-2 py-0.5 rounded-md backdrop-blur">${badgeText}</span>` : ''}
@@ -1192,7 +1300,7 @@
         <section class="space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 class="text-xl font-extrabold text-slate-900">🏛️ ${isAr ? 'المتاحف، المساجد، الكنائس، مصر القديمة وحصن بابليون وExperience Egypt (34)' : 'Museums, Mosques, Churches, Old Cairo & Babylon Fortress & Experience Egypt (34)'}</h2>
+              <h2 class="text-xl font-extrabold text-slate-900">🏛️ Cairo Visits (34)</h2>
               <p class="text-xs text-slate-500">${isAr ? 'أسعار التذاكر الرسمية والمواقع مع روابط الدفع المباشر عبر egymonuments.com و tickets.gem.eg (الدفع بالبطاقة)' : 'Official Dec 2026 ticket prices, locations & direct online payment via egymonuments.com & tickets.gem.eg (Card only)'}</p>
             </div>
             <div class="flex flex-wrap gap-2">${regBtns}</div>
@@ -1243,6 +1351,9 @@
       document.querySelectorAll('.scope-btn').forEach(b => b.addEventListener('click', () => { state.footballScope = b.dataset.scope; render(); }));
       document.querySelectorAll('.fstatus-btn').forEach(b => b.addEventListener('click', () => { state.footballStatus = b.dataset.fstatus; render(); }));
       document.querySelectorAll('.tour-btn').forEach(b => b.addEventListener('click', () => { state.footballTournament = b.dataset.tour; render(); }));
+      const teamSel = document.getElementById('footballTeamSelect');
+      if (teamSel) teamSel.addEventListener('change', (e) => { state.footballTeam = e.target.value; render(); });
+      document.querySelectorAll('.team-pill-btn').forEach(b => b.addEventListener('click', () => { state.footballTeam = b.dataset.team; render(); }));
       document.querySelectorAll('.dfilter-btn').forEach(b => b.addEventListener('click', () => { state.diningFilter = b.dataset.dfilter; render(); }));
       document.querySelectorAll('.lmreg-btn').forEach(b => b.addEventListener('click', () => { state.landmarkRegion = b.dataset.lmreg; render(); }));
       document.querySelectorAll('.thkind-btn').forEach(b => b.addEventListener('click', () => { state.theatreKind = b.dataset.thkind; render(); }));
@@ -1280,6 +1391,8 @@
         html = renderFootballSection() + renderPartiesSection() + renderDiningSection() + renderLocalFoodSection() + renderTheatresSection() + renderCinemaSection() + renderLandmarksSection() + renderMedicalSection();
       } else if (state.activeTab === 'football') {
         html = renderFootballSection();
+      } else if (state.activeTab === 'parties') {
+        html = renderPartiesSection();
       } else if (state.activeTab === 'dining') {
         html = renderDiningSection();
       } else if (state.activeTab === 'localfood') {
@@ -1325,6 +1438,7 @@
       state.statusFilter = 'all';
       state.footballScope = 'all';
       state.footballTournament = 'all';
+      state.footballTeam = 'all';
       state.footballStatus = 'all';
       state.diningFilter = 'all';
       state.theatreKind = 'all';
