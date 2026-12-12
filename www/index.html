@@ -1577,7 +1577,7 @@
         const res = await fetch('./data/daily-live.json', { cache: 'no-store' });
         if (!res.ok) return;
         const data = await res.json();
-        if (data.weather) {
+        if (data.weather && !window._liveWeatherLoaded) {
           I18N.ar.weatherBadge = data.weather.ar || I18N.ar.weatherBadge;
           I18N.en.weatherBadge = data.weather.en || I18N.en.weatherBadge;
         }
@@ -1594,8 +1594,51 @@
       } catch (e) {}
     }
 
+    function describeWmoWeather(code) {
+      if (code === 0) return { ar: '☀️ صافي', en: '☀️ Clear' };
+      if ([1, 2].includes(code)) return { ar: '🌤️ غائم جزئيًا', en: '🌤️ Partly cloudy' };
+      if (code === 3) return { ar: '☁️ غائم', en: '☁️ Cloudy' };
+      if ([45, 48].includes(code)) return { ar: '🌫️ ضباب', en: '🌫️ Fog' };
+      if ([51, 53, 55, 56, 57].includes(code)) return { ar: '🌦️ رذاذ خفيف', en: '🌦️ Drizzle' };
+      if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return { ar: '🌧️ أمطار', en: '🌧️ Rain' };
+      if ([95, 96, 99].includes(code)) return { ar: '⛈️ عواصف رعدية', en: '⛈️ Thunderstorm' };
+      return { ar: '🌤️ معتدل', en: '🌤️ Fair' };
+    }
+
+    async function fetchLiveWeather(manual) {
+      try {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=30.0626&longitude=31.3456&current=temperature_2m,weather_code,wind_speed_10m&daily=precipitation_probability_max&timezone=Africa%2FCairo&forecast_days=1';
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const cur = data.current || {};
+        if (typeof cur.temperature_2m !== 'number') return;
+        const temp = Math.round(cur.temperature_2m);
+        const desc = describeWmoWeather(cur.weather_code);
+        const wind = Math.round(cur.wind_speed_10m || 0);
+        const rain = (data.daily && Array.isArray(data.daily.precipitation_probability_max) ? data.daily.precipitation_probability_max[0] : 0) || 0;
+        const nowCairo = new Date(Date.now() + 2 * 3600 * 1000);
+        const hhmm = nowCairo.toISOString().slice(11, 16);
+        I18N.ar.weatherBadge = `مدينة نصر: ${temp}°C ${desc.ar} · أمطار ${rain}% · رياح ${wind} كم/س (مباشر ${hhmm})`;
+        I18N.en.weatherBadge = `Nasr City: ${temp}°C ${desc.en} · Rain ${rain}% · Wind ${wind} km/h (Live ${hhmm})`;
+        window._liveWeatherLoaded = true;
+        const badgeEl = document.getElementById('weatherBadge');
+        if (badgeEl) badgeEl.textContent = t('weatherBadge');
+        if (manual) showToast(state.lang === 'ar' ? 'تم تحديث الطقس مباشرة' : 'Weather updated live');
+      } catch (e) {}
+    }
+
+    const weatherBadgeEl = document.getElementById('weatherBadge');
+    if (weatherBadgeEl) {
+      weatherBadgeEl.style.cursor = 'pointer';
+      weatherBadgeEl.title = 'Click to refresh live weather';
+      weatherBadgeEl.addEventListener('click', () => fetchLiveWeather(true));
+    }
+
     initFirebaseSync();
     loadDailyLiveJson();
+    fetchLiveWeather(false);
+    setInterval(() => fetchLiveWeather(false), 5 * 60 * 1000);
     render();
   </script>
 
