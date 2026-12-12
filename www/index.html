@@ -240,6 +240,29 @@
       { id: 'm_bund_5', t: 'bundesliga', status: 'upcoming', date: '2026-12-13', time: '20:30', home_ar: 'فيردر بريمن', home_en: 'Werder Bremen', away_ar: 'باير ليفركوزن', away_en: 'Bayer Leverkusen', score: 'vs', round_ar: 'الجولة 13', round_en: 'Matchday 13', channel: 'beIN SPORTS HD', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' }
     ];
 
+    let PARTIES_CONCERTS = [
+      { id: 'pt_0', kind: 'live', eventDate: '2026-12-12', eventTime: '19:00', title_ar: 'عمرو حسن — أمسية شعرية وغنائية (ساقية الصاوي)', title_en: 'Amr Hassan — Poetry & Music Night (El Sawy)', venue_ar: 'قاعة النهر، ساقية الصاوي، الزمالك', venue_en: 'River Hall, El Sawy Culturewheel (Zamalek)', date_ar: 'السبت 12 ديسمبر 2026 · 7:00 م', date_en: 'Sat Dec 12, 2026 · 7:00 PM', price: 'El Sawy Box Office', cat_ar: 'شعر وموسيقى', cat_en: 'Poetry & Music', url: 'https://www.culturewheel.com/en/events/bmDr2ZyDg4' },
+      { id: 'pt_0b', kind: 'live', eventDate: '2026-12-12', eventTime: '20:00', title_ar: 'محمود الردايدة (جدل سولو) — تياترو 90', title_en: 'Mahmoud Radaideh (Jadal Solo) — Teatro 90', venue_ar: 'تياترو 90، التجمع الخامس، القاهرة الجديدة', venue_en: 'Teatro 90, Fifth Settlement, New Cairo', date_ar: 'السبت 12 ديسمبر 2026 · 8:00 م', date_en: 'Sat Dec 12, 2026 · 8:00 PM', price: '650–950 EGP', cat_ar: 'حفل روك بديل', cat_en: 'Alternative Rock', url: 'https://www.ticketsmarche.com/event/mahmoud_radaidah-9831' },
+      { id: 'pt_0c', kind: 'opera', eventDate: '2026-12-12', eventTime: '20:00', title_ar: 'أوركسترا القاهرة السيمفوني — المسرح الكبير', title_en: 'Cairo Symphony Orchestra — Cairo Opera House', venue_ar: 'المسرح الكبير، دار الأوبرا بالزمالك', venue_en: 'Main Hall, Cairo Opera House (Zamalek)', date_ar: 'السبت 12 ديسمبر 2026 · 8:00 م', date_en: 'Sat Dec 12, 2026 · 8:00 PM', price: 'Opera Box Office', cat_ar: 'أوركسترا كلاسيك', cat_en: 'Symphony Orchestra', url: 'https://cairoopera.org/en/calendar/' },
+      { id: 'pt_1', kind: 'christmas', eventDate: '2026-12-14', eventTime: '20:00', title_ar: 'حفل الكريسماس — فرقة أوبرا القاهرة', title_en: 'Christmas Concert — Cairo Opera Company', venue_ar: 'المسرح الكبير، دار الأوبرا بالزمالك', venue_en: 'Main Hall, Cairo Opera House (Zamalek)', date_ar: 'الإثنين 14 ديسمبر 2026 · 8:00 م', date_en: 'Mon Dec 14, 2026 · 8:00 PM', price: 'Opera Box Office', cat_ar: 'حفل كريسماس وكورال', cat_en: 'Christmas Gala & Choir', url: 'https://cairoopera.org/en/calendar/' },
+      { id: 'pt_2', kind: 'opera', eventDate: '2026-12-15', eventTime: '20:00', title_ar: 'نصير شمة — حفل بيت العود (المسرح الكبير)', title_en: 'Naseer Shamma — Oud House Concert', venue_ar: 'المسرح الكبير، دار الأوبرا بالزمالك', venue_en: 'Main Hall, Cairo Opera House (Zamalek)', date_ar: 'الثلاثاء 15 ديسمبر 2026 · 8:00 م', date_en: 'Tue Dec 15, 2026 · 8:00 PM', price: 'Opera Box Office', cat_ar: 'عود وموسيقى شرقية', cat_en: 'Live Oud & Oriental', url: 'https://cairoopera.org/en/calendar/oud-15-12/' },
+      { id: 'pt_3', kind: 'party', eventDate: '2026-12-16', eventTime: '21:00', title_ar: 'حفل Elijah Fox — كايرو جاز كلوب 610', title_en: 'Elijah Fox Live Party — Cairo Jazz Club 610', venue_ar: 'كايرو جاز كلوب 610، الشيخ زايد', venue_en: 'Cairo Jazz Club 610, Sheikh Zayed', date_ar: 'الأربعاء 16 ديسمبر 2026 · 9:00 م', date_en: 'Wed Dec 16, 2026 · 9:00 PM', price: 'Oazis / CJC 610', cat_ar: 'سهرة وحفلة ليلية', cat_en: 'Nightlife & Live Party', url: 'https://oazis.app/en/event/elijah-fox-sheikh-zayed' },
+      { id: 'pt_3b', kind: 'opera', eventDate: '2026-12-17', eventTime: '20:00', title_ar: 'كايرو ستيبس (مصر / ألمانيا) — دار الأوبرا', title_en: 'Cairo Steps (Egypt/Germany) — Cairo Opera House', venue_ar: 'المسرح الكبير، دار الأوبرا بالزمالك', venue_en: 'Main Hall, Cairo Opera House (Zamalek)', date_ar: '17 & 18 ديسمبر 2026 · 8:00 م', date_en: 'Dec 17–18, 2026 · 8:00 PM', price: 'Opera Box Office', cat_ar: 'موسيقى عالمية', cat_en: 'World Music Fusion', url: 'https://cairoopera.org/en/calendar/cairo-steps17-12/' },
+      { id: 'pt_4', kind: 'christmas', eventDate: '2026-12-18', eventTime: '20:00', title_ar: 'حفل الكريسماس — لارا جوخدار والمايسترو ناير ناجي', title_en: 'Christmas Concert — Lara Jokhadar & Nayer Nagui', venue_ar: 'قاعة إيوارت، الجامعة الأمريكية بالتحرير', venue_en: 'Ewart Memorial Hall, AUC Tahrir Square', date_ar: 'الجمعة 18 ديسمبر 2026 · 8:00 م', date_en: 'Fri Dec 18, 2026 · 8:00 PM', price: '600–1,000 EGP', cat_ar: 'حفل كريسماس ومطربين', cat_en: 'Christmas Singers & Orchestra', url: 'https://www.ticketsmarche.com/event/christmas_concert_9768' },
+      { id: 'pt_4b', kind: 'christmas', eventDate: '2026-12-19', eventTime: '19:00', title_ar: 'حفل الكريسماس — نادي لايف سبورتس التجمع', title_en: 'Christmas Concert — Life Sports Club Tagamoo', venue_ar: 'محور محمد نجيب، التجمع، القاهرة الجديدة', venue_en: 'Life Sports Club, New Cairo (Tagamoo)', date_ar: 'السبت 19 ديسمبر 2026 · 7:00 م', date_en: 'Sat Dec 19, 2026 · 7:00 PM', price: '700–1,200 EGP', cat_ar: 'حفل كريسماس ومطربين', cat_en: 'Christmas Concert', url: 'https://www.ticketsmarche.com/event/christmas_concert_9833' },
+      { id: 'pt_5', kind: 'party', eventDate: '2026-12-19', eventTime: '17:00', title_ar: 'حفل التسعينات (Winter Village 90s Concert)', title_en: 'Winter Village — 90s Nostalgia Concert Party', venue_ar: 'البروج الثقافي، القاهرة', venue_en: 'ALBUROUJ Cultural Hub, Cairo', date_ar: 'السبت 19 ديسمبر 2026 · 5:00 م', date_en: 'Sat Dec 19, 2026 · 5:00 PM', price: '750–1,250 EGP', cat_ar: 'حفلة ومطربين', cat_en: '90s Concert Party', url: 'https://www.ticketsmarche.com/' },
+      { id: 'pt_6', kind: 'live', eventDate: '2026-12-19', eventTime: '20:00', title_ar: 'حفل المطرب مصطفى شوقي — ساقية الصاوي', title_en: 'Mostafa Shawky Live — El Sawy Culturewheel', venue_ar: 'قاعة الحكمة، ساقية الصاوي، الزمالك', venue_en: 'Wisdom Hall, El Sawy Culturewheel (Zamalek)', date_ar: 'السبت 19 ديسمبر 2026 · 8:00 م', date_en: 'Sat Dec 19, 2026 · 8:00 PM', price: '450 EGP', cat_ar: 'حفل مطربين', cat_en: 'Live Singer', url: 'https://www.culturewheel.com/en/events' },
+      { id: 'pt_7', kind: 'party', eventDate: '2026-12-21', eventTime: '20:00', title_ar: 'أندروميدا لايف — بوم روم مدينتي', title_en: 'Andromida Live — Boom Room Madinaty', venue_ar: 'بوم روم، أوبن إير مول، مدينتي', venue_en: 'Boom Room, Open Air Mall, Madinaty', date_ar: 'الإثنين 21 ديسمبر 2026 · 8:00 م', date_en: 'Mon Dec 21, 2026 · 8:00 PM', price: '450 EGP', cat_ar: 'حفل روك مباشر', cat_en: 'Live Band Party', url: 'https://www.ticketsmarche.com/' },
+      { id: 'pt_8', kind: 'live', eventDate: '2026-12-22', eventTime: '20:00', title_ar: 'فيروز × سيناترا مع جابي بشارة — بوم روم مدينتي', title_en: 'Fairouz × Sinatra with Gaby Bishara — Boom Room', venue_ar: 'بوم روم، أوبن إير مول، مدينتي', venue_en: 'Boom Room, Open Air Mall, Madinaty', date_ar: 'الثلاثاء 22 ديسمبر 2026 · 8:00 م', date_en: 'Tue Dec 22, 2026 · 8:00 PM', price: '650 EGP', cat_ar: 'سهرة غنائية', cat_en: 'Live Singer Tribute', url: 'https://www.ticketsmarche.com/' },
+      { id: 'pt_9', kind: 'live', eventDate: '2026-12-23', eventTime: '20:30', title_ar: 'حفل النجم علي الحجار — ساقية الصاوي', title_en: 'Ali El Haggar Live — El Sawy Culturewheel', venue_ar: 'قاعة النهر، ساقية الصاوي، الزمالك', venue_en: 'River Hall, El Sawy Culturewheel (Zamalek)', date_ar: 'الأربعاء 23 ديسمبر 2026 · 8:30 م', date_en: 'Wed Dec 23, 2026 · 8:30 PM', price: 'From 400 EGP', cat_ar: 'حفل طرب ومطربين', cat_en: 'Classic Egyptian Singer', url: 'https://www.culturewheel.com/en/events' },
+      { id: 'pt_10', kind: 'christmas', eventDate: '2026-12-25', eventTime: '19:00', title_ar: 'حفلة الكريسماس في القاهرة — Oazis', title_en: 'Christmas Party in Cairo — Oazis', venue_ar: 'وسط البلد، شارع رمسيس، القاهرة', venue_en: 'Downtown Cairo (Ramses St)', date_ar: 'الجمعة 25 ديسمبر 2026 · 7:00 م', date_en: 'Fri Dec 25, 2026 · 7:00 PM', price: 'Oazis / Allevents', cat_ar: 'حفلة كريسماس', cat_en: 'Christmas Party', url: 'https://oazis.app/en/event/christmas-party-cairo' },
+      { id: 'pt_11', kind: 'live', eventDate: '2026-12-26', eventTime: '20:00', title_ar: 'مروة ناجي — ليلة أم كلثوم (تياترو 90)', title_en: 'Marwa Nagy — A Tribute to Umm Kulthum', venue_ar: 'تياترو 90، التجمع الخامس، القاهرة الجديدة', venue_en: 'Teatro 90, Fifth Settlement, New Cairo', date_ar: 'السبت 26 ديسمبر 2026 · 8:00 م', date_en: 'Sat Dec 26, 2026 · 8:00 PM', price: '1,000–2,500 EGP', cat_ar: 'طرب أصيل ومطربين', cat_en: 'Live Singer Tribute', url: 'https://www.ticketsmarche.com/' },
+      { id: 'pt_11b', kind: 'live', eventDate: '2026-12-26', eventTime: '20:00', title_ar: 'منيب باند — ساقية الصاوي', title_en: 'Mounib Band — El Sawy Culturewheel', venue_ar: 'ساقية الصاوي، الزمالك', venue_en: 'El Sawy Culturewheel, Zamalek', date_ar: 'السبت 26 ديسمبر 2026 · 8:00 م', date_en: 'Sat Dec 26, 2026 · 8:00 PM', price: '200 EGP', cat_ar: 'حفل فرقة غنائية', cat_en: 'Live Band', url: 'https://www.culturewheel.com/en/events' },
+      { id: 'pt_11c', kind: 'live', eventDate: '2026-12-27', eventTime: '19:00', title_ar: 'فرقة الحضرة للإنشاد الصوفي — ساقية الصاوي', title_en: 'Al Hadra Sufi Ensemble — El Sawy Culturewheel', venue_ar: 'قاعة النهر، ساقية الصاوي، الزمالك', venue_en: 'River Hall, El Sawy Culturewheel (Zamalek)', date_ar: 'الأحد 27 ديسمبر 2026 · 7:00 م', date_en: 'Sun Dec 27, 2026 · 7:00 PM', price: '250 EGP', cat_ar: 'إنشاد صوفي', cat_en: 'Sufi Music Concert', url: 'https://www.culturewheel.com/en/events' },
+      { id: 'pt_12', kind: 'party', eventDate: '2026-12-31', eventTime: '20:00', title_ar: 'حفلة رأس السنة X Concert — ستاد 30 يونيو', title_en: 'X Concert NYE / New Capital Countdown Festival', venue_ar: 'ستاد 30 يونيو، القاهرة الجديدة', venue_en: '30 June Stadium, New Cairo', date_ar: 'الخميس 31 ديسمبر 2026 · 8:00 م', date_en: 'Thu Dec 31, 2026 · 8:00 PM', price: 'Tazkarti', cat_ar: 'حفلة رأس السنة', cat_en: 'NYE Party & Singers', url: 'https://tazkarti.co/m/Events' },
+      { id: 'pt_13', kind: 'opera', eventDate: '2026-12-31', eventTime: '20:00', title_ar: 'كلثوميات ليلة رأس السنة — معهد الموسيقى العربية', title_en: 'Kulthumiat NYE — Arab Music Institute', venue_ar: 'معهد الموسيقى العربية، رمسيس، القاهرة', venue_en: 'Arab Music Institute, Ramses St, Cairo', date_ar: 'الخميس 31 ديسمبر 2026 · 8:00 م', date_en: 'Thu Dec 31, 2026 · 8:00 PM', price: 'Opera Box Office', cat_ar: 'طرب وكلاسيكيات', cat_en: 'Arabic Classics', url: 'https://cairoopera.org/en/calendar/kulthumiat-31-12-26/' }
+    ];
+
     let THEATRES_SHOWS = [
       // State & Family Theatres (from user screenshots + live schedules)
       { id: 'th_1', kind: 'state', title_ar: 'مسرح البالون — فرقة رضا والقومية والاستعراضية', title_en: 'Balloon Theater (Reda Troupe & Folk Arts)', venue_ar: 'العجوزة، كورنيش النيل، الجيزة', venue_en: 'Agouza, Nile Corniche, Giza', date_ar: 'عروض مسائية أسبوعية · استعراض وإنشاد ديني', date_en: 'Weekly Evening Shows · Folk & Musical', price: 'State Theatre Box Office', cat_ar: 'مسرح دولة واستعراض', cat_en: 'Folk & Performance Art', url: 'https://www.tazkarti.com/#/home' },
@@ -362,7 +385,8 @@
           football: '⚽ كرة القدم (10)',
           dining: '🍽️ المطاعم والنيل (55)',
           localfood: '🥙 أكلات شعبية وسريعة (7)',
-          theatres: '🎭🎤 مسارح وحفلات ومطربين (30)',
+          parties: '🎤 الحفلات والمطربين (20)',
+          theatres: '🎭 المسارح والعروض (18)',
           cinema: '🎬 السينما (9)',
           landmarks: '🏛️ المعالم، المساجد، الكنائس ومصر القديمة (28)',
           medical: '🏥 الطوارئ (6)'
@@ -420,7 +444,8 @@
           football: '⚽ Football (10)',
           dining: '🍽️ Dining & Nile (55)',
           localfood: '🥙 Local & Fast Food (7)',
-          theatres: '🎭🎤 Theatres, Parties & Singers (30)',
+          parties: '🎤 Parties & Singers (20)',
+          theatres: '🎭 Theatres & Shows (18)',
           cinema: '🎬 Cinema (9)',
           landmarks: '🏛️ Landmarks, Mosques & Old Cairo (28)',
           medical: '🏥 Medical (6)'
@@ -469,6 +494,7 @@
       diningFilter: 'all',
       landmarkRegion: 'all',
       theatreKind: 'all',
+      partyFilter: 'all',
       dateFilter: 'all',
       customFrom: '',
       customTo: '',
@@ -566,6 +592,8 @@
       }
       const d = DINING_PLACES.find(x => x.id === id);
       if (d) return `🍽️ ${state.lang === 'ar' ? d.name_ar : d.name_en} (${state.lang === 'ar' ? d.area_ar : d.area_en}) — ${d.phone || d.price_range || ''}`;
+      const pt = PARTIES_CONCERTS.find(x => x.id === id);
+      if (pt) return `🎤 ${state.lang === 'ar' ? pt.title_ar : pt.title_en} — ${state.lang === 'ar' ? pt.date_ar : pt.date_en} (${pt.url})`;
       const th = THEATRES_SHOWS.find(x => x.id === id);
       if (th) return `🎭 ${state.lang === 'ar' ? th.title_ar : th.title_en} — ${state.lang === 'ar' ? th.date_ar : th.date_en}`;
       const lf = LOCAL_FOOD.find(x => x.id === id);
@@ -817,6 +845,64 @@
       `;
     }
 
+    function renderPartiesSection() {
+      const isAr = state.lang === 'ar';
+      const q = state.search.trim().toLowerCase();
+      const filterLabels = isAr
+        ? { all: 'الكل (20)', live: '🎤 مطربين وفرق', party: '🎉 سهرات وحفلات', christmas: '🎄 حفلات الكريسماس', opera: '🎼 دار الأوبرا' }
+        : { all: 'All (20)', live: '🎤 Live Singers & Bands', party: '🎉 Parties & Nightlife', christmas: '🎄 Christmas Concerts', opera: '🎼 Cairo Opera House' };
+
+      const active = PARTIES_CONCERTS.filter(pt => !pt.eventDate || !isExpired(pt.eventDate, pt.eventTime));
+      const filtered = active.filter(pt => {
+        if (state.partyFilter !== 'all' && pt.kind !== state.partyFilter) return false;
+        if (pt.eventDate && !matchesGlobalDate(pt.eventDate)) return false;
+        if (!matchesGlobalArea(`${pt.venue_ar} ${pt.venue_en}`)) return false;
+        if (state.statusFilter === 'free' && !/free|مجاني|0\s*(egp|le)/i.test(pt.price || '')) return false;
+        if (q) {
+          const hay = `${pt.title_ar} ${pt.title_en} ${pt.venue_ar} ${pt.venue_en} ${pt.cat_ar} ${pt.cat_en}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const filterBtns = Object.entries(filterLabels).map(([k, label]) => `
+        <button type="button" data-pfilter="${k}" class="pfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.partyFilter === k ? 'bg-emerald-900 text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-50'}">${label}</button>
+      `).join('');
+
+      const cards = filtered.length ? filtered.map(pt => {
+        const saved = state.saved.has(pt.id);
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-extrabold text-sm sm:text-base text-slate-900">🎤 ${isAr ? pt.title_ar : pt.title_en}</h3>
+              <span class="bg-rose-100 text-rose-900 font-bold text-xs px-2 py-0.5 rounded-md shrink-0">${pt.price}</span>
+            </div>
+            <div class="text-xs text-slate-600 space-y-1">
+              <div>📍 ${isAr ? pt.venue_ar : pt.venue_en}</div>
+              <div>📅 ${isAr ? pt.date_ar : pt.date_en} · ${isAr ? pt.cat_ar : pt.cat_en}</div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs gap-2">
+              <a href="${pt.url}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white font-extrabold transition">🎟️ ${isAr ? 'احجز التذكرة مباشرة' : 'Book Tickets Direct'}</a>
+              <button type="button" data-save="${pt.id}" class="save-btn px-2.5 py-1.5 rounded-lg font-bold ${saved ? 'bg-amber-400 text-emerald-950' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}">${saved ? t('savedBtn') : t('saveBtn')}</button>
+            </div>
+          </article>
+        `;
+      }).join('') : `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500">${t('noResults')}</div>`;
+
+      return `
+        <section class="space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">🎤 ${isAr ? 'الحفلات والمطربين والسهرات — حجز مباشر' : 'Parties, Concerts & Live Singers — Direct Booking'}</h2>
+              <p class="text-xs text-slate-500">${isAr ? 'روابط حجز مباشرة من TicketsMarche ودار الأوبرا وساقية الصاوي وTazkarti وOazis' : 'Direct booking links from TicketsMarche, Cairo Opera, El Sawy, Tazkarti & Oazis'}</p>
+            </div>
+            <div class="flex flex-wrap gap-2">${filterBtns}</div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${cards}</div>
+        </section>
+      `;
+    }
+
     function renderTheatresSection() {
       const isAr = state.lang === 'ar';
       const q = state.search.trim().toLowerCase();
@@ -1052,7 +1138,7 @@
       const main = document.getElementById('mainContent');
       let html = '';
       if (state.activeTab === 'all') {
-        html = renderFootballSection() + renderDiningSection() + renderLocalFoodSection() + renderTheatresSection() + renderCinemaSection() + renderLandmarksSection() + renderMedicalSection();
+        html = renderFootballSection() + renderPartiesSection() + renderDiningSection() + renderLocalFoodSection() + renderTheatresSection() + renderCinemaSection() + renderLandmarksSection() + renderMedicalSection();
       } else if (state.activeTab === 'football') {
         html = renderFootballSection();
       } else if (state.activeTab === 'dining') {
