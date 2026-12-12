@@ -1,1 +1,9 @@
-{"updated_cairo": "2026-12-12 17:30", "today_cairo": "2026-12-12", "weather": null, "matches": []}
+{
+  "updated_cairo": "2026-12-12 17:47",
+  "today_cairo": "2026-12-12",
+  "weather": {
+    "ar": "مدينة نصر: 17°م · فرصة أمطار 0%",
+    "en": "Nasr City: 17°C · 0% rain chance"
+  },
+  "matches": []
+}
