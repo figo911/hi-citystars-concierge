@@ -55,7 +55,7 @@
           </div>
           <h2 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold mb-2">دليل الكونسييرج اليومي — الرياضة، المطاعم، المسارح، السينما والطوارئ</h2>
           <p id="heroDesc" class="text-sm sm:text-base text-emerald-100 leading-relaxed">
-            محدّث تلقائيًا بتوقيت القاهرة (يُخفي المباريات والعروض المنتهية تلقائيًا): جميع البطولات الـ 10، 43 مطعمًا وكافيه (منها 30 بالقاهرة و16 بإطلالة على النيل)، المسارح والعروض، الأكلات الشعبية، سينما VOX سيتي ستارز، والمستشفيات والصيدليات 24 ساعة.
+            محدّث تلقائيًا بتوقيت القاهرة (يُخفي المباريات والعروض المنتهية تلقائيًا): جميع البطولات الـ 10، 55 مطعمًا وكافيه (منها 39 بالقاهرة و16 بإطلالة على النيل)، المسارح والعروض، الأكلات الشعبية، سينما سيتي ستارز وVOX ألماظة، والمستشفيات والصيدليات 24 ساعة.
           </p>
         </div>
 
@@ -85,17 +85,18 @@
   </section>
 
   <!-- Sticky Category Navigation & Global Search -->
-  <div class="sticky top-[64px] z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+  <div id="navFilterBar" class="md:sticky md:top-[64px] z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
       <div id="categoryTabs" class="flex flex-wrap items-center gap-2 pb-1 md:pb-0">
         <!-- Rendered by JS -->
       </div>
-      <div class="relative w-full md:w-72 shrink-0">
-        <input id="globalSearch" type="search" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="ابحث عن فريق، مطعم، حفلة، معلق..." />
+      <div class="flex items-center gap-2 w-full md:w-auto shrink-0">
+        <input id="globalSearch" type="search" class="flex-1 md:w-72 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="ابحث عن فريق، مطعم، حفلة، معلق..." />
+        <button id="toggleFiltersBtn" type="button" class="md:hidden px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold shrink-0">🎛️ تصفية</button>
       </div>
     </div>
     <!-- Global Concierge Filter Bar -->
-    <div class="max-w-7xl mx-auto px-4 pb-3 pt-1 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs">
+    <div id="globalFilterBar" class="hidden md:flex max-w-7xl mx-auto px-4 pb-3 pt-1 border-t border-slate-100 flex-wrap items-center gap-2 text-xs">
       <select id="dateFilterSelect" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
         <option value="all">📅 كل التواريخ / All Dates</option>
         <option value="today">📅 اليوم فقط / Today</option>
@@ -380,7 +381,7 @@
         langBtn: 'English',
         weatherBadge: 'مدينة نصر: 18°C غائم جزئيًا · احتمال الأمطار 0%',
         heroTitle: 'دليل الكونسييرج اليومي — الرياضة، المطاعم، المسارح، السينما والطوارئ',
-        heroDesc: 'محدّث تلقائيًا بتوقيت القاهرة (يُخفي المباريات والعروض المنتهية تلقائيًا): جميع البطولات الـ 10، 43 مطعمًا وكافيه (منها 30 بالقاهرة و16 بإطلالة على النيل)، المسارح والعروض، الأكلات الشعبية، سينما VOX سيتي ستارز، والمستشفيات والصيدليات 24 ساعة.',
+        heroDesc: 'محدّث تلقائيًا بتوقيت القاهرة (يُخفي المباريات والعروض المنتهية تلقائيًا): جميع البطولات الـ 10، 55 مطعمًا وكافيه (منها 39 بالقاهرة و16 بإطلالة على النيل)، المسارح والعروض، الأكلات الشعبية، سينما سيتي ستارز وVOX ألماظة، والمستشفيات والصيدليات 24 ساعة.',
         qaFootball: 'بطولات الكرة (10)',
         qaDining: 'المطاعم والنيل (43)',
         qaLocalFood: 'أكلات شعبية وسريعة',
@@ -396,7 +397,7 @@
           parties: '🎤 الحفلات والمطربين (20)',
           theatres: '🎭 المسارح والعروض (18)',
           cinema: '🎬 السينما (9)',
-          landmarks: '🏛️ المعالم، المساجد، الكنائس ومصر القديمة (28)',
+          landmarks: '🏛️ المعالم، المساجد، الكنائس ومصر القديمة وExperience Egypt (34)',
           medical: '🏥 الطوارئ (6)'
         },
         scopes: { all: 'كل الأقسام', egyptian: 'الكرة المصرية والدوري', african: 'الكرة الإفريقية (CAF)', european: 'الكرة الأوروبية والعالمية' },
@@ -455,7 +456,7 @@
           parties: '🎤 Parties & Singers (20)',
           theatres: '🎭 Theatres & Shows (18)',
           cinema: '🎬 Cinema (9)',
-          landmarks: '🏛️ Landmarks, Mosques & Old Cairo (28)',
+          landmarks: '🏛️ Landmarks, Mosques & Old Cairo & Experience Egypt (34)',
           medical: '🏥 Medical (6)'
         },
         scopes: { all: 'All Scopes', egyptian: 'Egyptian Football & League', african: 'African Cups (CAF)', european: 'European & International' },
@@ -1476,6 +1477,22 @@
     initFirebaseSync();
     loadDailyLiveJson();
     render();
+  </script>
+
+  <button id="scrollToTabsBtn" type="button" onclick="document.getElementById('navFilterBar').scrollIntoView({behavior:'smooth'})" class="md:hidden fixed bottom-4 left-4 z-40 px-3.5 py-2 rounded-full bg-emerald-900/95 text-amber-300 border border-amber-400/50 shadow-lg text-xs font-extrabold backdrop-blur flex items-center gap-1.5">
+    <span>🔝</span><span>القوائم</span>
+  </button>
+  <script>
+    (function() {
+      const btn = document.getElementById('toggleFiltersBtn');
+      const bar = document.getElementById('globalFilterBar');
+      if (btn && bar) {
+        btn.addEventListener('click', () => {
+          bar.classList.toggle('hidden');
+          bar.classList.toggle('flex');
+        });
+      }
+    })();
   </script>
 </body>
 </html>
