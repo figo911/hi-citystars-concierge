@@ -2,5 +2,9 @@
   "appId": "com.citystars.concierge",
   "appName": "HI Citystars Guide",
   "webDir": "www",
-  "bundledWebRuntime": false
+  "bundledWebRuntime": false,
+  "server": {
+    "url": "https://figo911.github.io/hi-citystars-concierge/",
+    "cleartext": false
+  }
 }
