@@ -3,7 +3,7 @@ name: Daily Auto-Update Concierge Data
 on:
   schedule:
     # Runs daily at 08:00 AM Cairo Time (06:00 UTC)
-    - cron: '0 6 * * *'
+    - cron: '9 6 * * *'
   workflow_dispatch:
 
 permissions:
