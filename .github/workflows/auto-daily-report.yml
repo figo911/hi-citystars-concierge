@@ -1,4 +1,4 @@
-name: Auto Daily Concierge Report
+concurrency: name: Auto Daily Concierge Report
 
 on:
   schedule:
@@ -41,7 +41,7 @@ jobs:
           Rules: max 150 items; id starts with "report:" + lowercase letters/numbers/hyphens; category in dining/nightlife/concerts/theater/cinema/sports/culture/tours/outdoor/family/quiet/hotel; area in cairo/giza; status in confirmed/review; date empty "" for permanent venues; https or "" for URLs with at least one booking or source URL per item; all fields strings.`;
 
             const res = await fetch(
-              `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+              `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${process.env.GEMINI_API_KEY}`,
               {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
