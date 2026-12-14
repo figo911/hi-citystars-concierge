@@ -6,5 +6,10 @@
   "server": {
     "url": "https://figo911.github.io/hi-citystars-concierge/",
     "cleartext": false
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
   }
 }
