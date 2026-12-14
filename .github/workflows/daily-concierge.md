@@ -21,7 +21,7 @@ safe-outputs:
   threat-detection: false
   create-pull-request:
     title-prefix: "[concierge-ai] "
-    draft: true
+    draft: false
 ---
 
 # Daily Cairo Concierge Update
