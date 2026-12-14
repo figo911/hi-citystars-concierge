@@ -26,10 +26,15 @@ safe-outputs:
 
 # Daily Cairo Concierge Update
 
-Update the live concierge data in `www/data/daily-live.json` for guests at Holiday Inn Cairo Citystars (Nasr City, Cairo).
+Update `www/data/daily-live.json` for guests at Holiday Inn Cairo Citystars (Nasr City, Cairo).
+
+## Rules
+- **Do NOT call `report_incomplete`** if some websites block requests or time out. Simply skip any unreachable site and use the sources that respond.
+- Never invent dates, prices, or links. Keep both Arabic and English fields accurate.
+- Always finish by calling `create-pull-request` with your updated `www/data/daily-live.json`.
 
 ## Tasks
-1. Read the current `www/data/daily-live.json` to match its exact JSON schema.
-2. Fetch current Cairo events, concerts, football fixtures (especially Al Ahly and Egyptian League via `filgoal.com` and `tazkarti.com`), Cairo Opera House (`cairoopera.org`), El Sawy Culturewheel (`culturewheel.com`), TicketsMarche (`ticketsmarche.com`), VOX Cinemas Egypt (`egypt.voxcinemas.com`), and Egyptian Ministry of Culture theatres (`moc.gov.eg`).
-3. Update `www/data/daily-live.json` with verified upcoming items, keeping both Arabic and English fields accurate. Never invent dates, prices, or links.
-4. Validate `www/data/daily-live.json` with `python3 -m json.tool www/data/daily-live.json > /dev/null` before finishing.
+1. Read `www/data/daily-live.json` to match its exact JSON schema.
+2. Fetch upcoming Cairo events, concerts, football (Al Ahly & Egyptian League), theatre, and cinema from: `filgoal.com`, `tazkarti.com`, `cairoopera.org`, `culturewheel.com`, `ticketsmarche.com`, `egypt.voxcinemas.com`, and `moc.gov.eg` (using `web-fetch` or `curl -sL --max-time 15`).
+3. Update `www/data/daily-live.json` with verified updates from the sites that responded, and update its timestamp.
+4. Validate JSON with `python3 -m json.tool www/data/daily-live.json > /dev/null`, then create the pull request via `create-pull-request`.
