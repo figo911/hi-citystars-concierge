@@ -1,0 +1,92 @@
+name: Auto Daily Concierge Report
+
+on:
+  schedule:
+    - cron: '0 6 * * *'   # 8:00 AM Cairo (UTC+2)
+    - cron: '0 18 * * *'  # 8:00 PM Cairo (UTC+2)
+  workflow_dispatch:
+
+jobs:
+  generate-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install firebase-admin
+        run: npm install firebase-admin
+
+      - name: Generate report via Gemini and upload to Firestore
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          cat << 'EOF' > run.js
+          const admin = require("firebase-admin");
+
+          (async () => {
+            const sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+            admin.initializeApp({ credential: admin.credential.cert(sa) });
+            const db = admin.firestore();
+
+            const today = new Intl.DateTimeFormat("en-CA", {
+              timeZone: "Africa/Cairo",
+            }).format(new Date());
+
+            const prompt = `Today in Cairo (UTC+2) is ${today}. Search the web for upcoming verified events in Cairo and Giza, Egypt for the next 30 days across TicketsMarche, Tazkarti, Cairo Opera House (cairoopera.org), Grand Egyptian Museum (tickets.gem.eg), El Sawy Culturewheel, Stars Cinema Citystars, VOX/Scene/Zawya Cinemas, Cairo 360 Arabic, Egyptian Premier League/Egypt Cup/CAF matches, hotels (Semiramis, Citystars), and Nile dinner cruises (stationary & moving).
+          Exclude expired events. Return ONLY a single valid JSON object (no markdown, no extra text) matching this exact schema:
+          {"format":"cairo-giza-daily-v1","listings":[{"id":"report:slug","en":"","ar":"","category":"concerts","area":"cairo","district":"","date":"YYYY-MM-DD","price":"","hours":"","tags":"","rules":"","booking":"","contact":"","source":"","status":"confirmed","verified":"${today}","notesEn":"","notesAr":""}]}
+          Rules: max 150 items; id starts with "report:" + lowercase letters/numbers/hyphens; category in dining/nightlife/concerts/theater/cinema/sports/culture/tours/outdoor/family/quiet/hotel; area in cairo/giza; status in confirmed/review; date empty "" for permanent venues; https or "" for URLs with at least one booking or source URL per item; all fields strings.`;
+
+            const res = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  contents: [{ parts: [{ text: prompt }] }],
+                  tools: [{ google_search: {} }],
+                }),
+              }
+            );
+
+            if (!res.ok) {
+              throw new Error(`Gemini API error ${res.status}: ${await res.text()}`);
+            }
+
+            const json = await res.json();
+            const rawText = (json.candidates?.[0]?.content?.parts || [])
+              .map((p) => p.text || "")
+              .join("\n")
+              .trim();
+
+            const match = rawText.match(/\{[\s\S]*\}/);
+            if (!match) {
+              throw new Error("No JSON found in Gemini response");
+            }
+
+            const data = JSON.parse(match[0]);
+            if (data.format !== "cairo-giza-daily-v1" || !Array.isArray(data.listings)) {
+              throw new Error("Invalid cairo-giza-daily-v1 schema");
+            }
+            if (data.listings.length === 0) {
+              throw new Error("Empty listings; keeping previous Firestore report");
+            }
+
+            await db.collection("daily_reports").doc("latest").set({
+              format: data.format,
+              listings: data.listings.slice(0, 150),
+              count: Math.min(data.listings.length, 150),
+              reportDate: today,
+              updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+            });
+
+            console.log("Published listings:", Math.min(data.listings.length, 150));
+          })().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          EOF
+          node run.js
