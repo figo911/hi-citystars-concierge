@@ -781,17 +781,46 @@
       return now >= startMs && now <= (startMs + 120 * 60 * 1000);
     }
 
+    function isHalftimeClock(clk) {
+      const s = String(clk || '').trim().toLowerCase();
+      return s === 'ht' || s.includes('half') || s.includes('استراح') || s.includes('شوط');
+    }
+
     function getMatchSecondClock(m) {
-      if (m && m.liveClock && !/^\d+'?$/.test(String(m.liveClock).trim())) return m.liveClock;
-      if (!m || !m.date || !m.time || m.time === 'TBD' || m.time === 'FT') return (m && m.liveClock) || '';
+      const rawClk = m && m.liveClock ? String(m.liveClock).trim() : '';
+      const isAr = state.lang === 'ar';
+      if (isHalftimeClock(rawClk)) {
+        if (!m._htSeenAt) m._htSeenAt = Date.now();
+        const remSec = Math.max(0, 15 * 60 - Math.floor((Date.now() - m._htSeenAt) / 1000));
+        const rm = String(Math.floor(remSec / 60)).padStart(2, '0');
+        const rs = String(remSec % 60).padStart(2, '0');
+        return isAr
+          ? (remSec > 0 ? `بين الشوطين · ${rm}:${rs}` : 'بين الشوطين · يبدأ الآن')
+          : (remSec > 0 ? `HT · ${rm}:${rs}` : 'HT · Starting 2nd Half');
+      }
+      if (m && m._htSeenAt && rawClk && /^\d+/.test(rawClk)) {
+        delete m._htSeenAt;
+      }
+      // Anchor second counter to live API minute when available
+      if (m && typeof m._apiClockMin === 'number' && m._apiClockSyncMs) {
+        const extraSec = Math.min(59, Math.max(0, Math.floor((Date.now() - m._apiClockSyncMs) / 1000)));
+        return `${String(m._apiClockMin).padStart(2, '0')}:${String(extraSec).padStart(2, '0')}`;
+      }
+      if (rawClk && !/^\d+[':]?\d*$/.test(rawClk)) return rawClk;
+      if (!m || !m.date || !m.time || m.time === 'TBD' || m.time === 'FT') return rawClk;
       const startMs = new Date(m.date + 'T' + m.time + ':00+02:00').getTime();
-      if (isNaN(startMs)) return (m && m.liveClock) || '';
+      if (isNaN(startMs)) return rawClk;
       const diffSec = Math.max(0, Math.floor((Date.now() - startMs) / 1000));
       const mins = Math.floor(diffSec / 60);
       const secs = String(diffSec % 60).padStart(2, '0');
-      if (mins <= 45) return `${String(mins).padStart(2, '0')}:${secs}`;
-      if (mins <= 60) return 'HT';
-      if (mins <= 105) return `${String(mins - 15).padStart(2, '0')}:${secs}`;
+      if (mins < 47) return `${String(mins).padStart(2, '0')}:${secs}`;
+      if (mins < 65) {
+        const remSec = Math.max(0, 65 * 60 - diffSec);
+        const rm = String(Math.floor(remSec / 60)).padStart(2, '0');
+        const rs = String(remSec % 60).padStart(2, '0');
+        return isAr ? `بين الشوطين · ${rm}:${rs}` : `HT · ${rm}:${rs}`;
+      }
+      if (mins < 110) return `${String(mins - 20).padStart(2, '0')}:${secs}`;
       return `90+:${secs}`;
     }
 
@@ -2588,6 +2617,23 @@
 
       const nextStatus = stType === 'in' ? 'live' : 'result';
       const nextClock = stType === 'post' ? 'FT' : clock;
+      if (stType === 'in' && nextClock) {
+        if (isHalftimeClock(nextClock)) {
+          delete m._apiClockMin;
+          delete m._apiClockSyncMs;
+          if (!m._htSeenAt) m._htSeenAt = Date.now();
+        } else {
+          const minMatch = String(nextClock).trim().match(/^(\d+)/);
+          if (minMatch) {
+            const parsedMin = parseInt(minMatch[1], 10);
+            if (m._apiClockMin !== parsedMin) {
+              m._apiClockMin = parsedMin;
+              m._apiClockSyncMs = Date.now();
+            }
+            delete m._htSeenAt;
+          }
+        }
+      }
       let changed = false;
       if (m.score !== newScore || m.status !== nextStatus || m.liveClock !== nextClock || (goals && goals.length !== (m.goals ? m.goals.length : 0))) {
         m.score = newScore;
