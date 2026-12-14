@@ -781,6 +781,20 @@
       return now >= startMs && now <= (startMs + 120 * 60 * 1000);
     }
 
+    function getMatchSecondClock(m) {
+      if (m && m.liveClock && !/^\d+'?$/.test(String(m.liveClock).trim())) return m.liveClock;
+      if (!m || !m.date || !m.time || m.time === 'TBD' || m.time === 'FT') return (m && m.liveClock) || '';
+      const startMs = new Date(m.date + 'T' + m.time + ':00+02:00').getTime();
+      if (isNaN(startMs)) return (m && m.liveClock) || '';
+      const diffSec = Math.max(0, Math.floor((Date.now() - startMs) / 1000));
+      const mins = Math.floor(diffSec / 60);
+      const secs = String(diffSec % 60).padStart(2, '0');
+      if (mins <= 45) return `${String(mins).padStart(2, '0')}:${secs}`;
+      if (mins <= 60) return 'HT';
+      if (mins <= 105) return `${String(mins - 15).padStart(2, '0')}:${secs}`;
+      return `90+:${secs}`;
+    }
+
     function getMatchLiveClock(m) {
       if (m && m.liveClock) return m.liveClock;
       if (!m || !m.date || !m.time) return '';
@@ -1082,7 +1096,7 @@
         const effStatus = getMatchEffectiveStatus(m);
         const isLive = effStatus === 'live';
         const isUp = effStatus === 'upcoming';
-        const liveClock = isLive ? getMatchLiveClock(m) : '';
+        const liveClock = isLive ? getMatchSecondClock(m) : '';
         const goalFlash = Boolean(m._goalFlashUntil && Date.now() < m._goalFlashUntil);
         const goalsArr = Array.isArray(m.goals) ? m.goals : [];
         const goalsHtml = goalsArr.length ? `
@@ -1097,7 +1111,7 @@
         ` : '');
         const lm = LEAGUE_MEDIA[m.t] || { logo: '', grad: 'from-emerald-900 to-slate-900', icon: '⚽' };
         const badgeCls = isLive ? 'bg-rose-600 text-white animate-pulse shadow-sm' : (isUp ? 'bg-amber-400 text-emerald-950' : 'bg-white/20 text-white');
-        const badgeTxt = isLive ? `🔴 ${t('live')}${liveClock ? ' · ' + liveClock : ''}` : (isUp ? t('upcoming') : t('result'));
+        const badgeTxt = isLive ? `🔴 ${t('live')} · <span class="live-clock-tick" data-mid="${m.id}">${liveClock || '00:00'}</span>` : (isUp ? t('upcoming') : t('result'));
         const scoreCls = isLive ? (goalFlash ? 'bg-amber-400 text-emerald-950 ring-4 ring-rose-500 animate-pulse' : 'bg-rose-600 text-white shadow-sm') : (isUp ? 'bg-emerald-950 text-amber-300' : 'bg-slate-900 text-white');
         const displayScore = (isLive && (!m.score || m.score === 'vs')) ? '0 - 0' : m.score;
         return `
@@ -2303,6 +2317,37 @@
         const db = firebase.firestore();
         if (badge) badge.textContent = state.lang === 'ar' ? 'متصل بـ Firebase مباشر' : 'Firebase Live Sync';
 
+        window._firestoreDb = db;
+        db.collection('live_matches').onSnapshot(snap => {
+          let updated = false;
+          let pushGoalMsg = '';
+          snap.docs.forEach(doc => {
+            const d = doc.data() || {};
+            const target = MATCHES.find(x => x.id === doc.id);
+            if (!target) return;
+            const prev = window._prevMatchScores[target.id];
+            const prevScore = target.score;
+            if (d.score && d.score !== target.score) {
+              if (d.status === 'live' && prevScore && prevScore !== 'vs' && d.score !== prevScore) {
+                target._goalFlashUntil = Date.now() + 90000;
+                pushGoalMsg = state.lang === 'ar'
+                  ? `⚽ جوووول (مباشر)! ${target.home_ar} ${d.score} ${target.away_ar}`
+                  : `⚽ GOAL (Live Sync)! ${target.home_en} ${d.score} ${target.away_en}`;
+              }
+              target.score = d.score;
+              updated = true;
+            }
+            if (d.status && d.status !== target.status) { target.status = d.status; updated = true; }
+            if (d.liveClock && d.liveClock !== target.liveClock) { target.liveClock = d.liveClock; updated = true; }
+            if (Array.isArray(d.goals) && d.goals.length && d.goals.length !== (target.goals ? target.goals.length : 0)) {
+              target.goals = d.goals;
+              updated = true;
+            }
+          });
+          if (updated) render();
+          if (pushGoalMsg) showToast(pushGoalMsg);
+        }, () => {});
+
         const bindings = [
           ['matches', rows => { if (rows.length) MATCHES = rows; }],
           ['theatres_shows', rows => { if (rows.length) THEATRES_SHOWS = rows; }],
@@ -2514,12 +2559,14 @@
     window._prevMatchScores = window._prevMatchScores || {};
 
     async function fetchJsonWithCorsFallback(url) {
+      const bust = (url.includes('?') ? '&' : '?') + '_t=' + Date.now();
+      const freshUrl = url + bust;
       try {
-        const r = await fetch(url, { cache: 'no-store' });
+        const r = await fetch(freshUrl, { cache: 'no-store' });
         if (r.ok) return await r.json();
       } catch (e) {}
       try {
-        const proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url);
+        const proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(freshUrl);
         const r2 = await fetch(proxyUrl, { cache: 'no-store' });
         if (r2.ok) return await r2.json();
       } catch (e) {}
@@ -2548,6 +2595,17 @@
         m.liveClock = nextClock;
         if (goals && goals.length) m.goals = goals;
         changed = true;
+      }
+      if (changed && window._firestoreDb && (m.status === 'live' || m.status === 'result')) {
+        try {
+          window._firestoreDb.collection('live_matches').doc(m.id).set({
+            score: m.score,
+            status: m.status,
+            liveClock: m.liveClock || '',
+            goals: Array.isArray(m.goals) ? m.goals : [],
+            updatedAt: Date.now()
+          }, { merge: true }).catch(() => {});
+        } catch (e) {}
       }
       return { changed, goalAlertMsg };
     }
@@ -2695,10 +2753,19 @@
     fetchLiveFootballScores(false);
     setInterval(() => fetchLiveWeather(false), 5 * 60 * 1000);
     setInterval(() => {
-      if (state.activeTab === 'football' || state.activeTab === 'all' || MATCHES.some(m => isMatchLive(m))) {
+      const hasLive = MATCHES.some(m => isMatchLive(m));
+      if (hasLive || state.activeTab === 'football') {
         fetchLiveFootballScores(false);
       }
-    }, 60 * 1000);
+    }, 15 * 1000);
+    setInterval(() => {
+      document.querySelectorAll('.live-clock-tick[data-mid]').forEach(el => {
+        const m = MATCHES.find(x => x.id === el.dataset.mid);
+        if (m && getMatchEffectiveStatus(m) === 'live') {
+          el.textContent = getMatchSecondClock(m);
+        }
+      });
+    }, 1000);
     render();
   </script>
 
