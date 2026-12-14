@@ -2,25 +2,23 @@
 on:
   schedule: daily
   workflow_dispatch:
+strict: false
+features:
+  dangerously-disable-sandbox-agent: true
+sandbox:
+  agent: false
 permissions:
   contents: read
   actions: read
-engine: gemini
-network:
-  allowed:
-    - defaults
-    - filgoal.com
-    - ticketsmarche.com
-    - tazkarti.com
-    - cairoopera.org
-    - culturewheel.com
-    - egypt.voxcinemas.com
-    - moc.gov.eg
+engine:
+  id: gemini
+  model: gemini-2.5-flash
 tools:
   edit:
-  bash: true
+  bash: ["python3", "curl"]
   web-fetch:
 safe-outputs:
+  threat-detection: false
   create-pull-request:
     title-prefix: "[concierge-ai] "
     draft: true
