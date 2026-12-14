@@ -12,7 +12,7 @@ permissions:
   actions: read
 engine:
   id: gemini
-  model: gemini-2.5-flash
+  model: gemini-3.5-flash-lite
 tools:
   edit:
   bash: ["python3", "curl"]
