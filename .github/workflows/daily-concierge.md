@@ -35,6 +35,6 @@ Update `www/data/daily-live.json` for guests at Holiday Inn Cairo Citystars (Nas
 
 ## Tasks
 1. Read `www/data/daily-live.json` to match its exact JSON schema.
-2. Fetch upcoming Cairo events, concerts, football (Al Ahly & Egyptian League), theatre, and cinema from: `filgoal.com`, `tazkarti.com`, `cairoopera.org`, `culturewheel.com`, `ticketsmarche.com`, `egypt.voxcinemas.com`, and `moc.gov.eg` (using `web-fetch` or `curl -sL --max-time 15`).
+2. 2. Fetch upcoming Cairo events, concerts, football (Al Ahly & Egyptian League), theatre, and cinema from: `filgoal.com`, `tazkarti.com`, `cairoopera.org`, `culturewheel.com`, `ticketsmarche.com`, `kairooo.com` (`https://www.kairooo.com/` for parties/music and `https://www.kairooo.com/?categories=theatre` for plays/dance/comedy), `egypt.voxcinemas.com`, and `moc.gov.eg` (using `web-fetch` or `curl -sL --max-time 15`). For every event in `theatres`, include its verified poster URL in `img` (e.g., `data.kairooo.com/event-pictures/...`, `cairoopera.org/media/...`, or `d3vzzcunewy153.cloudfront.net/...`) along with `eventDate`, `eventTime`, `price`, and `url`.
 3. Update `www/data/daily-live.json` with verified updates from the sites that responded, and update its timestamp.
 4. Validate JSON with `python3 -m json.tool www/data/daily-live.json > /dev/null`, then create the pull request via `create-pull-request`.
