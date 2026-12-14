@@ -55,43 +55,29 @@
             <span id="syncBadge" class="px-2 py-0.5 rounded-full bg-emerald-800 text-emerald-100 text-[11px] font-semibold">Local Data</span>
           </div>
           <h2 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold mb-2">دليل الكونسييرج اليومي — الرياضة، المطاعم، المسارح، السينما والطوارئ</h2>
-          <p id="heroDesc" class="text-sm sm:text-base text-emerald-100 leading-relaxed">
-            محدّث تلقائيًا بتوقيت القاهرة (يُخفي المباريات والعروض المنتهية تلقائيًا): جميع البطولات الـ 13، 55 مطعمًا وكافيه (منها 39 بالقاهرة و16 بإطلالة على النيل)، المسارح والعروض، الأكلات الشعبية، سينما سيتي ستارز وVOX ألماظة، والمستشفيات والصيدليات 24 ساعة.
-          </p>
+          <div class="mt-1">
+            <button id="toggleHeroDescBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:text-amber-200 bg-white/10 hover:bg-white/15 px-3 py-1 rounded-full border border-white/15 transition">
+              <span id="heroDescBtnLabel">تفاصيل الدليل</span>
+              <span id="heroDescArrow" class="text-[11px]">▾</span>
+            </button>
+            <p id="heroDesc" class="hidden mt-2 text-sm sm:text-base text-emerald-100 leading-relaxed">
+              محدّث تلقائيًا بتوقيت القاهرة (يُخفي المباريات والعروض المنتهية تلقائيًا): جميع البطولات الـ 13، 55 مطعمًا وكافيه (منها 39 بالقاهرة و16 بإطلالة على النيل)، المسارح والعروض، الأكلات الشعبية، سينما سيتي ستارز وVOX ألماظة، والمستشفيات والصيدليات 24 ساعة.
+            </p>
+          </div>
         </div>
 
-        <!-- Quick Action Buttons (All Functional) -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 shrink-0">
-          <button type="button" data-quick="football" class="quick-btn px-3 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs sm:text-sm transition text-center shadow">
-            ⚽ <span data-i18n="qaFootball">بطولات الكرة (13)</span>
-          </button>
-          <button type="button" data-quick="dining" class="quick-btn px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition text-center">
-            🍽️ <span data-i18n="qaDining">المطاعم والنيل (43)</span>
-          </button>
-          <button type="button" data-quick="localfood" class="quick-btn px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition text-center">
-            🥙 <span data-i18n="qaLocalFood">أكلات شعبية وسريعة</span>
-          </button>
-          <button type="button" data-quick="theatres" class="quick-btn px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition text-center">
-            🎭 <span data-i18n="qaTheatres">المسارح والعروض</span>
-          </button>
-          <button type="button" data-quick="cinema" class="quick-btn px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition text-center">
-            🎬 <span data-i18n="qaCinema">السينما الآن (9)</span>
-          </button>
-          <button type="button" data-quick="medical" class="quick-btn px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition text-center">
-            🏥 <span data-i18n="qaMedical">مستشفيات وصيدليات</span>
-          </button>
+        <!-- Main Category Menus (Top Only) -->
+        <div id="categoryTabs" class="grid grid-cols-2 sm:grid-cols-3 gap-2 shrink-0">
+          <!-- Rendered by JS -->
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Sticky Category Navigation & Global Search -->
+  <!-- Sticky Global Search & Filter Bar (Bottom of Header) -->
   <div id="navFilterBar" class="md:sticky md:top-[64px] z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm overflow-x-hidden w-full">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
-      <div id="categoryTabs" class="flex flex-wrap items-center gap-2 pb-1 md:pb-0">
-        <!-- Rendered by JS -->
-      </div>
-      <div class="flex items-center gap-2 w-full md:w-auto shrink-0">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 w-full shrink-0">
         <input id="globalSearch" type="search" class="flex-1 md:w-72 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="ابحث عن فريق، مطعم، حفلة، معلق..." />
         <button id="toggleFiltersBtn" type="button" class="md:hidden px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold shrink-0">🎛️ تصفية</button>
       </div>
@@ -119,6 +105,7 @@
       </select>
       <select id="statusFilterSelect" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
         <option value="all">✅ كل الحالات / Any Status</option>
+        <option value="live">🔴 مباشر الآن / LIVE Now</option>
         <option value="upcoming">🟢 قادم ومؤكد / Upcoming</option>
         <option value="result">🏁 نتائج اليوم / Today Results</option>
         <option value="free">🎁 مجاني / Free Entry</option>
@@ -610,7 +597,7 @@
           medical: '🏥 الطوارئ (20)'
         },
         scopes: { all: 'كل الأقسام', egyptian: 'الكرة المصرية (الدوري والكأس)', arab: 'دوري روشن السعودي', african: 'الكرة الإفريقية (CAF)', european: 'الكرة الأوروبية والعالمية' },
-        statusFilters: { all: 'الكل', upcoming: 'مباريات قادمة', result: 'نتائج حديثة' },
+        statusFilters: { all: 'الكل', live: '🔴 مباشر الآن', upcoming: 'مباريات قادمة', result: 'نتائج حديثة' },
         diningFilters: {
           all: 'الكل (55)',
           cairo: 'أفضل أماكن القاهرة (30)',
@@ -622,6 +609,7 @@
         nileBadge: '🌊 إطلالة على النيل',
         saveBtn: 'حفظ',
         savedBtn: 'محفوظ ★',
+        live: 'مباشر الآن',
         upcoming: 'مباراة قادمة',
         result: 'نتيجة',
         cairoTime: 'توقيت القاهرة',
@@ -669,7 +657,7 @@
           medical: '🏥 Medical (20)'
         },
         scopes: { all: 'All Scopes', egyptian: 'Egyptian League & Cups', arab: 'Roshn Saudi League', african: 'African Cups (CAF)', european: 'European & International' },
-        statusFilters: { all: 'All', upcoming: 'Upcoming', result: 'Results' },
+        statusFilters: { all: 'All', live: '🔴 LIVE Now', upcoming: 'Upcoming', result: 'Results' },
         diningFilters: {
           all: 'All (55)',
           cairo: 'Best in Cairo + Cairo360 (39)',
@@ -681,6 +669,7 @@
         nileBadge: '🌊 Nile View',
         saveBtn: 'Save',
         savedBtn: 'Saved ★',
+        live: 'LIVE',
         upcoming: 'Upcoming',
         result: 'Result',
         cairoTime: 'Cairo Time',
@@ -772,6 +761,38 @@
       return Date.now() > (startMs + 2.5 * 3600 * 1000);
     }
 
+    function isMatchLive(m) {
+      if (!m) return false;
+      if (m.status === 'result' || m.liveClock === 'FT') return false;
+      if (m.status === 'live') return true;
+      if (!m.date || !m.time || m.time === 'TBD' || m.time === 'FT') return false;
+      if (m.date !== getCairoTodayStr()) return false;
+      const startMs = new Date(m.date + 'T' + m.time + ':00+02:00').getTime();
+      if (isNaN(startMs)) return false;
+      const now = Date.now();
+      return now >= startMs && now <= (startMs + 125 * 60 * 1000);
+    }
+
+    function getMatchLiveClock(m) {
+      if (m && m.liveClock) return m.liveClock;
+      if (!m || !m.date || !m.time) return '';
+      const startMs = new Date(m.date + 'T' + m.time + ':00+02:00').getTime();
+      if (isNaN(startMs)) return '';
+      const mins = Math.floor((Date.now() - startMs) / 60000);
+      if (mins < 0) return '';
+      if (mins <= 45) return `${mins}'`;
+      if (mins <= 60) return 'HT';
+      if (mins <= 105) return `${mins - 15}'`;
+      return '90+';
+    }
+
+    function getMatchEffectiveStatus(m) {
+      if (!m) return 'upcoming';
+      if (m.status === 'result' || m.liveClock === 'FT') return 'result';
+      if (isMatchLive(m)) return 'live';
+      return m.status || 'upcoming';
+    }
+
     function matchesGlobalDate(dateStr) {
       if (state.dateFilter === 'all' || !dateStr) return true;
       const today = getCairoTodayStr();
@@ -841,6 +862,8 @@
       document.getElementById('weatherBadge').textContent = t('weatherBadge');
       document.getElementById('heroTitle').textContent = t('heroTitle');
       document.getElementById('heroDesc').textContent = t('heroDesc');
+      const hdl = document.getElementById('heroDescBtnLabel');
+      if (hdl) hdl.textContent = isAr ? 'تفاصيل الدليل' : 'Guide Details';
       document.getElementById('globalSearch').placeholder = t('searchPh');
       document.getElementById('savedCountBadge').textContent = state.saved.size;
       document.getElementById('footerCopy').textContent = 'Created by Akram Saleh';
@@ -855,7 +878,7 @@
       const container = document.getElementById('categoryTabs');
       container.innerHTML = Object.entries(tabs).map(([k, label]) => {
         const active = state.activeTab === k;
-        return `<button type="button" data-tab="${k}" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${active ? 'bg-emerald-900 text-white shadow' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}">${label}</button>`;
+        return `<button type="button" data-tab="${k}" class="tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm transition text-center ${active ? 'bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold shadow' : 'bg-white/10 hover:bg-white/20 text-white font-semibold border border-white/20'}">${label}</button>`;
       }).join('');
       container.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -954,7 +977,7 @@
         state.footballTournament = 'all';
       }
 
-      const activeMatches = MATCHES.filter(m => !isPastCairoDay(m.date) && (m.status === 'result' || !isExpired(m.date, m.time)));
+      const activeMatches = MATCHES.filter(m => !isPastCairoDay(m.date) && (m.status === 'result' || m.status === 'live' || !isExpired(m.date, m.time)));
 
       const teamMap = new Map();
       activeMatches.forEach(m => {
@@ -981,14 +1004,17 @@
       const featuredKeys = ['Al Ahly', 'Zamalek', 'Pyramids FC', 'Al-Hilal', 'Al-Nassr', 'Al-Ittihad', 'Al-Ahli', 'Liverpool', 'Real Madrid', 'Barcelona'];
       const featuredTeams = featuredKeys.map(k => teamMap.get(k)).filter(Boolean);
 
+      const liveMatches = activeMatches.filter(m => getMatchEffectiveStatus(m) === 'live');
       const filteredMatches = activeMatches.filter(m => {
         const tour = TOURNAMENTS.find(tr => tr.id === m.t);
+        const effStatus = getMatchEffectiveStatus(m);
         if (state.footballScope !== 'all' && tour.scope !== state.footballScope) return false;
         if (state.footballTournament !== 'all' && m.t !== state.footballTournament) return false;
         if (state.footballTeam !== 'all' && m.home_en !== state.footballTeam && m.away_en !== state.footballTeam) return false;
-        if (state.footballStatus !== 'all' && m.status !== state.footballStatus) return false;
-        if (state.statusFilter === 'upcoming' && m.status !== 'upcoming') return false;
-        if (state.statusFilter === 'result' && m.status !== 'result') return false;
+        if (state.footballStatus !== 'all' && effStatus !== state.footballStatus) return false;
+        if (state.statusFilter === 'live' && effStatus !== 'live') return false;
+        if (state.statusFilter === 'upcoming' && effStatus !== 'upcoming') return false;
+        if (state.statusFilter === 'result' && effStatus !== 'result') return false;
         if (!matchesGlobalDate(m.date)) return false;
         if (q) {
           const hay = `${m.home_ar} ${m.home_en} ${m.away_ar} ${m.away_en} ${tour.name_ar} ${tour.name_en} ${m.channel}`.toLowerCase();
@@ -996,6 +1022,9 @@
         }
         return true;
       }).sort((a, b) => {
+        const la = getMatchEffectiveStatus(a) === 'live' ? 0 : 1;
+        const lb = getMatchEffectiveStatus(b) === 'live' ? 0 : 1;
+        if (la !== lb) return la - lb;
         const da = `${a.date || '9999-99-99'} ${(a.time || '99:99').padStart(5, '0')}`;
         const db = `${b.date || '9999-99-99'} ${(b.time || '99:99').padStart(5, '0')}`;
         return da.localeCompare(db);
@@ -1030,10 +1059,29 @@
       const cardsHtml = filteredMatches.length ? filteredMatches.map(m => {
         const tour = TOURNAMENTS.find(tr => tr.id === m.t);
         const saved = state.saved.has(m.id);
-        const isUp = m.status === 'upcoming';
+        const effStatus = getMatchEffectiveStatus(m);
+        const isLive = effStatus === 'live';
+        const isUp = effStatus === 'upcoming';
+        const liveClock = isLive ? getMatchLiveClock(m) : '';
+        const goalFlash = Boolean(m._goalFlashUntil && Date.now() < m._goalFlashUntil);
+        const goalsArr = Array.isArray(m.goals) ? m.goals : [];
+        const goalsHtml = goalsArr.length ? `
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-[11px] text-emerald-950 flex flex-wrap items-center gap-1.5">
+            <span class="font-extrabold shrink-0">⚽ ${isAr ? 'الأهداف:' : 'Goals:'}</span>
+            ${goalsArr.map(g => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-emerald-200 font-bold text-slate-800"><span>${g.minute || ''}</span><span>${g.scorer || ''}</span>${g.teamLabel ? `<span class="text-emerald-700">(${g.teamLabel})</span>` : ''}</span>`).join('')}
+          </div>
+        ` : (isLive && m.score && m.score !== 'vs' && m.score !== '0 - 0' ? `
+          <div class="rounded-xl bg-rose-50 border border-rose-200 px-3 py-1.5 text-[11px] font-bold text-rose-800 flex items-center gap-1.5">
+            <span>⚽</span><span>${isAr ? 'تحديث مباشر للنتيجة والأهداف جارٍ...' : 'Live score & goals tracking active...'}</span>
+          </div>
+        ` : '');
         const lm = LEAGUE_MEDIA[m.t] || { logo: '', grad: 'from-emerald-900 to-slate-900', icon: '⚽' };
+        const badgeCls = isLive ? 'bg-rose-600 text-white animate-pulse shadow-sm' : (isUp ? 'bg-amber-400 text-emerald-950' : 'bg-white/20 text-white');
+        const badgeTxt = isLive ? `🔴 ${t('live')}${liveClock ? ' · ' + liveClock : ''}` : (isUp ? t('upcoming') : t('result'));
+        const scoreCls = isLive ? (goalFlash ? 'bg-amber-400 text-emerald-950 ring-4 ring-rose-500 animate-pulse' : 'bg-rose-600 text-white shadow-sm') : (isUp ? 'bg-emerald-950 text-amber-300' : 'bg-slate-900 text-white');
+        const displayScore = (isLive && (!m.score || m.score === 'vs')) ? '0 - 0' : m.score;
         return `
-          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between min-w-0 w-full">
+          <article class="bg-white rounded-2xl border ${isLive ? 'border-rose-400 ring-2 ring-rose-500/20' : 'border-slate-200'} shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between min-w-0 w-full">
             <div class="bg-gradient-to-r ${lm.grad} px-3.5 py-2.5 text-white flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 <div class="w-7 h-7 rounded-lg bg-white/95 p-1 flex items-center justify-center shrink-0 shadow-xs">
@@ -1042,7 +1090,7 @@
                 </div>
                 <span class="font-extrabold text-xs truncate">${isAr ? tour.name_ar : tour.name_en}</span>
               </div>
-              <span class="font-bold text-[11px] px-2 py-0.5 rounded-md shrink-0 ${isUp ? 'bg-amber-400 text-emerald-950' : 'bg-white/20 text-white'}">${isUp ? t('upcoming') : t('result')}</span>
+              <span class="font-bold text-[11px] px-2 py-0.5 rounded-md shrink-0 ${badgeCls}">${badgeTxt}</span>
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between gap-3">
             <div class="flex items-center justify-between gap-2 py-1">
@@ -1050,12 +1098,13 @@
                 ${renderTeamCrest(m.home_en, m.home_logo)}
                 <span class="font-extrabold text-xs sm:text-sm text-slate-900 leading-tight">${isAr ? m.home_ar : m.home_en}</span>
               </div>
-              <div class="px-2.5 py-1 rounded-xl font-extrabold text-xs sm:text-sm shrink-0 ${isUp ? 'bg-emerald-950 text-amber-300' : 'bg-slate-900 text-white'}">${m.score}</div>
+              <div class="px-2.5 py-1 rounded-xl font-extrabold text-xs sm:text-sm shrink-0 flex items-center gap-1 ${scoreCls}">${goalFlash ? '<span>⚽</span>' : ''}<span>${displayScore}</span></div>
               <div class="flex-1 flex items-center justify-end gap-2 min-w-0">
                 <span class="font-extrabold text-xs sm:text-sm text-slate-900 leading-tight text-end">${isAr ? m.away_ar : m.away_en}</span>
                 ${renderTeamCrest(m.away_en, m.away_logo)}
               </div>
             </div>
+            ${goalsHtml}
             <div class="flex flex-col gap-1 text-xs text-slate-600 border-t border-slate-100 pt-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span>📅 ${m.date} · ⏰ ${m.time} (${t('cairoTime')})</span>
@@ -1084,13 +1133,30 @@
         <section class="space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 class="text-xl font-extrabold text-slate-900">⚽ ${isAr ? 'جدول ونتائج كرة القدم — البطولات الـ 13' : 'Football Hub — All 13 Tournaments'}</h2>
-              <p class="text-xs text-slate-500">${isAr ? 'توقيت القاهرة (UTC+2) · الدوري وكأس مصر وكأس العاصمة، دوري روشن، إفريقيا وأوروبا' : 'Cairo Time (UTC+2) · Egyptian League & Cups, Roshn Saudi League, CAF & Europe'}</p>
+              <h2 class="text-xl font-extrabold text-slate-900 flex flex-wrap items-center gap-2">
+                <span>⚽ ${isAr ? 'جدول ونتائج كرة القدم — البطولات الـ 13' : 'Football Hub — All 13 Tournaments'}</span>
+                ${liveMatches.length ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-xs font-extrabold animate-pulse">🔴 ${liveMatches.length} ${isAr ? 'مباشر الآن' : 'LIVE'}</span>` : ''}
+              </h2>
+              <p class="text-xs text-slate-500">${isAr ? 'توقيت القاهرة (UTC+2) · تحديث مباشر للنتائج والأهداف كل 60 ثانية أثناء المباريات' : 'Cairo Time (UTC+2) · Auto-refreshing live scores & goals every 60s during matches'}</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               ${statusHtml}
+              <button type="button" id="refreshLiveScoresBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 border border-emerald-300 text-emerald-900 hover:bg-emerald-100 transition">🔄 ${isAr ? 'تحديث مباشر' : 'Live Refresh'}</button>
             </div>
           </div>
+          ${liveMatches.length ? `
+          <div class="rounded-2xl bg-gradient-to-r from-rose-700 via-rose-600 to-amber-600 text-white px-4 py-3 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+              <span class="px-2 py-0.5 rounded-full bg-white text-rose-700 font-extrabold animate-pulse">🔴 LIVE SHOW</span>
+              ${liveMatches.map(lm => {
+                const sc = (!lm.score || lm.score === 'vs') ? '0 - 0' : lm.score;
+                const clk = getMatchLiveClock(lm);
+                const lastGoal = Array.isArray(lm.goals) && lm.goals.length ? lm.goals[lm.goals.length - 1] : null;
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-black/25 backdrop-blur-xs">${isAr ? lm.home_ar : lm.home_en} <strong class="text-amber-300">${sc}</strong> ${isAr ? lm.away_ar : lm.away_en}${clk ? ` <span class="text-[10px] text-rose-100">(${clk})</span>` : ''}${lastGoal ? ` <span class="text-[10px] text-amber-200">⚽ ${lastGoal.minute || ''} ${lastGoal.scorer || ''}</span>` : ''}</span>`;
+              }).join('')}
+            </div>
+            <button type="button" data-fstatus="live" class="fstatus-btn shrink-0 px-3 py-1 rounded-lg bg-white text-rose-700 text-xs font-extrabold hover:bg-rose-50 transition">${isAr ? 'عرض المباشر فقط' : 'Show Live Only'}</button>
+          </div>` : ''}
           <div class="flex flex-wrap gap-2">${scopeHtml}</div>
           <div class="flex flex-wrap gap-1.5">${tourPills}</div>
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2.5">
@@ -1888,6 +1954,8 @@
     function bindMainHandlers() {
       document.querySelectorAll('.scope-btn').forEach(b => b.addEventListener('click', () => { state.footballScope = b.dataset.scope; render(); }));
       document.querySelectorAll('.fstatus-btn').forEach(b => b.addEventListener('click', () => { state.footballStatus = b.dataset.fstatus; render(); }));
+      const refreshLiveBtn = document.getElementById('refreshLiveScoresBtn');
+      if (refreshLiveBtn) refreshLiveBtn.addEventListener('click', () => fetchLiveFootballScores(true));
       document.querySelectorAll('.tour-btn').forEach(b => b.addEventListener('click', () => { state.footballTournament = b.dataset.tour; render(); }));
       const teamSel = document.getElementById('footballTeamSelect');
       if (teamSel) teamSel.addEventListener('change', (e) => { state.footballTeam = e.target.value; render(); });
@@ -2039,6 +2107,16 @@
       render();
     });
 
+    const toggleHeroDescBtn = document.getElementById('toggleHeroDescBtn');
+    if (toggleHeroDescBtn) {
+      toggleHeroDescBtn.addEventListener('click', () => {
+        const desc = document.getElementById('heroDesc');
+        const arrow = document.getElementById('heroDescArrow');
+        const hidden = desc.classList.toggle('hidden');
+        if (arrow) arrow.textContent = hidden ? '▾' : '▴';
+      });
+    }
+
     document.querySelectorAll('.quick-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.activeTab = btn.dataset.quick;
@@ -2179,7 +2257,7 @@
           data.matches.forEach(m => {
             const k = `${m.date}_${m.home_en}_${m.away_en}`.toLowerCase();
             if (!byKey.has(k)) MATCHES.push(m);
-            else Object.assign(byKey.get(k), { score: m.score, status: m.status, time: m.time });
+            else Object.assign(byKey.get(k), { score: m.score, status: m.status, time: m.time, ...(m.liveClock ? { liveClock: m.liveClock } : {}), ...(Array.isArray(m.goals) ? { goals: m.goals } : {}) });
           });
         }
         const liveTheatres = Array.isArray(data.theatres) ? data.theatres : (Array.isArray(data.events) ? data.events : []);
@@ -2253,10 +2331,161 @@
       weatherBadgeEl.addEventListener('click', () => fetchLiveWeather(true));
     }
 
+    const ESPN_LEAGUE_SLUGS = {
+      egyptian_pl: 'egy.1',
+      saudi_pl: 'ksa.1',
+      epl: 'eng.1',
+      laliga: 'esp.1',
+      seriea: 'ita.1',
+      bundesliga: 'ger.1',
+      superlig: 'tur.1',
+      ucl: 'uefa.champions',
+      caf_cl: 'caf.champions',
+      caf_cc: 'caf.confederation'
+    };
+
+    function normTeamKey(name) {
+      return String(name || '')
+        .toLowerCase()
+        .replace(/\b(fc|sc|cf|club|al-|al |el-|el )\b/g, ' ')
+        .replace(/[^a-z0-9]/g, '');
+    }
+
+    function teamNamesMatch(a, b) {
+      const na = normTeamKey(a);
+      const nb = normTeamKey(b);
+      if (!na || !nb) return false;
+      if (na === nb || na.includes(nb) || nb.includes(na)) return true;
+      const aliases = {
+        ahly: ['alahly', 'ahlycairo'],
+        alahli: ['alahlisc', 'ahlijeddah'],
+        manutd: ['manchesterunited'],
+        mancity: ['manchestercity'],
+        tottenham: ['tottenhamhotspur', 'spurs'],
+        intermilan: ['internazionale', 'inter'],
+        acmilan: ['milan'],
+        atleticomadrid: ['atletico'],
+        asroma: ['roma'],
+        bayernmunich: ['bayernmunchen', 'bayern'],
+        bayerleverkusen: ['leverkusen'],
+        nationalbank: ['bankalahly', 'nbegypt'],
+        ceramicacleopatra: ['ceramica'],
+        ghazlelmahalla: ['mahalla'],
+        asyutpetroleum: ['petrolasyut', 'asyut']
+      };
+      for (const [k, list] of Object.entries(aliases)) {
+        const group = [k, ...list];
+        if (group.some(g => na.includes(g)) && group.some(g => nb.includes(g))) return true;
+      }
+      return false;
+    }
+
+    window._prevMatchScores = window._prevMatchScores || {};
+
+    async function fetchLiveFootballScores(manual) {
+      try {
+        const today = getCairoTodayStr();
+        const todayCompact = today.replace(/-/g, '');
+        const todayMatches = MATCHES.filter(m => m.date === today);
+        if (!todayMatches.length && !manual) return;
+
+        const slugsToFetch = new Set(['all']);
+        todayMatches.forEach(m => {
+          if (ESPN_LEAGUE_SLUGS[m.t]) slugsToFetch.add(ESPN_LEAGUE_SLUGS[m.t]);
+        });
+
+        const urls = [...slugsToFetch].map(slug =>
+          `https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${todayCompact}`
+        );
+        const responses = await Promise.allSettled(
+          urls.map(u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.json() : null))
+        );
+
+        const espnEvents = [];
+        responses.forEach(r => {
+          if (r.status === 'fulfilled' && r.value && Array.isArray(r.value.events)) {
+            espnEvents.push(...r.value.events);
+          }
+        });
+
+        let changed = false;
+        let goalAlertMsg = '';
+
+        todayMatches.forEach(m => {
+          const ev = espnEvents.find(e => {
+            const comp = e.competitions && e.competitions[0];
+            if (!comp || !Array.isArray(comp.competitors) || comp.competitors.length < 2) return false;
+            const cHome = comp.competitors.find(c => c.homeAway === 'home') || comp.competitors[0];
+            const cAway = comp.competitors.find(c => c.homeAway === 'away') || comp.competitors[1];
+            const hName = (cHome.team && (cHome.team.displayName || cHome.team.shortDisplayName || cHome.team.name)) || '';
+            const aName = (cAway.team && (cAway.team.displayName || cAway.team.shortDisplayName || cAway.team.name)) || '';
+            return teamNamesMatch(m.home_en, hName) && teamNamesMatch(m.away_en, aName);
+          });
+          if (!ev) return;
+
+          const comp = ev.competitions[0];
+          const cHome = comp.competitors.find(c => c.homeAway === 'home') || comp.competitors[0];
+          const cAway = comp.competitors.find(c => c.homeAway === 'away') || comp.competitors[1];
+          const stObj = comp.status || ev.status || {};
+          const stType = (stObj.type && stObj.type.state) || 'pre';
+          const clock = stObj.displayClock || (stObj.type && stObj.type.shortDetail) || '';
+
+          if (stType === 'in' || stType === 'post') {
+            const hScore = parseInt(cHome.score ?? '0', 10) || 0;
+            const aScore = parseInt(cAway.score ?? '0', 10) || 0;
+            const newScore = `${hScore} - ${aScore}`;
+            const prev = window._prevMatchScores[m.id];
+            const prevTotal = prev ? (prev.h + prev.a) : (hScore + aScore);
+            if (stType === 'in' && prev && (hScore + aScore) > prevTotal) {
+              m._goalFlashUntil = Date.now() + 90000;
+              goalAlertMsg = state.lang === 'ar'
+                ? `⚽ جوووول! ${m.home_ar} ${newScore} ${m.away_ar}`
+                : `⚽ GOAL! ${m.home_en} ${newScore} ${m.away_en}`;
+            }
+            window._prevMatchScores[m.id] = { h: hScore, a: aScore };
+
+            const goals = [];
+            if (Array.isArray(comp.details)) {
+              comp.details.forEach(d => {
+                if (!d.scoringPlay) return;
+                const scorer = (d.athletesInvolved && d.athletesInvolved[0] && d.athletesInvolved[0].displayName) || '';
+                const minute = (d.clock && d.clock.displayValue) || '';
+                const tid = d.team && d.team.id;
+                const isHome = tid && cHome.team && String(tid) === String(cHome.team.id);
+                const teamLabel = isHome ? (state.lang === 'ar' ? m.home_ar : m.home_en) : (state.lang === 'ar' ? m.away_ar : m.away_en);
+                const extra = d.penaltyKick ? ' (P)' : (d.ownGoal ? ' (OG)' : '');
+                goals.push({ minute, scorer: `${scorer}${extra}`.trim(), teamLabel });
+              });
+            }
+
+            const nextStatus = stType === 'in' ? 'live' : 'result';
+            const nextClock = stType === 'post' ? 'FT' : clock;
+            if (m.score !== newScore || m.status !== nextStatus || m.liveClock !== nextClock || goals.length !== (m.goals ? m.goals.length : 0)) {
+              m.score = newScore;
+              m.status = nextStatus;
+              m.liveClock = nextClock;
+              if (goals.length) m.goals = goals;
+              changed = true;
+            }
+          }
+        });
+
+        if (changed) render();
+        if (goalAlertMsg) showToast(goalAlertMsg);
+        else if (manual) showToast(state.lang === 'ar' ? 'تم تحديث النتائج المباشرة' : 'Live scores refreshed');
+      } catch (e) {}
+    }
+
     initFirebaseSync();
     loadDailyLiveJson();
     fetchLiveWeather(false);
+    fetchLiveFootballScores(false);
     setInterval(() => fetchLiveWeather(false), 5 * 60 * 1000);
+    setInterval(() => {
+      if (state.activeTab === 'football' || state.activeTab === 'all' || MATCHES.some(m => isMatchLive(m))) {
+        fetchLiveFootballScores(false);
+      }
+    }, 60 * 1000);
     render();
   </script>
 
