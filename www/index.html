@@ -813,14 +813,14 @@
       const diffSec = Math.max(0, Math.floor((Date.now() - startMs) / 1000));
       const mins = Math.floor(diffSec / 60);
       const secs = String(diffSec % 60).padStart(2, '0');
-      if (mins < 47) return `${String(mins).padStart(2, '0')}:${secs}`;
-      if (mins < 65) {
-        const remSec = Math.max(0, 65 * 60 - diffSec);
+      if (mins < 48) return `${String(mins).padStart(2, '0')}:${secs}`;
+      if (mins < 68) {
+        const remSec = Math.max(0, 68 * 60 - diffSec);
         const rm = String(Math.floor(remSec / 60)).padStart(2, '0');
         const rs = String(remSec % 60).padStart(2, '0');
         return isAr ? `بين الشوطين · ${rm}:${rs}` : `HT · ${rm}:${rs}`;
       }
-      if (mins < 110) return `${String(mins - 20).padStart(2, '0')}:${secs}`;
+      if (mins < 112) return `${String(mins - 20).padStart(2, '0')}:${secs}`;
       return `90+:${secs}`;
     }
 
@@ -2698,7 +2698,10 @@
             const stType = sg === 3 ? 'in' : 'post';
             const hScore = Math.max(0, parseInt(g.homeCompetitor && g.homeCompetitor.score, 10) || 0);
             const aScore = Math.max(0, parseInt(g.awayCompetitor && g.awayCompetitor.score, 10) || 0);
-            const clock = g.gameTimeDisplay || (g.statusText || '');
+            const rawStText = String(g.statusText || '').trim();
+            const rawGtDisp = String(g.gameTimeDisplay || '').trim();
+            const rawGtNum = (typeof g.gameTime === 'number' && g.gameTime >= 0) ? `${g.gameTime}'` : '';
+            const clock = isHalftimeClock(rawStText) ? rawStText : (rawGtDisp || rawGtNum || rawStText);
 
             // Extract goal events if present on game object or fetch game details when score > 0
             let goals = [];
