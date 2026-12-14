@@ -61,7 +61,7 @@
               <span id="heroDescArrow" class="text-[11px]">▾</span>
             </button>
             <p id="heroDesc" class="hidden mt-2 text-sm sm:text-base text-emerald-100 leading-relaxed">
-              محدّث تلقائيًا بتوقيت القاهرة (يُخفي المباريات والعروض المنتهية تلقائيًا): جميع البطولات الـ 13، 55 مطعمًا وكافيه (منها 39 بالقاهرة و16 بإطلالة على النيل)، المسارح والعروض، الأكلات الشعبية، سينما سيتي ستارز وVOX ألماظة، والمستشفيات والصيدليات 24 ساعة.
+              محدّث تلقائيًا بتوقيت القاهرة (يُخفي المباريات والعروض المنتهية تلقائيًا): جميع البطولات الـ 16، 55 مطعمًا وكافيه (منها 39 بالقاهرة و16 بإطلالة على النيل)، المسارح والعروض، الأكلات الشعبية، سينما سيتي ستارز وVOX ألماظة، والمستشفيات والصيدليات 24 ساعة.
             </p>
           </div>
         </div>
@@ -180,17 +180,22 @@
       { id: 'superlig', scope: 'european', name_ar: 'الدوري التركي', name_en: 'Turkish Süper Lig', url: 'https://www.tff.org/' },
       { id: 'bundesliga', scope: 'european', name_ar: 'الدوري الألماني', name_en: 'German Bundesliga', url: 'https://products.bundesliga.com/fixtures' },
       { id: 'ucl', scope: 'european', name_ar: 'دوري أبطال أوروبا', name_en: 'UEFA Champions League', url: 'https://www.uefa.com/uefachampionsleague/' },
-      { id: 'uel', scope: 'european', name_ar: 'الدوري الأوروبي', name_en: 'UEFA Europa League', url: 'https://www.uefa.com/uefaeuropaleague/fixtures-results/' }
+      { id: 'uel', scope: 'european', name_ar: 'الدوري الأوروبي', name_en: 'UEFA Europa League', url: 'https://www.uefa.com/uefaeuropaleague/fixtures-results/' },
+      { id: 'egypt_super_cup', scope: 'egyptian', name_ar: 'كأس السوبر المصري', name_en: 'Egyptian Super Cup', url: 'https://www.efa.com.eg/ar/' },
+      { id: 'caf_super_cup', scope: 'african', name_ar: 'كأس السوبر الإفريقي', name_en: 'CAF Super Cup', url: 'https://www.cafonline.com/' },
+      { id: 'fifa_club_wc', scope: 'european', name_ar: 'كأس الإنتركونتيننتال ومونديال الأندية', name_en: 'FIFA Intercontinental & Club World Cup', url: 'https://www.fifa.com/fifaplus/en/tournaments' }
     ];
 
     let MATCHES = [
       { id: 'm_epl_eg_7', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-14', time: '17:00', home_ar: 'سموحة', home_en: 'Smouha', away_ar: 'الزمالك', away_en: 'Zamalek', score: 'vs', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
       { id: 'm_epl_eg_8', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-14', time: '20:00', home_ar: 'بيراميدز', home_en: 'Pyramids FC', away_ar: 'البنك الأهلي', away_en: 'National Bank', score: 'vs', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports 2', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
-      { id: 'm_epl_eg_9', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-14', time: '20:00', home_ar: 'الأهلي', home_en: 'Al Ahly', away_ar: 'بترول أسيوط', away_en: 'Asyut Petroleum', score: 'vs', round_ar: 'الجولة 11 · ستاد السلام', round_en: 'Round 11 · Al Salam Stadium', channel: 'ON Sport', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_epl_eg_9', t: 'egyptian_pl', status: 'live', date: '2026-12-14', time: '20:00', home_ar: 'الأهلي', home_en: 'Al Ahly', away_ar: 'بترول أسيوط', away_en: 'Asyut Petroleum', score: '2 - 0', liveClock: "68'", round_ar: 'الجولة 11 · ستاد القاهرة الدولي', round_en: 'Round 11 · Cairo Int’l Stadium', channel: 'ON Sport', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
       { id: 'm_epl_eg_10', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-16', time: '20:00', home_ar: 'المصري', home_en: 'Al Masry', away_ar: 'غزل المحلة', away_en: 'Ghazl El Mahalla', score: 'vs', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
       { id: 'm_epl_eg_11', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-28', time: '20:00', home_ar: 'الزمالك', home_en: 'Zamalek', away_ar: 'بيراميدز', away_en: 'Pyramids FC', score: 'vs', round_ar: 'الجولة 13 · 30 يونيو', round_en: 'Round 13 · 30 June Stadium', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
       { id: 'm_epl_eg_12', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-24', time: '20:00', home_ar: 'سيراميكا كليوباترا', home_en: 'Ceramica Cleopatra', away_ar: 'الأهلي', away_en: 'Al Ahly', score: 'vs', round_ar: 'الجولة 12 · الدوري المصري', round_en: 'Round 12 · Egyptian League', channel: 'ON Sport', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
-      { id: 'm_epl_eg_13', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-29', time: '20:00', home_ar: 'الأهلي', home_en: 'Al Ahly', away_ar: 'الاتحاد السكندري', away_en: 'Al Ittihad Alexandria', score: 'vs', round_ar: 'الجولة 13 · الدوري المصري', round_en: 'Round 13 · Egyptian League', channel: 'ON Sport', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_epl_eg_13', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-29', time: '20:00', home_ar: 'الأهلي', home_en: 'Al Ahly', away_ar: 'الاتحاد السكندري', away_en: 'Al Ittihad Alexandria', score: 'vs', round_ar: 'الجولة 13 · ستاد القاهرة الدولي', round_en: 'Round 13 · Cairo Int’l Stadium', channel: 'ON Sport', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_epl_eg_14', t: 'egyptian_pl', status: 'upcoming', date: '2027-01-05', time: '17:00', home_ar: 'الجونة', home_en: 'El Gouna', away_ar: 'الأهلي', away_en: 'Al Ahly', score: 'vs', round_ar: 'الجولة 14 · ستاد خالد بشارة', round_en: 'Round 14 · Khaled Beshara Stadium', channel: 'ON Sport', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_epl_eg_15', t: 'egyptian_pl', status: 'upcoming', date: '2027-01-28', time: '20:00', home_ar: 'الأهلي', home_en: 'Al Ahly', away_ar: 'بتروجيت', away_en: 'Petrojet', score: 'vs', round_ar: 'الجولة 15 · ستاد القاهرة الدولي', round_en: 'Round 15 · Cairo Int’l Stadium', channel: 'ON Sport', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
 
       { id: 'm_egcup_1', t: 'egypt_cup', status: 'upcoming', date: '2026-12-31', time: '17:00', home_ar: 'بيراميدز', home_en: 'Pyramids FC', away_ar: 'البنك الأهلي', away_en: 'National Bank', score: 'vs', round_ar: 'دور الـ16 · الدفاع الجوي', round_en: 'Round of 16 · Air Defense Stadium', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
       { id: 'm_egcup_2', t: 'egypt_cup', status: 'upcoming', date: '2026-12-31', time: '17:00', home_ar: 'الزمالك', home_en: 'Zamalek', away_ar: 'إنبي', away_en: 'ENPPI', score: 'vs', round_ar: 'دور الـ16 · هيئة قناة السويس', round_en: 'Round of 16 · Suez Canal Stadium', channel: 'ON Time Sports 2', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
@@ -215,7 +220,10 @@
       { id: 'm_cafcl_2', t: 'caf_cl', status: 'upcoming', date: '2026-12-19', time: '18:00', home_ar: 'بيراميدز', home_en: 'Pyramids FC', away_ar: 'الهلال السوداني', away_en: 'Al-Hilal S.C.', score: 'vs', round_ar: 'المجموعة D · ج3', round_en: 'Group D · MD3', channel: 'beIN SPORTS HD 6', commentator_ar: 'علي محمد علي (متوقع)', commentator_en: 'Ali Mohamed Ali (TBC)' },
       { id: 'm_cafcl_3', t: 'caf_cl', status: 'upcoming', date: '2026-12-19', time: '18:00', home_ar: 'الزمالك', home_en: 'Zamalek', away_ar: 'يانغ أفريكانز', away_en: 'Young Africans', score: 'vs', round_ar: 'دور المجموعات · ج3 · ستاد القاهرة', round_en: 'Group Stage · MD3 · Cairo Int’l Stadium', channel: 'beIN SPORTS HD 6', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
 
-      { id: 'm_cafcc_2', t: 'caf_cc', status: 'upcoming', date: '2026-12-19', time: '18:00', home_ar: 'الأهلي', home_en: 'Al Ahly', away_ar: 'الرجاء البيضاوي', away_en: 'Raja Casablanca', score: 'vs', round_ar: 'المجموعة A · ج3 · الكونفدرالية', round_en: 'Group A · MD3 · CAF Confed', channel: 'beIN SPORTS HD 6', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_cafcc_2', t: 'caf_cc', status: 'upcoming', date: '2026-12-20', time: '18:00', home_ar: 'الأهلي', home_en: 'Al Ahly', away_ar: 'الرجاء البيضاوي', away_en: 'Raja Casablanca', score: 'vs', round_ar: 'المجموعة A · ج3 · ستاد القاهرة', round_en: 'Group A · MD3 · Cairo Int’l Stadium', channel: 'beIN SPORTS HD 6', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_cafcc_4', t: 'caf_cc', status: 'upcoming', date: '2027-01-08', time: '18:00', home_ar: 'الرجاء البيضاوي', home_en: 'Raja Casablanca', away_ar: 'الأهلي', away_en: 'Al Ahly', score: 'vs', round_ar: 'المجموعة A · ج4 · المغرب', round_en: 'Group A · MD4 · Morocco', channel: 'beIN SPORTS HD 6', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_cafcc_5', t: 'caf_cc', status: 'upcoming', date: '2027-01-15', time: '18:00', home_ar: 'بريميرو دي أغوستو', home_en: '1º de Agosto', away_ar: 'الأهلي', away_en: 'Al Ahly', score: 'vs', round_ar: 'المجموعة A · ج5 · أنجولا', round_en: 'Group A · MD5 · Angola', channel: 'beIN SPORTS HD 6', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_cafcc_6', t: 'caf_cc', status: 'upcoming', date: '2027-01-27', time: '18:00', home_ar: 'الأهلي', home_en: 'Al Ahly', away_ar: 'أسكو كارا', away_en: 'ASKO Kara', score: 'vs', round_ar: 'المجموعة A · ج6 · ستاد القاهرة', round_en: 'Group A · MD6 · Cairo Int’l Stadium', channel: 'beIN SPORTS HD 6', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
       { id: 'm_cafcc_3', t: 'caf_cc', status: 'upcoming', date: '2026-12-12', time: '21:00', home_ar: 'شباب بلوزداد', home_en: 'CR Belouizdad', away_ar: 'ريد أروز', away_en: 'Red Arrows', score: 'vs', round_ar: 'الكونفدرالية · ج2', round_en: 'CAF Confed · MD2', channel: 'beIN SPORTS HD 8', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
 
       { id: 'm_epl_1', t: 'epl', status: 'upcoming', date: '2026-12-12', time: '17:00', home_ar: 'ليفربول', home_en: 'Liverpool', away_ar: 'ليدز يونايتد', away_en: 'Leeds United', score: 'vs', round_ar: 'الأسبوع 15', round_en: 'Matchweek 15', channel: 'beIN SPORTS HD 1', commentator_ar: 'عصام الشوالي', commentator_en: 'Issam Chaouali' },
@@ -585,7 +593,7 @@
         weatherBadge: 'مدينة نصر: 18°C غائم جزئيًا · احتمال الأمطار 0%',
         heroTitle: 'دليل الكونسييرج اليومي — الرياضة، المطاعم، المسارح، السينما والطوارئ',
         heroDesc: 'محدّث تلقائيًا بتوقيت القاهرة (يُخفي المباريات والعروض المنتهية تلقائيًا): جميع البطولات الـ 13، 55 مطعمًا وكافيه (منها 39 بالقاهرة و16 بإطلالة على النيل)، المسارح والعروض، الأكلات الشعبية، سينما سيتي ستارز وVOX ألماظة، والمستشفيات والصيدليات 24 ساعة.',
-        qaFootball: 'بطولات الكرة (13)',
+        qaFootball: 'بطولات الكرة (16)',
         qaDining: 'المطاعم والنيل (43)',
         qaLocalFood: 'أكلات شعبية وسريعة',
         qaTheatres: 'المسارح والعروض',
@@ -594,7 +602,7 @@
         searchPh: 'ابحث عن فريق، مطعم، مسرح، كشري...',
         tabs: {
           all: 'الكل',
-          football: '⚽ كرة القدم (13)',
+          football: '⚽ كرة القدم (16)',
           dining: '🍽️ المطاعم والنيل (55)',
           localfood: '🥙 أكلات شعبية وسريعة (27)',
           parties: '🎤 الحفلات والمطربين (20)',
@@ -645,7 +653,7 @@
         weatherBadge: 'Nasr City: 18°C Partly cloudy · 0% rain chance',
         heroTitle: 'Daily Concierge Guide — Football, Dining, Theatres, Cinema & Medical',
         heroDesc: 'Auto-filtered to Cairo Time (expired matches & events are removed automatically): all 10 football leagues, 43 dining spots (30 in Cairo & 16 Nile-view), Theatres & Shows, Local Food & Fast Food, VOX Citystars cinema, and 24h hospitals & pharmacies.',
-        qaFootball: 'Football Hub (13)',
+        qaFootball: 'Football Hub (16)',
         qaDining: 'Cairo & Nile Dining (43)',
         qaLocalFood: 'Local & Fast Food',
         qaTheatres: 'Theatres & Shows',
@@ -654,7 +662,7 @@
         searchPh: 'Search team, restaurant, theatre, koshary...',
         tabs: {
           all: 'All',
-          football: '⚽ Football (13)',
+          football: '⚽ Football (16)',
           dining: '🍽️ Dining & Nile (55)',
           localfood: '🥙 Local & Top 20 Fast Food (27)',
           parties: '🎤 Parties & Singers (20)',
@@ -814,13 +822,13 @@
       const mins = Math.floor(diffSec / 60);
       const secs = String(diffSec % 60).padStart(2, '0');
       if (mins < 48) return `${String(mins).padStart(2, '0')}:${secs}`;
-      if (mins < 68) {
-        const remSec = Math.max(0, 68 * 60 - diffSec);
+      if (mins < 70) {
+        const remSec = Math.max(0, 70 * 60 - diffSec);
         const rm = String(Math.floor(remSec / 60)).padStart(2, '0');
         const rs = String(remSec % 60).padStart(2, '0');
         return isAr ? `بين الشوطين · ${rm}:${rs}` : `HT · ${rm}:${rs}`;
       }
-      if (mins < 112) return `${String(mins - 20).padStart(2, '0')}:${secs}`;
+      if (mins < 115) return `${String(mins - 23).padStart(2, '0')}:${secs}`;
       return `90+:${secs}`;
     }
 
@@ -1002,7 +1010,10 @@
       superlig: { logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/18.png', grad: 'from-red-800 via-rose-900 to-slate-900', icon: '🇹🇷' },
       bundesliga: { logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/10.png', grad: 'from-red-700 via-slate-900 to-zinc-900', icon: '🇩🇪' },
       ucl: { logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/2.png', grad: 'from-blue-950 via-indigo-900 to-slate-950', icon: '⭐' },
-      uel: { logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/2310.png', grad: 'from-orange-700 via-slate-900 to-zinc-950', icon: '🟠' }
+      uel: { logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/2310.png', grad: 'from-orange-700 via-slate-900 to-zinc-950', icon: '🟠' },
+      egypt_super_cup: { logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/2321.png', grad: 'from-amber-700 to-emerald-950', icon: '🏆' },
+      caf_super_cup: { logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/2320.png', grad: 'from-emerald-800 to-amber-900', icon: '🏆' },
+      fifa_club_wc: { logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/2325.png', grad: 'from-sky-900 to-amber-800', icon: '🌍' }
     };
 
     const TEAM_ESPN_IDS = {
@@ -1143,7 +1154,7 @@
       `).join('');
 
       const tourPills = [
-        `<button type="button" data-tour="all" class="tour-btn px-3 py-1.5 rounded-full text-xs font-bold transition ${state.footballTournament === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${isAr ? 'كل البطولات (13)' : 'All 13 Tournaments'}</button>`,
+        `<button type="button" data-tour="all" class="tour-btn px-3 py-1.5 rounded-full text-xs font-bold transition ${state.footballTournament === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${isAr ? 'كل البطولات (16)' : 'All 16 Tournaments'}</button>`,
         ...scopedTournaments.map(tr => {
           const cnt = activeMatches.filter(m => m.t === tr.id).length;
           return `<button type="button" data-tour="${tr.id}" class="tour-btn px-3 py-1.5 rounded-full text-xs font-bold transition ${state.footballTournament === tr.id ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${isAr ? tr.name_ar : tr.name_en} (${cnt})</button>`;
@@ -1244,7 +1255,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 class="text-xl font-extrabold text-slate-900 flex flex-wrap items-center gap-2">
-                <span>⚽ ${isAr ? 'جدول ونتائج كرة القدم — البطولات الـ 13' : 'Football Hub — All 13 Tournaments'}</span>
+                <span>⚽ ${isAr ? 'جدول ونتائج كرة القدم — البطولات الـ 13' : 'Football Hub — All 16 Tournaments'}</span>
                 ${liveMatches.length ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-xs font-extrabold animate-pulse">🔴 ${liveMatches.length} ${isAr ? 'مباشر الآن' : 'LIVE'}</span>` : ''}
               </h2>
               <p class="text-xs text-slate-500">${isAr ? 'توقيت القاهرة (UTC+2) · تحديث مباشر للنتائج والأهداف من 365Scores كل 60 ثانية' : 'Cairo Time (UTC+2) · Live scores & goals from 365Scores every 60s'}</p>
@@ -2634,18 +2645,73 @@
 
     window._prevMatchScores = window._prevMatchScores || {};
 
+    function loadLiveMatchesCache() {
+      try {
+        const raw = localStorage.getItem('hi_live_matches_v1');
+        if (!raw) return;
+        const cache = JSON.parse(raw);
+        Object.entries(cache).forEach(([id, data]) => {
+          const m = MATCHES.find(x => x.id === id);
+          if (!m || !data) return;
+          if (data.score && data.score !== 'vs') m.score = data.score;
+          if (data.status) m.status = data.status;
+          if (data.liveClock) m.liveClock = data.liveClock;
+          if (Array.isArray(data.goals) && data.goals.length) m.goals = data.goals;
+          if (data.stadium) m.stadium = data.stadium;
+          if (data.liveUrl) m.liveUrl = data.liveUrl;
+          if (typeof data._apiClockMin === 'number') m._apiClockMin = data._apiClockMin;
+          if (data._apiClockSyncMs) m._apiClockSyncMs = data._apiClockSyncMs;
+        });
+      } catch (e) {}
+    }
+
+    function saveLiveMatchToCache(m) {
+      try {
+        const raw = localStorage.getItem('hi_live_matches_v1');
+        const cache = raw ? JSON.parse(raw) : {};
+        cache[m.id] = {
+          score: m.score,
+          status: m.status,
+          liveClock: m.liveClock || '',
+          goals: m.goals || [],
+          stadium: m.stadium || '',
+          liveUrl: m.liveUrl || '',
+          _apiClockMin: m._apiClockMin,
+          _apiClockSyncMs: m._apiClockSyncMs,
+          savedAt: Date.now()
+        };
+        localStorage.setItem('hi_live_matches_v1', JSON.stringify(cache));
+      } catch (e) {}
+    }
+
+    async function fetchWithTimeout(url, ms) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms || 6000);
+      try {
+        const r = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+        if (!r.ok) return null;
+        return await r.json();
+      } catch (e) {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function fetchJsonWithCorsFallback(url) {
       const bust = (url.includes('?') ? '&' : '?') + '_t=' + Date.now();
       const freshUrl = url + bust;
-      try {
-        const r = await fetch(freshUrl, { cache: 'no-store' });
-        if (r.ok) return await r.json();
-      } catch (e) {}
-      try {
-        const proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(freshUrl);
-        const r2 = await fetch(proxyUrl, { cache: 'no-store' });
-        if (r2.ok) return await r2.json();
-      } catch (e) {}
+      const direct = await fetchWithTimeout(freshUrl, 4500);
+      if (direct) return direct;
+      const proxies = [
+        'https://corsproxy.io/?url=' + encodeURIComponent(freshUrl),
+        'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(freshUrl),
+        'https://api.allorigins.win/raw?url=' + encodeURIComponent(freshUrl)
+      ];
+      for (const pu of proxies) {
+        const res = await fetchWithTimeout(pu, 6000);
+        if (res) return res;
+      }
       return null;
     }
 
@@ -2689,6 +2755,7 @@
         if (goals && goals.length) m.goals = goals;
         changed = true;
       }
+      if (changed) saveLiveMatchToCache(m);
       if (changed && window._firestoreDb && (m.status === 'live' || m.status === 'result')) {
         try {
           window._firestoreDb.collection('live_matches').doc(m.id).set({
@@ -2846,6 +2913,7 @@
       } catch (e) {}
     }
 
+    loadLiveMatchesCache();
     initFirebaseSync();
     loadDailyLiveJson();
     fetchLiveWeather(false);
