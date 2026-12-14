@@ -1,9 +1,61 @@
 {
-  "updated_cairo": "2026-12-14 10:22",
+  "updated_cairo": "2026-12-14 13:30",
   "today_cairo": "2026-12-14",
   "weather": {
-    "ar": "مدينة نصر: 14°م · فرصة أمطار 23%",
-    "en": "Nasr City: 14°C · 23% rain chance"
+    "ar": "مدينة نصر: 18°م · فرصة أمطار 23%",
+    "en": "Nasr City: 18°C · 23% rain chance"
   },
-  "matches": []
+  "matches": [
+    {
+      "id": "m_epl_eg_7",
+      "t": "egyptian_pl",
+      "status": "upcoming",
+      "date": "2026-12-14",
+      "time": "17:00",
+      "home_ar": "سموحة",
+      "home_en": "Smouha",
+      "away_ar": "الزمالك",
+      "away_en": "Zamalek",
+      "score": "vs",
+      "round_ar": "الجولة 11",
+      "round_en": "Round 11",
+      "channel": "ON Time Sports 1",
+      "commentator_ar": "يُعلن لاحقاً",
+      "commentator_en": "TBA"
+    },
+    {
+      "id": "m_epl_eg_8",
+      "t": "egyptian_pl",
+      "status": "upcoming",
+      "date": "2026-12-14",
+      "time": "20:00",
+      "home_ar": "بيراميدز",
+      "home_en": "Pyramids FC",
+      "away_ar": "البنك الأهلي",
+      "away_en": "National Bank",
+      "score": "vs",
+      "round_ar": "الجولة 11",
+      "round_en": "Round 11",
+      "channel": "ON Time Sports 2",
+      "commentator_ar": "يُعلن لاحقاً",
+      "commentator_en": "TBA"
+    },
+    {
+      "id": "m_epl_eg_9",
+      "t": "egyptian_pl",
+      "status": "upcoming",
+      "date": "2026-12-14",
+      "time": "20:00",
+      "home_ar": "الأهلي",
+      "home_en": "Al Ahly",
+      "away_ar": "بترول أسيوط",
+      "away_en": "Asyut Petroleum",
+      "score": "vs",
+      "round_ar": "الجولة 11 · ستاد السلام",
+      "round_en": "Round 11 · Al Salam Stadium",
+      "channel": "ON Sport",
+      "commentator_ar": "يُعلن لاحقاً",
+      "commentator_en": "TBA"
+    }
+  ]
 }
