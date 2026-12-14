@@ -783,7 +783,7 @@
 
     function isHalftimeClock(clk) {
       const s = String(clk || '').trim().toLowerCase();
-      return s === 'ht' || s.includes('half') || s.includes('استراح') || s.includes('شوط');
+      return s === 'ht' || s === 'halftime' || s === 'half time' || s.includes('half-time') || s.includes('استراح') || s.includes('بين الشوط');
     }
 
     function getMatchSecondClock(m) {
@@ -850,6 +850,47 @@
         }
       }
       return m.status || 'upcoming';
+    }
+
+    function getMatchStadium(m, isAr) {
+      if (isAr && m.stadium_ar) return m.stadium_ar;
+      if (!isAr && m.stadium_en) return m.stadium_en;
+      if (m.stadium) return m.stadium;
+      const rnd = isAr ? (m.round_ar || '') : (m.round_en || '');
+      const parts = rnd.split('·').map(s => s.trim());
+      const stPart = parts.find(s => /ستاد|ملعب|أرينا|الدفاع|القاهرة|برج العرب|stadium|arena|park|bernabeu|anfield|camp nou/i.test(s));
+      if (stPart) return stPart;
+      const homeKey = (m.home_en || '').toLowerCase();
+      const homeStadiums = {
+        'al ahly': { ar: 'ستاد القاهرة الدولي', en: 'Cairo Int’l Stadium' },
+        'zamalek': { ar: 'ستاد القاهرة الدولي', en: 'Cairo Int’l Stadium' },
+        'pyramids fc': { ar: 'ستاد الدفاع الجوي', en: '30 June (Air Defense) Stadium' },
+        'smouha': { ar: 'ستاد الإسكندرية', en: 'Alexandria Stadium' },
+        'al masry': { ar: 'ستاد السويس الجديد', en: 'New Suez Stadium' },
+        'ceramica cleopatra': { ar: 'ستاد المقاولون العرب', en: 'Osman Ahmed Osman Stadium' },
+        'national bank': { ar: 'ستاد القاهرة الدولي', en: 'Cairo Int’l Stadium' },
+        'enppi': { ar: 'ستاد بتروسبورت', en: 'Petrosport Stadium' },
+        'al-hilal': { ar: 'المملكة أرينا، الرياض', en: 'Kingdom Arena, Riyadh' },
+        'al-nassr': { ar: 'الأول بارك، الرياض', en: 'Al-Awwal Park, Riyadh' },
+        'al-ittihad': { ar: 'ملعب الجوهرة المشعة، جدة', en: 'King Abdullah Sports City, Jeddah' },
+        'al-ahli': { ar: 'ملعب الجوهرة المشعة، جدة', en: 'King Abdullah Sports City, Jeddah' },
+        'liverpool': { ar: 'أنفيلد', en: 'Anfield' },
+        'arsenal': { ar: 'ملعب الإمارات', en: 'Emirates Stadium' },
+        'manchester city': { ar: 'ملعب الاتحاد', en: 'Etihad Stadium' },
+        'chelsea': { ar: 'ستامفورد بريدج', en: 'Stamford Bridge' },
+        'real madrid': { ar: 'سانتياغو برنابيو', en: 'Santiago Bernabéu' },
+        'barcelona': { ar: 'سبوتيفاي كامب نو', en: 'Spotify Camp Nou' },
+        'atletico madrid': { ar: 'ميتروبوليتانو', en: 'Metropolitano Stadium' },
+        'juventus': { ar: 'أليانز ستاديوم', en: 'Allianz Stadium' },
+        'inter milan': { ar: 'جوزيبي مياتزا (سان سيرو)', en: 'San Siro' },
+        'napoli': { ar: 'دييغو أرماندو مارادونا', en: 'Stadio Diego Armando Maradona' },
+        'bayern munich': { ar: 'أليانز أرينا', en: 'Allianz Arena' },
+        'borussia dortmund': { ar: 'سيغنال إيدونا بارك', en: 'Signal Iduna Park' },
+        'gaziantep fk': { ar: 'ملعب غازي عنتاب', en: 'Gaziantep Stadium' },
+        'fenerbahçe': { ar: 'ملعب شكري سراج أوغلو', en: 'Şükrü Saracoğlu Stadium' }
+      };
+      if (homeStadiums[homeKey]) return isAr ? homeStadiums[homeKey].ar : homeStadiums[homeKey].en;
+      return isAr ? 'يُحدد لاحقًا' : 'TBA';
     }
 
     function matchesGlobalDate(dateStr) {
@@ -1153,7 +1194,10 @@
                 </div>
                 <span class="font-extrabold text-xs truncate">${isAr ? tour.name_ar : tour.name_en}</span>
               </div>
-              <span class="font-bold text-[11px] px-2 py-0.5 rounded-md shrink-0 ${badgeCls}">${badgeTxt}</span>
+              ${isLive
+                ? `<a href="${m.liveUrl || 'https://www.365scores.com/ar/football/live'}" target="_blank" rel="noopener noreferrer" title="365Scores Live" class="font-bold text-[11px] px-2 py-0.5 rounded-md shrink-0 hover:brightness-110 transition ${badgeCls}">${badgeTxt} ↗</a>`
+                : `<span class="font-bold text-[11px] px-2 py-0.5 rounded-md shrink-0 ${badgeCls}">${badgeTxt}</span>`
+              }
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between gap-3">
             <div class="flex items-center justify-between gap-2 py-1">
@@ -1173,7 +1217,10 @@
                 <span>📅 ${m.date} · ⏰ ${m.time} (${t('cairoTime')})</span>
                 <span class="font-bold text-emerald-900">📺 ${m.channel}</span>
               </div>
-              <div class="text-slate-500">🎙️ ${isAr ? ('المعلق: ' + (m.commentator_ar || 'يُعلن لاحقاً')) : ('Commentator: ' + (m.commentator_en || 'TBA'))}</div>
+              <div class="text-slate-500 flex flex-wrap items-center justify-between gap-2">
+                <span>🎙️ ${isAr ? ('المعلق: ' + (m.commentator_ar || 'يُعلن لاحقاً')) : ('Commentator: ' + (m.commentator_en || 'TBA'))}</span>
+                <span class="font-semibold text-slate-700">🏟️ ${getMatchStadium(m, isAr)}</span>
+              </div>
             </div>
             <div class="flex items-center justify-between gap-2 text-xs">
               <span class="text-slate-500">${isAr ? m.round_ar : m.round_en}</span>
@@ -2723,6 +2770,9 @@
               });
             }
 
+            if (g.venue && g.venue.name) m.stadium = g.venue.name;
+            if (g.id) m.liveUrl = `https://www.365scores.com/ar/football/match/${g.id}`;
+            if (comp.venue && comp.venue.fullName && !m.stadium) m.stadium = comp.venue.fullName;
             const res = applyLiveMatchUpdate(m, hScore, aScore, stType, clock, goals);
             if (res.changed) changed = true;
             if (res.goalAlertMsg) goalAlertMsg = res.goalAlertMsg;
