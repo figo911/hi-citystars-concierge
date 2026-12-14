@@ -763,14 +763,14 @@
 
     function isMatchLive(m) {
       if (!m) return false;
-      if (m.status === 'result' || m.liveClock === 'FT') return false;
+      if (m.status === 'result' || m.liveClock === 'FT' || m.liveClock === 'انتهت') return false;
       if (m.status === 'live') return true;
       if (!m.date || !m.time || m.time === 'TBD' || m.time === 'FT') return false;
       if (m.date !== getCairoTodayStr()) return false;
       const startMs = new Date(m.date + 'T' + m.time + ':00+02:00').getTime();
       if (isNaN(startMs)) return false;
       const now = Date.now();
-      return now >= startMs && now <= (startMs + 125 * 60 * 1000);
+      return now >= startMs && now <= (startMs + 120 * 60 * 1000);
     }
 
     function getMatchLiveClock(m) {
@@ -788,8 +788,16 @@
 
     function getMatchEffectiveStatus(m) {
       if (!m) return 'upcoming';
-      if (m.status === 'result' || m.liveClock === 'FT') return 'result';
-      if (isMatchLive(m)) return 'live';
+      if (m.status === 'result' || m.liveClock === 'FT' || m.liveClock === 'انتهت') return 'result';
+      if (m.status === 'live') return 'live';
+      if (m.date && m.time && m.time !== 'TBD' && m.time !== 'FT' && m.date === getCairoTodayStr()) {
+        const startMs = new Date(m.date + 'T' + m.time + ':00+02:00').getTime();
+        if (!isNaN(startMs)) {
+          const now = Date.now();
+          if (now >= startMs && now <= (startMs + 120 * 60 * 1000)) return 'live';
+          if (now > (startMs + 120 * 60 * 1000)) return 'result';
+        }
+      }
       return m.status || 'upcoming';
     }
 
@@ -977,7 +985,11 @@
         state.footballTournament = 'all';
       }
 
-      const activeMatches = MATCHES.filter(m => !isPastCairoDay(m.date) && (m.status === 'result' || m.status === 'live' || !isExpired(m.date, m.time)));
+      const activeMatches = MATCHES.filter(m => {
+        const eff = getMatchEffectiveStatus(m);
+        if (eff === 'result' || eff === 'live') return true;
+        return !isPastCairoDay(m.date) && !isExpired(m.date, m.time);
+      });
 
       const teamMap = new Map();
       activeMatches.forEach(m => {
@@ -1137,11 +1149,12 @@
                 <span>⚽ ${isAr ? 'جدول ونتائج كرة القدم — البطولات الـ 13' : 'Football Hub — All 13 Tournaments'}</span>
                 ${liveMatches.length ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-xs font-extrabold animate-pulse">🔴 ${liveMatches.length} ${isAr ? 'مباشر الآن' : 'LIVE'}</span>` : ''}
               </h2>
-              <p class="text-xs text-slate-500">${isAr ? 'توقيت القاهرة (UTC+2) · تحديث مباشر للنتائج والأهداف كل 60 ثانية أثناء المباريات' : 'Cairo Time (UTC+2) · Auto-refreshing live scores & goals every 60s during matches'}</p>
+              <p class="text-xs text-slate-500">${isAr ? 'توقيت القاهرة (UTC+2) · تحديث مباشر للنتائج والأهداف من 365Scores كل 60 ثانية' : 'Cairo Time (UTC+2) · Live scores & goals from 365Scores every 60s'}</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               ${statusHtml}
               <button type="button" id="refreshLiveScoresBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 border border-emerald-300 text-emerald-900 hover:bg-emerald-100 transition">🔄 ${isAr ? 'تحديث مباشر' : 'Live Refresh'}</button>
+              <a href="https://www.365scores.com/ar/football/live" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-amber-300 hover:bg-slate-800 transition">📺 365Scores</a>
             </div>
           </div>
           ${liveMatches.length ? `
@@ -2347,8 +2360,11 @@
     function normTeamKey(name) {
       return String(name || '')
         .toLowerCase()
-        .replace(/\b(fc|sc|cf|club|al-|al |el-|el )\b/g, ' ')
-        .replace(/[^a-z0-9]/g, '');
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/\b(fc|sc|cf|fk|club|al-|al |el-|el |نادي|فريق)\b/g, ' ')
+        .replace(/[^a-z0-9\u0600-\u06ff]/g, '');
     }
 
     function teamNamesMatch(a, b) {
@@ -2357,21 +2373,31 @@
       if (!na || !nb) return false;
       if (na === nb || na.includes(nb) || nb.includes(na)) return true;
       const aliases = {
-        ahly: ['alahly', 'ahlycairo'],
-        alahli: ['alahlisc', 'ahlijeddah'],
-        manutd: ['manchesterunited'],
-        mancity: ['manchestercity'],
-        tottenham: ['tottenhamhotspur', 'spurs'],
-        intermilan: ['internazionale', 'inter'],
-        acmilan: ['milan'],
-        atleticomadrid: ['atletico'],
-        asroma: ['roma'],
-        bayernmunich: ['bayernmunchen', 'bayern'],
-        bayerleverkusen: ['leverkusen'],
-        nationalbank: ['bankalahly', 'nbegypt'],
-        ceramicacleopatra: ['ceramica'],
-        ghazlelmahalla: ['mahalla'],
-        asyutpetroleum: ['petrolasyut', 'asyut']
+        ahly: ['alahly', 'ahlycairo', 'الاهلي'],
+        alahli: ['alahlisc', 'ahlijeddah', 'الاهليالسعودي'],
+        zamalek: ['الزمالك'],
+        smouha: ['سموحه'],
+        pyramids: ['pyramidsfc', 'بيراميدز'],
+        gaziantep: ['gaziantepfk', 'غازيعنتاب'],
+        besiktas: ['بشكتاش'],
+        hullcity: ['هالسيتي'],
+        tottenham: ['tottenhamhotspur', 'spurs', 'توتنهام'],
+        espanyol: ['اسبانيول'],
+        celtavigo: ['celta', 'سيلتافيجو'],
+        juventus: ['يوفنتوس'],
+        monza: ['مونزا'],
+        manutd: ['manchesterunited', 'مانشستريونايتد'],
+        mancity: ['manchestercity', 'مانشسترسيتي'],
+        intermilan: ['internazionale', 'inter', 'انترميلان'],
+        acmilan: ['milan', 'ميلان'],
+        atleticomadrid: ['atletico', 'اتلتيكومدريد'],
+        asroma: ['roma', 'روما'],
+        bayernmunich: ['bayernmunchen', 'bayern', 'بايرن'],
+        bayerleverkusen: ['leverkusen', 'ليفركوزن'],
+        nationalbank: ['bankalahly', 'nbegypt', 'البنكالاهلي'],
+        ceramicacleopatra: ['ceramica', 'سيراميكا'],
+        ghazlelmahalla: ['mahalla', 'غزلالمحله'],
+        asyutpetroleum: ['petrolasyut', 'asyut', 'بترولاسيوط']
       };
       for (const [k, list] of Object.entries(aliases)) {
         const group = [k, ...list];
@@ -2382,12 +2408,114 @@
 
     window._prevMatchScores = window._prevMatchScores || {};
 
+    async function fetchJsonWithCorsFallback(url) {
+      try {
+        const r = await fetch(url, { cache: 'no-store' });
+        if (r.ok) return await r.json();
+      } catch (e) {}
+      try {
+        const proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url);
+        const r2 = await fetch(proxyUrl, { cache: 'no-store' });
+        if (r2.ok) return await r2.json();
+      } catch (e) {}
+      return null;
+    }
+
+    function applyLiveMatchUpdate(m, hScore, aScore, stType, clock, goals) {
+      const newScore = `${hScore} - ${aScore}`;
+      const prev = window._prevMatchScores[m.id];
+      const prevTotal = prev ? (prev.h + prev.a) : (hScore + aScore);
+      let goalAlertMsg = '';
+      if (stType === 'in' && prev && (hScore + aScore) > prevTotal) {
+        m._goalFlashUntil = Date.now() + 90000;
+        goalAlertMsg = state.lang === 'ar'
+          ? `⚽ جوووول! ${m.home_ar} ${newScore} ${m.away_ar}`
+          : `⚽ GOAL! ${m.home_en} ${newScore} ${m.away_en}`;
+      }
+      window._prevMatchScores[m.id] = { h: hScore, a: aScore };
+
+      const nextStatus = stType === 'in' ? 'live' : 'result';
+      const nextClock = stType === 'post' ? 'FT' : clock;
+      let changed = false;
+      if (m.score !== newScore || m.status !== nextStatus || m.liveClock !== nextClock || (goals && goals.length !== (m.goals ? m.goals.length : 0))) {
+        m.score = newScore;
+        m.status = nextStatus;
+        m.liveClock = nextClock;
+        if (goals && goals.length) m.goals = goals;
+        changed = true;
+      }
+      return { changed, goalAlertMsg };
+    }
+
     async function fetchLiveFootballScores(manual) {
       try {
         const today = getCairoTodayStr();
         const todayCompact = today.replace(/-/g, '');
-        const todayMatches = MATCHES.filter(m => m.date === today);
+        const [yy, mm, dd] = today.split('-');
+        const date365 = `${dd}/${mm}/${yy}`;
+        const todayMatches = MATCHES.filter(m => m.date === today || getMatchEffectiveStatus(m) === 'live');
         if (!todayMatches.length && !manual) return;
+
+        let changed = false;
+        let goalAlertMsg = '';
+        const matchedIds = new Set();
+
+        // 1) Primary Source: 365Scores Live & Today Results (Arabic & English)
+        const langId = state.lang === 'ar' ? 27 : 1;
+        const url365All = `https://webws.365scores.com/web/games/allscores/?langId=${langId}&timezoneName=Africa/Cairo&userCountryId=-1&appTypeId=5&sports=1&startDate=${date365}&endDate=${date365}`;
+        const url365Cur = `https://webws.365scores.com/web/games/current/?langId=${langId}&timezoneName=Africa/Cairo&userCountryId=-1&appTypeId=5&sports=1`;
+        const [d365All, d365Cur] = await Promise.all([
+          fetchJsonWithCorsFallback(url365All),
+          fetchJsonWithCorsFallback(url365Cur)
+        ]);
+        const games365 = [
+          ...((d365Cur && Array.isArray(d365Cur.games)) ? d365Cur.games : []),
+          ...((d365All && Array.isArray(d365All.games)) ? d365All.games : [])
+        ];
+
+        if (games365.length) {
+          for (const m of todayMatches) {
+            const g = games365.find(item => {
+              const hc = item.homeCompetitor && (item.homeCompetitor.name || item.homeCompetitor.symbolicName || '');
+              const ac = item.awayCompetitor && (item.awayCompetitor.name || item.awayCompetitor.symbolicName || '');
+              const homeOk = teamNamesMatch(m.home_en, hc) || teamNamesMatch(m.home_ar, hc);
+              const awayOk = teamNamesMatch(m.away_en, ac) || teamNamesMatch(m.away_ar, ac);
+              return homeOk && awayOk;
+            });
+            if (!g) continue;
+            const sg = Number(g.statusGroup || 2);
+            if (sg !== 3 && sg !== 4) continue; // 3 = Live, 4 = Ended
+            matchedIds.add(m.id);
+            const stType = sg === 3 ? 'in' : 'post';
+            const hScore = Math.max(0, parseInt(g.homeCompetitor && g.homeCompetitor.score, 10) || 0);
+            const aScore = Math.max(0, parseInt(g.awayCompetitor && g.awayCompetitor.score, 10) || 0);
+            const clock = g.gameTimeDisplay || (g.statusText || '');
+
+            // Extract goal events if present on game object or fetch game details when score > 0
+            let goals = [];
+            let rawEvents = Array.isArray(g.events) ? g.events : [];
+            if (!rawEvents.length && (hScore + aScore) > 0 && g.id) {
+              const gd = await fetchJsonWithCorsFallback(`https://webws.365scores.com/web/game/?langId=${langId}&timezoneName=Africa/Cairo&appTypeId=5&gameId=${g.id}`);
+              if (gd && gd.game && Array.isArray(gd.game.events)) rawEvents = gd.game.events;
+            }
+            if (rawEvents.length) {
+              rawEvents.forEach(ev => {
+                const etId = ev.eventType && ev.eventType.id;
+                if (etId === 1) { // Goal in 365Scores
+                  const scorer = (ev.playerName || (ev.athlete && ev.athlete.name) || ev.shortPlayerName || '').trim();
+                  const minute = ev.gameTimeDisplay || (ev.gameTime ? `${ev.gameTime}'` : '');
+                  const isHome = g.homeCompetitor && String(ev.competitorId) === String(g.homeCompetitor.id);
+                  const teamLabel = isHome ? (state.lang === 'ar' ? m.home_ar : m.home_en) : (state.lang === 'ar' ? m.away_ar : m.away_en);
+                  goals.push({ minute, scorer, teamLabel });
+                }
+              });
+            }
+
+            const res = applyLiveMatchUpdate(m, hScore, aScore, stType, clock, goals);
+            if (res.changed) changed = true;
+            if (res.goalAlertMsg) goalAlertMsg = res.goalAlertMsg;
+          }
+        }
 
         const slugsToFetch = new Set(['all']);
         todayMatches.forEach(m => {
@@ -2408,10 +2536,8 @@
           }
         });
 
-        let changed = false;
-        let goalAlertMsg = '';
-
         todayMatches.forEach(m => {
+          if (matchedIds.has(m.id)) return;
           const ev = espnEvents.find(e => {
             const comp = e.competitions && e.competitions[0];
             if (!comp || !Array.isArray(comp.competitors) || comp.competitors.length < 2) return false;
@@ -2433,17 +2559,6 @@
           if (stType === 'in' || stType === 'post') {
             const hScore = parseInt(cHome.score ?? '0', 10) || 0;
             const aScore = parseInt(cAway.score ?? '0', 10) || 0;
-            const newScore = `${hScore} - ${aScore}`;
-            const prev = window._prevMatchScores[m.id];
-            const prevTotal = prev ? (prev.h + prev.a) : (hScore + aScore);
-            if (stType === 'in' && prev && (hScore + aScore) > prevTotal) {
-              m._goalFlashUntil = Date.now() + 90000;
-              goalAlertMsg = state.lang === 'ar'
-                ? `⚽ جوووول! ${m.home_ar} ${newScore} ${m.away_ar}`
-                : `⚽ GOAL! ${m.home_en} ${newScore} ${m.away_en}`;
-            }
-            window._prevMatchScores[m.id] = { h: hScore, a: aScore };
-
             const goals = [];
             if (Array.isArray(comp.details)) {
               comp.details.forEach(d => {
@@ -2457,16 +2572,9 @@
                 goals.push({ minute, scorer: `${scorer}${extra}`.trim(), teamLabel });
               });
             }
-
-            const nextStatus = stType === 'in' ? 'live' : 'result';
-            const nextClock = stType === 'post' ? 'FT' : clock;
-            if (m.score !== newScore || m.status !== nextStatus || m.liveClock !== nextClock || goals.length !== (m.goals ? m.goals.length : 0)) {
-              m.score = newScore;
-              m.status = nextStatus;
-              m.liveClock = nextClock;
-              if (goals.length) m.goals = goals;
-              changed = true;
-            }
+            const res = applyLiveMatchUpdate(m, hScore, aScore, stType, clock, goals);
+            if (res.changed) changed = true;
+            if (res.goalAlertMsg) goalAlertMsg = res.goalAlertMsg;
           }
         });
 
