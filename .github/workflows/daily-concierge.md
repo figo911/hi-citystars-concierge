@@ -15,7 +15,7 @@ engine:
   model: gemini-3.5-flash-lite
 tools:
   edit:
-  bash: ["python3", "curl"]
+  bash: ["python3", "curl", "safeoutputs", "git"]
   web-fetch:
 safe-outputs:
   threat-detection: false
