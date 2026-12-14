@@ -1,0 +1,46 @@
+name: Update Daily Concierge Report
+
+on:
+  workflow_dispatch:
+    inputs:
+      report_json:
+        description: 'Paste cairo-giza-daily-v1 JSON'
+        required: true
+        type: string
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install firebase-admin
+        run: npm install firebase-admin
+
+      - name: Upload report to Firestore
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          REPORT_JSON: ${{ inputs.report_json }}
+        run: |
+          node -e '
+          (async () => {
+            const admin = require("firebase-admin");
+            const sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+            admin.initializeApp({ credential: admin.credential.cert(sa) });
+            const db = admin.firestore();
+            const data = JSON.parse(process.env.REPORT_JSON);
+            if (data.format !== "cairo-giza-daily-v1" || !Array.isArray(data.listings)) {
+              throw new Error("Invalid cairo-giza-daily-v1 JSON");
+            }
+            await db.collection("daily_reports").doc("latest").set({
+              format: data.format,
+              listings: data.listings,
+              count: data.listings.length,
+              updatedAt: admin.firestore.FieldValue.serverTimestamp()
+            });
+            console.log("Updated listings:", data.listings.length);
+          })().catch((err) => { console.error(err); process.exit(1); });
+          '
