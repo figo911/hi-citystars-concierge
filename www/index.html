@@ -17,6 +17,21 @@
     html[dir="ltr"] body { font-family: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes wx-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes wx-float { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(2.5px); } }
+    @keyframes wx-rain-drop { 0% { transform: translateY(-2px); opacity: 0.2; } 50% { opacity: 1; } 100% { transform: translateY(4px); opacity: 0; } }
+    @keyframes wx-flash { 0%, 70%, 100% { opacity: 0.25; } 75%, 85% { opacity: 1; } }
+    @keyframes wx-twinkle { 0%, 100% { opacity: 0.35; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.15); } }
+    @keyframes wx-wind-line { 0% { stroke-dashoffset: 18; opacity: 0.4; } 50% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0.4; } }
+    .wx-spin { transform-box: fill-box; transform-origin: center; animation: wx-spin 12s linear infinite; }
+    .wx-float { animation: wx-float 3s ease-in-out infinite; }
+    .wx-drop-1 { animation: wx-rain-drop 1.05s linear infinite; }
+    .wx-drop-2 { animation: wx-rain-drop 1.05s linear 0.35s infinite; }
+    .wx-drop-3 { animation: wx-rain-drop 1.05s linear 0.7s infinite; }
+    .wx-flash { animation: wx-flash 2.2s ease-in-out infinite; }
+    .wx-twinkle { transform-box: fill-box; transform-origin: center; animation: wx-twinkle 2.2s ease-in-out infinite; }
+    .wx-wind-1 { stroke-dasharray: 18; animation: wx-wind-line 1.3s linear infinite; }
+    .wx-wind-2 { stroke-dasharray: 18; animation: wx-wind-line 1.3s linear 0.4s infinite; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden w-full">
@@ -50,8 +65,8 @@
     <div class="relative max-w-7xl mx-auto px-4 py-6 sm:py-8">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
         <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-700 text-xs text-amber-300 mb-3">
-            <span id="weatherBadge">مدينة نصر: 18°C غائم جزئيًا · احتمال الأمطار 0%</span>
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-2xl bg-emerald-950/70 border border-emerald-700/80 text-xs text-amber-200 mb-3 shadow-sm">
+            <span id="weatherBadge" class="inline-flex flex-wrap items-center gap-2">هوليداي إن سيتي ستارز: 18°C غائم جزئيًا · أمطار 0%</span>
             <span id="syncBadge" class="px-2 py-0.5 rounded-full bg-emerald-800 text-emerald-100 text-[11px] font-semibold">Local Data</span>
           </div>
           <h2 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold mb-2">دليل الكونسييرج اليومي — الرياضة، المطاعم، المسارح، السينما والطوارئ</h2>
@@ -187,9 +202,12 @@
     ];
 
     let MATCHES = [
-      { id: 'm_epl_eg_7', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-14', time: '17:00', home_ar: 'سموحة', home_en: 'Smouha', away_ar: 'الزمالك', away_en: 'Zamalek', score: 'vs', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
-      { id: 'm_epl_eg_8', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-14', time: '20:00', home_ar: 'بيراميدز', home_en: 'Pyramids FC', away_ar: 'البنك الأهلي', away_en: 'National Bank', score: 'vs', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports 2', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
-      { id: 'm_epl_eg_9', t: 'egyptian_pl', status: 'live', date: '2026-12-14', time: '20:00', home_ar: 'الأهلي', home_en: 'Al Ahly', away_ar: 'بترول أسيوط', away_en: 'Asyut Petroleum', score: '4 - 1', liveClock: "78'", round_ar: 'الجولة 11 · ستاد القاهرة الدولي', round_en: 'Round 11 · Cairo Int’l Stadium', channel: 'ON Sport', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_epl_eg_7', t: 'egyptian_pl', status: 'result', date: '2026-12-14', time: '17:00', home_ar: 'سموحة', home_en: 'Smouha', away_ar: 'الزمالك', away_en: 'Zamalek', score: '1 - 0', liveClock: 'FT', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports 1', commentator_ar: 'انتهت', commentator_en: 'Full Time' },
+      { id: 'm_epl_eg_8', t: 'egyptian_pl', status: 'result', date: '2026-12-14', time: '20:00', home_ar: 'بيراميدز', home_en: 'Pyramids FC', away_ar: 'البنك الأهلي', away_en: 'National Bank', score: '2 - 0', liveClock: 'FT', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports 2', commentator_ar: 'انتهت', commentator_en: 'Full Time' },
+      { id: 'm_epl_eg_9', t: 'egyptian_pl', status: 'result', date: '2026-12-14', time: '20:00', home_ar: 'الأهلي', home_en: 'Al Ahly', away_ar: 'بترول أسيوط', away_en: 'Asyut Petroleum', score: '4 - 1', liveClock: 'FT', round_ar: 'الجولة 11 · ستاد القاهرة الدولي', round_en: 'Round 11 · Cairo Int’l Stadium', channel: 'ON Sport', commentator_ar: 'انتهت', commentator_en: 'Full Time' },
+      { id: 'm_epl_eg_16', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-15', time: '17:00', home_ar: 'الجونة', home_en: 'El Gouna', away_ar: 'سماد أبوقير', away_en: 'Abou Qir Fertilizers', score: 'vs', round_ar: 'الجولة 11 · ستاد خالد بشارة', round_en: 'Round 11 · Khaled Beshara Stadium', channel: 'ON Time Sports 2', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_epl_eg_17', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-15', time: '20:00', home_ar: 'القناة', home_en: 'El Qanah', away_ar: 'الاتحاد السكندري', away_en: 'Al Ittihad Alexandria', score: 'vs', round_ar: 'الجولة 11 · هيئة قناة السويس', round_en: 'Round 11 · Suez Canal Stadium', channel: 'ON Time Sports 2', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_epl_eg_18', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-15', time: '20:00', home_ar: 'وادي دجلة', home_en: 'Wadi Degla', away_ar: 'سيراميكا كليوباترا', away_en: 'Ceramica Cleopatra', score: 'vs', round_ar: 'الجولة 11 · ستاد السلام', round_en: 'Round 11 · Al Salam Stadium', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
       { id: 'm_epl_eg_10', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-16', time: '20:00', home_ar: 'المصري', home_en: 'Al Masry', away_ar: 'غزل المحلة', away_en: 'Ghazl El Mahalla', score: 'vs', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
       { id: 'm_epl_eg_11', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-28', time: '20:00', home_ar: 'الزمالك', home_en: 'Zamalek', away_ar: 'بيراميدز', away_en: 'Pyramids FC', score: 'vs', round_ar: 'الجولة 13 · 30 يونيو', round_en: 'Round 13 · 30 June Stadium', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
       { id: 'm_epl_eg_12', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-24', time: '20:00', home_ar: 'سيراميكا كليوباترا', home_en: 'Ceramica Cleopatra', away_ar: 'الأهلي', away_en: 'Al Ahly', score: 'vs', round_ar: 'الجولة 12 · الدوري المصري', round_en: 'Round 12 · Egyptian League', channel: 'ON Sport', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
@@ -967,7 +985,7 @@
       document.getElementById('brandSub').textContent = t('brandSub');
       document.getElementById('privateGuideLabel').textContent = t('privateGuide');
       document.getElementById('langToggleBtn').textContent = t('langBtn');
-      document.getElementById('weatherBadge').textContent = t('weatherBadge');
+      if (typeof renderWeatherBadge === 'function') renderWeatherBadge(); else document.getElementById('weatherBadge').textContent = t('weatherBadge');
       document.getElementById('heroTitle').textContent = t('heroTitle');
       document.getElementById('heroDesc').textContent = t('heroDesc');
       const hdl = document.getElementById('heroDescBtnLabel');
@@ -2546,48 +2564,169 @@
       } catch (e) {}
     }
 
+    window._weatherState = {
+      temp: 18,
+      code: 1,
+      isDay: 1,
+      rain: 0,
+      wind: 10,
+      hhmm: '',
+      live: false
+    };
+
     function describeWmoWeather(code) {
-      if (code === 0) return { ar: '☀️ صافي', en: '☀️ Clear' };
-      if ([1, 2].includes(code)) return { ar: '🌤️ غائم جزئيًا', en: '🌤️ Partly cloudy' };
-      if (code === 3) return { ar: '☁️ غائم', en: '☁️ Cloudy' };
-      if ([45, 48].includes(code)) return { ar: '🌫️ ضباب', en: '🌫️ Fog' };
-      if ([51, 53, 55, 56, 57].includes(code)) return { ar: '🌦️ رذاذ خفيف', en: '🌦️ Drizzle' };
-      if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return { ar: '🌧️ أمطار', en: '🌧️ Rain' };
-      if ([95, 96, 99].includes(code)) return { ar: '⛈️ عواصف رعدية', en: '⛈️ Thunderstorm' };
-      return { ar: '🌤️ معتدل', en: '🌤️ Fair' };
+      if (code === 0) return { ar: 'صافي', en: 'Clear' };
+      if ([1, 2].includes(code)) return { ar: 'غائم جزئيًا', en: 'Partly cloudy' };
+      if (code === 3) return { ar: 'غائم', en: 'Cloudy' };
+      if ([45, 48].includes(code)) return { ar: 'ضباب', en: 'Fog' };
+      if ([51, 53, 55, 56, 57].includes(code)) return { ar: 'رذاذ خفيف', en: 'Drizzle' };
+      if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return { ar: 'أمطار', en: 'Rain' };
+      if ([95, 96, 99].includes(code)) return { ar: 'عواصف رعدية', en: 'Thunderstorm' };
+      return { ar: 'معتدل', en: 'Fair' };
+    }
+
+    function getAnimatedWeatherSvg(code, isDay) {
+      // Rain / Drizzle
+      if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code)) {
+        return `<svg viewBox="0 0 28 28" class="w-6 h-6 shrink-0" aria-hidden="true">
+          <g class="wx-float">
+            <path d="M8 17h11a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 9 7.5 4.5 4.5 0 0 0 8 17Z" fill="#cbd5e1"/>
+          </g>
+          <line x1="10" y1="19" x2="9" y2="23" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" class="wx-drop-1"/>
+          <line x1="14.5" y1="19" x2="13.5" y2="23" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" class="wx-drop-2"/>
+          <line x1="19" y1="19" x2="18" y2="23" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" class="wx-drop-3"/>
+        </svg>`;
+      }
+      // Thunderstorm
+      if ([95, 96, 99].includes(code)) {
+        return `<svg viewBox="0 0 28 28" class="w-6 h-6 shrink-0" aria-hidden="true">
+          <g class="wx-float">
+            <path d="M8 16h11a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 9 6.5 4.5 4.5 0 0 0 8 16Z" fill="#94a3b8"/>
+          </g>
+          <polygon points="15,15 11.5,21 14.5,21 13,26 18.5,19 15.2,19" fill="#facc15" class="wx-flash"/>
+        </svg>`;
+      }
+      // Cloudy / Fog
+      if (code === 3 || [45, 48].includes(code)) {
+        return `<svg viewBox="0 0 28 28" class="w-6 h-6 shrink-0" aria-hidden="true">
+          <g class="wx-float">
+            <path d="M7 19h13a4 4 0 0 0 .4-7.98A5.5 5.5 0 0 0 9.8 9.2 4.5 4.5 0 0 0 7 19Z" fill="#e2e8f0"/>
+          </g>
+        </svg>`;
+      }
+      // Partly Cloudy
+      if ([1, 2].includes(code)) {
+        return `<svg viewBox="0 0 28 28" class="w-6 h-6 shrink-0" aria-hidden="true">
+          ${isDay === 0
+            ? `<path d="M12 6a5 5 0 1 0 5 5 4 4 0 0 1-5-5Z" fill="#fde047" class="wx-twinkle"/>`
+            : `<g class="wx-spin"><circle cx="10.5" cy="10.5" r="4" fill="#fbbf24"/><path d="M10.5 3.5v2M10.5 15.5v2M3.5 10.5h2M15.5 10.5h2M5.5 5.5l1.4 1.4M14.1 14.1l1.4 1.4M15.5 5.5l-1.4 1.4M6.9 14.1l-1.4 1.4" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/></g>`
+          }
+          <g class="wx-float">
+            <path d="M10 21h11a3.5 3.5 0 0 0 .4-6.98A4.8 4.8 0 0 0 12.2 12.6 3.8 3.8 0 0 0 10 21Z" fill="#f1f5f9"/>
+          </g>
+        </svg>`;
+      }
+      // Clear Night
+      if (isDay === 0) {
+        return `<svg viewBox="0 0 28 28" class="w-6 h-6 shrink-0" aria-hidden="true">
+          <path d="M15.5 6.5a6.5 6.5 0 1 0 6 8.8 5.2 5.2 0 0 1-6-8.8Z" fill="#fde047"/>
+          <circle cx="20" cy="7" r="1.2" fill="#fef08a" class="wx-twinkle"/>
+          <circle cx="22.5" cy="11" r="0.9" fill="#fef08a" class="wx-twinkle"/>
+        </svg>`;
+      }
+      // Clear Day
+      return `<svg viewBox="0 0 28 28" class="w-6 h-6 shrink-0" aria-hidden="true">
+        <g class="wx-spin">
+          <circle cx="14" cy="14" r="5" fill="#fbbf24"/>
+          <path d="M14 3.5v3M14 21.5v3M3.5 14h3M21.5 14h3M6.6 6.6l2.1 2.1M19.3 19.3l2.1 2.1M21.4 6.6l-2.1 2.1M8.7 19.3l-2.1 2.1" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+      </svg>`;
+    }
+
+    function getAnimatedRainStatSvg() {
+      return `<svg viewBox="0 0 22 22" class="w-4 h-4 shrink-0" aria-hidden="true">
+        <path d="M5.5 12h10.5a3 3 0 0 0 .3-5.98A4.2 4.2 0 0 0 8.1 5a3.4 3.4 0 0 0-2.6 7Z" fill="#93c5fd" class="wx-float"/>
+        <line x1="7.5" y1="14" x2="6.8" y2="17.5" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" class="wx-drop-1"/>
+        <line x1="11.2" y1="14" x2="10.5" y2="17.5" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" class="wx-drop-2"/>
+        <line x1="14.8" y1="14" x2="14.1" y2="17.5" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" class="wx-drop-3"/>
+      </svg>`;
+    }
+
+    function getAnimatedWindStatSvg() {
+      return `<svg viewBox="0 0 22 22" class="w-4 h-4 shrink-0" aria-hidden="true">
+        <path d="M2 8.5h12.5a2.3 2.3 0 1 0-2.3-2.3" fill="none" stroke="#6ee7b7" stroke-width="1.8" stroke-linecap="round" class="wx-wind-1"/>
+        <path d="M3.5 13h13.5a2.2 2.2 0 1 1-2.2 2.2" fill="none" stroke="#a7f3d0" stroke-width="1.8" stroke-linecap="round" class="wx-wind-2"/>
+      </svg>`;
+    }
+
+    function renderWeatherBadge() {
+      const el = document.getElementById('weatherBadge');
+      if (!el) return;
+      const w = window._weatherState;
+      const desc = describeWmoWeather(w.code);
+      const isAr = state.lang === 'ar';
+      const loc = isAr ? 'هوليداي إن سيتي ستارز' : 'Holiday Inn Citystars';
+      const rainText = isAr ? `أمطار ${w.rain}%` : `Rain ${w.rain}%`;
+      const windText = isAr ? `رياح ${w.wind} كم/س` : `Wind ${w.wind} km/h`;
+      const liveText = w.live && w.hhmm ? (isAr ? `مباشر ${w.hhmm}` : `Live ${w.hhmm}`) : '';
+
+      el.innerHTML = `
+        <span class="inline-flex items-center gap-1.5 font-bold text-amber-200">
+          ${getAnimatedWeatherSvg(w.code, w.isDay)}
+          <span>${loc}: ${w.temp}°C ${isAr ? desc.ar : desc.en}</span>
+        </span>
+        <span class="text-emerald-600">·</span>
+        <span class="inline-flex items-center gap-1 text-sky-200 font-semibold">
+          ${getAnimatedRainStatSvg()}
+          <span>${rainText}</span>
+        </span>
+        <span class="text-emerald-600">·</span>
+        <span class="inline-flex items-center gap-1 text-emerald-200 font-semibold">
+          ${getAnimatedWindStatSvg()}
+          <span>${windText}</span>
+        </span>
+        ${liveText ? `<span class="text-[11px] text-amber-300/80">(${liveText})</span>` : ''}
+      `;
     }
 
     async function fetchLiveWeather(manual) {
       try {
-        const url = 'https://api.open-meteo.com/v1/forecast?latitude=30.0626&longitude=31.3456&current=temperature_2m,weather_code,wind_speed_10m&daily=precipitation_probability_max&timezone=Africa%2FCairo&forecast_days=1';
+        // Holiday Inn Cairo Citystars exact coordinates (30.0729, 31.3455) via Open-Meteo
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=30.0729&longitude=31.3455&current=temperature_2m,weather_code,wind_speed_10m,is_day,precipitation&hourly=precipitation_probability&daily=precipitation_probability_max&timezone=Africa%2FCairo&forecast_days=1';
         const res = await fetch(url, { cache: 'no-store' });
         if (!res.ok) return;
         const data = await res.json();
         const cur = data.current || {};
         if (typeof cur.temperature_2m !== 'number') return;
         const temp = Math.round(cur.temperature_2m);
-        const desc = describeWmoWeather(cur.weather_code);
+        const code = typeof cur.weather_code === 'number' ? cur.weather_code : 1;
+        const isDay = typeof cur.is_day === 'number' ? cur.is_day : 1;
         const wind = Math.round(cur.wind_speed_10m || 0);
-        const rain = (data.daily && Array.isArray(data.daily.precipitation_probability_max) ? data.daily.precipitation_probability_max[0] : 0) || 0;
+        const rainDaily = (data.daily && Array.isArray(data.daily.precipitation_probability_max) ? data.daily.precipitation_probability_max[0] : 0) || 0;
         const nowCairo = new Date(Date.now() + 2 * 3600 * 1000);
         const hhmm = nowCairo.toISOString().slice(11, 16);
-        I18N.ar.weatherBadge = `مدينة نصر: ${temp}°C ${desc.ar} · أمطار ${rain}% · رياح ${wind} كم/س (مباشر ${hhmm})`;
-        I18N.en.weatherBadge = `Nasr City: ${temp}°C ${desc.en} · Rain ${rain}% · Wind ${wind} km/h (Live ${hhmm})`;
+        const hourIdx = nowCairo.getUTCHours();
+        const rainHourly = (data.hourly && Array.isArray(data.hourly.precipitation_probability) && typeof data.hourly.precipitation_probability[hourIdx] === 'number')
+          ? data.hourly.precipitation_probability[hourIdx]
+          : rainDaily;
+        const rain = Math.max(rainDaily, rainHourly || 0);
+
+        window._weatherState = { temp, code, isDay, rain, wind, hhmm, live: true };
         window._liveWeatherLoaded = true;
-        const badgeEl = document.getElementById('weatherBadge');
-        if (badgeEl) badgeEl.textContent = t('weatherBadge');
-        if (manual) showToast(state.lang === 'ar' ? 'تم تحديث الطقس مباشرة' : 'Weather updated live');
+        renderWeatherBadge();
+        if (manual) showToast(state.lang === 'ar' ? 'تم تحديث طقس هوليداي إن سيتي ستارز مباشرة' : 'Holiday Inn Citystars weather updated');
       } catch (e) {}
     }
 
+    renderWeatherBadge();
     const weatherBadgeEl = document.getElementById('weatherBadge');
     if (weatherBadgeEl) {
       weatherBadgeEl.style.cursor = 'pointer';
-      weatherBadgeEl.title = 'Click to refresh live weather';
+      weatherBadgeEl.title = 'Click to refresh live weather (Open-Meteo · Holiday Inn Cairo Citystars)';
       weatherBadgeEl.addEventListener('click', () => fetchLiveWeather(true));
     }
 
-    const ESPN_LEAGUE_SLUGS = {
+        const ESPN_LEAGUE_SLUGS = {
       egyptian_pl: 'egy.1',
       saudi_pl: 'ksa.1',
       epl: 'eng.1',
@@ -2659,9 +2798,10 @@
         Object.entries(cache).forEach(([id, data]) => {
           const m = MATCHES.find(x => x.id === id);
           if (!m || !data) return;
-          if (data.score && data.score !== 'vs') m.score = data.score;
-          if (data.status) m.status = data.status;
-          if (data.liveClock) m.liveClock = data.liveClock;
+          const isAlreadyDone = (m.status === 'result') || (m.date && m.date < getCairoTodayStr());
+          if (data.score && data.score !== 'vs' && !isAlreadyDone) m.score = data.score;
+          if (data.status && !isAlreadyDone) m.status = data.status;
+          if (data.liveClock && !isAlreadyDone) m.liveClock = data.liveClock;
           if (Array.isArray(data.goals) && data.goals.length) m.goals = data.goals;
           if (data.stadium) m.stadium = data.stadium;
           if (data.liveUrl) m.liveUrl = data.liveUrl;
@@ -2776,6 +2916,11 @@
       return { changed, goalAlertMsg };
     }
 
+    const API_FOOTBALL_CONFIG = {
+      apiKey: (typeof localStorage !== 'undefined' && localStorage.getItem('hi_api_football_key')) || '',
+      proxyUrl: (typeof localStorage !== 'undefined' && localStorage.getItem('hi_api_football_proxy')) || ''
+    };
+
     async function fetchLiveFootballScores(manual) {
       try {
         const today = getCairoTodayStr();
@@ -2784,6 +2929,10 @@
         let goalAlertMsg = '';
         const matchedIds = new Set();
 
+        // Optional: trigger Cloudflare Worker API-Football -> Firestore sync if proxyUrl is configured
+        if (API_FOOTBALL_CONFIG.proxyUrl) {
+          fetch(API_FOOTBALL_CONFIG.proxyUrl.replace(/\/$/, '') + '/sync', { cache: 'no-store' }).catch(() => {});
+        }
         // Fetch live scores & goals from ESPN public CORS API
         const slugsToFetch = new Set(['all']);
         todayMatches.forEach(m => {
