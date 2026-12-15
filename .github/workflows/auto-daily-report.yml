@@ -145,10 +145,9 @@ jobs:
                 verified: today,
                 notesEn: "Latest Cairo 360 highlight.",
                 notesAr: "أحدث ترشيحات كايرو 360."
-              });
+                       });
             });
 
-            // 4. Preserve existing non-ESPN/non-Cairo360 listings (upcoming or undated)
             const latestRef = db.collection("daily_reports").doc("latest");
             const prevSnap = await latestRef.get();
             const prevListings = prevSnap.exists && Array.isArray(prevSnap.data()?.listings)
@@ -158,9 +157,11 @@ jobs:
             const kept = prevListings.filter(item => {
               const id = String(item?.id || "");
               const isOldAutoFeed = id.startsWith("report:espn-") || id.startsWith("report:c360-");
-              const isExpired = item?.date && item.date < today;
+              const d = String(item?.date || item?.eventDate || "").trim().slice(0, 10);
+              const isExpired = /^\d{4}-\d{2}-\d{2}$/.test(d) && d < today;
               return !isOldAutoFeed && !isExpired;
             });
+
 
             const mergedMap = new Map();
             for (const item of [...kept, ...listings]) {
