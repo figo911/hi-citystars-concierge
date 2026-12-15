@@ -1,25 +1,30 @@
 name: Auto-Merge Concierge PR
+
 on:
   workflow_run:
     workflows: ["Daily Cairo Concierge Update"]
     types: [completed]
+  workflow_dispatch:
+
 permissions:
   contents: write
   pull-requests: write
   actions: write
+
 jobs:
   auto-merge:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Merge open [concierge-ai] PR and redeploy
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          PR=$(gh pr list --repo "${{ github.repository }}" --state open --json number,title,isDraft -q '[.[] | select(.title | startswith("[concierge-ai]")) | select(.isDraft == false)][0].number')
+          PR=$(gh pr list --repo "${{ github.repository }}" --state open --json number,title -q '[.[] | select(.title | startswith("[concierge-ai]"))][0].number')
           if [ -n "$PR" ] && [ "$PR" != "null" ]; then
+            gh pr ready "$PR" --repo "${{ github.repository }}" || true
             gh pr merge "$PR" --repo "${{ github.repository }}" --squash --delete-branch
             gh workflow run "Deploy Website & Build Android APK" --repo "${{ github.repository }}"
           else
-            echo "No ready [concierge-ai] PR to merge."
+            echo "No open [concierge-ai] PR to merge."
           fi
