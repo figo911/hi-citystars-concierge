@@ -23,32 +23,92 @@ jobs:
         run: |
           cat << 'EOF' > run.js
           const admin = require("firebase-admin");
+
+          const MODELS = [
+            "gemini-2.5-flash",
+            "gemini-2.5-flash-lite",
+            "gemini-2.0-flash"
+          ];
+
+          async function callGemini(prompt, apiKey) {
+            for (const model of MODELS) {
+              const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+              const res = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  contents: [{ parts: [{ text: prompt }] }],
+                  tools: [{ google_search: {} }]
+                })
+              });
+
+              if (res.status === 429) {
+                console.log(`429 on ${model}, switching to next model...`);
+                await new Promise(r => setTimeout(r, 3000));
+                continue;
+              }
+
+              const data = await res.json();
+              if (!res.ok) {
+                throw new Error(`Gemini API error ${res.status} (${model}): ${JSON.stringify(data)}`);
+              }
+
+              const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n") || "";
+              if (text) return { text, model };
+            }
+            throw new Error("All Gemini fallback models hit 429.");
+          }
+
           (async () => {
             const sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
-            admin.initializeApp({ credential: admin.credential.cert(sa) });
+            admin.initializeApp({
+              credential: admin.credential.cert(sa)
+            });
             const db = admin.firestore();
-            const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
-            const prompt = `Today in Cairo (UTC+2) is ${today}. Search the web for upcoming verified events in Cairo and Giza, Egypt for the next 30 days across TicketsMarche, Tazkarti, Cairo Opera House (cairoopera.org), Grand Egyptian Museum (tickets.gem.eg), El Sawy Culturewheel, Stars Cinema Citystars, VOX/Scene/Zawya Cinemas, Cairo 360 Arabic, Egyptian Premier League/Egypt Cup/CAF matches, hotels (Semiramis, Citystars), and Nile dinner cruises (stationary & moving). Exclude expired events. Return ONLY a single valid JSON object matching: {"format":"cairo-giza-daily-v1","listings":[{"id":"report:slug","en":"","ar":"","category":"concerts","area":"cairo","district":"","date":"YYYY-MM-DD","price":"","hours":"","tags":"","rules":"","booking":"","contact":"","source":"","status":"confirmed","verified":"${today}","notesEn":"","notesAr":""}]}. Max 150 items; all fields strings; date empty "" for permanent venues; https or "" for URLs.`;
-            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${process.env.GEMINI_API_KEY}`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], tools: [{ google_search: {} }] })
-            });
-            if (!res.ok) throw new Error(`Gemini API error ${res.status}: ${await res.text()}`);
-            const json = await res.json();
-            const rawText = (json.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("\n").trim();
-            const match = rawText.match(/\{[\s\S]*\}/);
-            if (!match) throw new Error("No JSON found in Gemini response");
-            const data = JSON.parse(match[0]);
-            if (data.format !== "cairo-giza-daily-v1" || !Array.isArray(data.listings) || data.listings.length === 0) throw new Error("Invalid or empty listings");
-            await db.collection("daily_reports").doc("latest").set({
-              format: data.format,
-              listings: data.listings.slice(0, 150),
-              count: Math.min(data.listings.length, 150),
-              reportDate: today,
-              updatedAt: admin.firestore.FieldValue.serverTimestamp()
-            });
-            console.log("Published listings:", Math.min(data.listings.length, 150));
-          })().catch((e) => { console.error(e); process.exit(1); });
+
+            const today = new Date(Date.now() + 2 * 3600 * 1000).toISOString().slice(0, 10);
+            const prompt = `You are the concierge research assistant for Holiday Inn Cairo Citystars.
+          Today in Cairo (UTC+2) is ${today}. Search live web sources (TicketsMarche, Tazkarti, Cairo Opera House cairoopera.org, Grand Egyptian Museum, VOX/Scene/Zawya/Stars Cinema Citystars, Cairo360, Ministry of Culture theaters, official sports schedules, hotels, and Nile dinner cruises) and return a JSON object covering today and the next 29 days (30 days total) in Cairo and Giza.
+
+          Include: concerts, Egyptian/Arab singers, theater, comedy, cinema, museums, exhibitions, tours, sports, family activities, dining, nightlife, hotel live music/parties, and both stationary and moving Nile dinner cruises (noting dock, departure time, duration, and inclusions). Exclude expired dates before ${today}.
+
+          Return ONLY a single valid JSON object in this exact schema (max 150 items):
+          {"format":"cairo-giza-daily-v1","listings":[...]}
+
+          Every item in listings MUST have these string fields:
+          - id: unique string starting with "report:"
+          - en: English title
+          - ar: Arabic title
+          - category: one of dining/nightlife/concerts/theater/cinema/sports/culture/tours/outdoor/family/quiet/hotel
+          - area: "cairo" or "giza"
+          - district: neighborhood name
+          - date: "YYYY-MM-DD" (or "" for permanent daily venues)
+          - price: ticket/entry price if published, else ""
+          - hours: opening/show hours
+          - tags: comma-separated tags
+          - rules: key notes/rules (e.g., dress code, moving vs stationary boat, box office)
+          - booking: https booking URL or ""
+          - contact: phone/email or ""
+          - source: https source URL (at least one of source or booking must be non-empty)
+          - status: "confirmed" or "review"
+          - verified: "${today}"
+          - notesEn: short English concierge note
+          - notesAr: short Arabic concierge note`;
+
+            const { text, model } = await callGemini(prompt, process.env.GEMINI_API_KEY);
+            const match = text.match(/\{[\s\S]*"format"\s*:\s*"cairo-giza-daily-v1"[\s\S]*\}/);
+            if (!match) {
+              throw new Error("Could not find valid cairo-giza-daily-v1 JSON in response");
+            }
+
+            const payload = JSON.parse(match[0]);
+            await db.collection("daily_reports").doc(today).set({
+              ...payload,
+              modelUsed: model,
+              updatedAt: Date.now()
+            }, { merge: true });
+
+            console.log(`Published ${payload.listings?.length || 0} listings for ${today} using ${model}`);
+          })();
           EOF
           node run.js
