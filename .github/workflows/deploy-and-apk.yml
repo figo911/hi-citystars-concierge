@@ -91,7 +91,13 @@ jobs:
           admin.initializeApp({ credential: admin.credential.cert(sa) });
           const db = admin.firestore();
 
-          (async () => {
+                    (async () => {
+            const today = new Date(Date.now() + 2 * 3600 * 1000).toISOString().slice(0, 10);
+            const isExpired = (item) => {
+              const d = String(item?.date || item?.eventDate || "").trim().slice(0, 10);
+              return /^\d{4}-\d{2}-\d{2}$/.test(d) && d < today;
+            };
+
             const raw = JSON.parse(fs.readFileSync("www/data/daily-live.json", "utf8"));
             const incoming = Array.isArray(raw) ? raw : (raw.listings || raw.events || []);
 
@@ -101,7 +107,8 @@ jobs:
 
             const map = new Map();
             for (const item of [...existing, ...incoming]) {
-              const key = item?.id || item?.url || item?.en || item?.ar;
+              if (!item || isExpired(item)) continue;
+              const key = item.id || item.url || item.en || item.ar;
               if (key) map.set(key, item);
             }
 
@@ -110,7 +117,8 @@ jobs:
               updatedAt: Date.now()
             }, { merge: true });
 
-            console.log(`Synced ${incoming.length} items from daily-live.json to Firestore`);
+            console.log(`Synced ${map.size} active items to Firestore`);
           })();
+
           EOF
           node sync.js
