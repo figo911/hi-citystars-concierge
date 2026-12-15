@@ -2875,10 +2875,21 @@
         asyutpetroleum: ['petrolasyut', 'asyut', 'بترولاسيوط'],
         elgouna: ['gouna', 'الجونه'],
         abouqir: ['abouqirfertilizers', 'abuqir', 'سمادابوقير'],
-        elqanah: ['qanah', 'القناه'],
+        elqanah: ['qanah', 'elkanah', 'kanah', 'القناه'],
         wadidegla: ['degla', 'واديدجله'],
-        alittihad: ['ittihad', 'ittihadalexandria', 'الاتحادالسكندري'],
-        alettifaq: ['ettifaq', 'الاتفاق']
+        alittihad: ['ittihad', 'ittihadalexandria', 'ittihadsakandary', 'الاتحادالسكندري', 'الاتحاد'],
+        alettifaq: ['ettifaq', 'الاتفاق'],
+        modernsport: ['modern', 'future', 'مودرنسبورت'],
+        pharco: ['فاركو'],
+        ismaily: ['الاسماعيلي'],
+        almasry: ['masry', 'المصري'],
+        enppi: ['انبي'],
+        zed: ['zedfc', 'زد'],
+        haraselhodood: ['haras', 'حرسالحدود'],
+        talaeaelgaish: ['talaea', 'elgaish', 'طلائعالجيش'],
+        petrojet: ['بتروجت'],
+        alnassr: ['alnasr', 'nassr', 'النصر'],
+        alhilal: ['hilal', 'الهلال']
       };
       for (const [k, list] of Object.entries(aliases)) {
         const group = [k, ...list];
@@ -3020,6 +3031,12 @@
       proxyUrl: (typeof localStorage !== 'undefined' && localStorage.getItem('hi_api_football_proxy')) || ''
     };
 
+    function matchSides(m, apiHome, apiAway) {
+      const hOk = teamNamesMatch(m.home_en, apiHome) || teamNamesMatch(m.home_ar, apiHome);
+      const aOk = teamNamesMatch(m.away_en, apiAway) || teamNamesMatch(m.away_ar, apiAway);
+      return hOk && aOk;
+    }
+
     async function fetchLiveFootballScores(manual) {
       try {
         const today = getCairoTodayStr();
@@ -3027,14 +3044,15 @@
         let changed = false;
         let goalAlertMsg = '';
         const matchedIds = new Set();
-        const todayMatches = MATCHES.filter(m => m.date === today || m.status === 'live');
+        const todayMatches = MATCHES.filter(m => m.date === today || m.status === 'live' || getMatchEffectiveStatus(m) === 'live');
         if (!todayMatches.length) return;
 
         // Optional: trigger Cloudflare Worker API-Football -> Firestore sync if proxyUrl is configured
         if (API_FOOTBALL_CONFIG.proxyUrl) {
           fetch(API_FOOTBALL_CONFIG.proxyUrl.replace(/\/$/, '') + '/sync', { cache: 'no-store' }).catch(() => {});
         }
-        // Fetch live scores & goals from ESPN public CORS API
+
+        // 1) Primary: ESPN public CORS API
         const slugsToFetch = new Set(['all']);
         todayMatches.forEach(m => {
           if (ESPN_LEAGUE_SLUGS[m.t]) slugsToFetch.add(ESPN_LEAGUE_SLUGS[m.t]);
@@ -3044,7 +3062,7 @@
           `https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${todayCompact}`
         );
         const responses = await Promise.allSettled(
-          urls.map(u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.json() : null))
+          urls.map(u => fetchWithTimeout(u, 5000))
         );
 
         const espnEvents = [];
@@ -3063,7 +3081,7 @@
             const cAway = comp.competitors.find(c => c.homeAway === 'away') || comp.competitors[1];
             const hName = (cHome.team && (cHome.team.displayName || cHome.team.shortDisplayName || cHome.team.name)) || '';
             const aName = (cAway.team && (cAway.team.displayName || cAway.team.shortDisplayName || cAway.team.name)) || '';
-            return teamNamesMatch(m.home_en, hName) && teamNamesMatch(m.away_en, aName);
+            return matchSides(m, hName, aName);
           });
           if (!ev) return;
 
@@ -3075,6 +3093,7 @@
           const clock = stObj.displayClock || (stObj.type && stObj.type.shortDetail) || '';
 
           if (stType === 'in' || stType === 'post') {
+            matchedIds.add(m.id);
             const hScore = parseInt(cHome.score ?? '0', 10) || 0;
             const aScore = parseInt(cAway.score ?? '0', 10) || 0;
             const goals = [];
@@ -3096,6 +3115,86 @@
           }
         });
 
+        // 2) Fallback: Sofascore free API (covers Egyptian Premier League & regional leagues ESPN misses)
+        let remaining = todayMatches.filter(m => !matchedIds.has(m.id));
+        if (remaining.length) {
+          const [sofaLive, sofaSched] = await Promise.all([
+            fetchJsonWithCorsFallback('https://api.sofascore.com/api/v1/sport/football/events/live'),
+            fetchJsonWithCorsFallback(`https://api.sofascore.com/api/v1/sport/football/scheduled-events/${today}`)
+          ]);
+          const sofaEvents = [];
+          if (sofaLive && Array.isArray(sofaLive.events)) sofaEvents.push(...sofaLive.events);
+          if (sofaSched && Array.isArray(sofaSched.events)) sofaEvents.push(...sofaSched.events);
+
+          remaining.forEach(m => {
+            if (matchedIds.has(m.id)) return;
+            const ev = sofaEvents.find(e => {
+              const hName = (e.homeTeam && (e.homeTeam.name || e.homeTeam.shortName)) || '';
+              const aName = (e.awayTeam && (e.awayTeam.name || e.awayTeam.shortName)) || '';
+              return matchSides(m, hName, aName);
+            });
+            if (!ev || !ev.status) return;
+            const rawSt = String(ev.status.type || '').toLowerCase();
+            if (rawSt !== 'inprogress' && rawSt !== 'finished') return;
+
+            matchedIds.add(m.id);
+            const stType = rawSt === 'inprogress' ? 'in' : 'post';
+            const hScore = parseInt((ev.homeScore ? (ev.homeScore.current ?? ev.homeScore.display) : '0') ?? '0', 10) || 0;
+            const aScore = parseInt((ev.awayScore ? (ev.awayScore.current ?? ev.awayScore.display) : '0') ?? '0', 10) || 0;
+            let clock = '';
+            if (stType === 'in') {
+              const desc = String(ev.status.description || '');
+              if (ev.status.code === 31 || desc.toLowerCase().includes('halftime')) {
+                clock = 'HT';
+              } else if (ev.time && ev.time.currentPeriodStartTimestamp) {
+                const initMin = Math.floor((ev.time.initial || 0) / 60);
+                const elapsed = Math.max(0, Math.floor((Date.now() / 1000 - ev.time.currentPeriodStartTimestamp) / 60));
+                clock = `${initMin + elapsed}'`;
+              } else {
+                clock = desc || '';
+              }
+            } else {
+              clock = 'FT';
+            }
+            const res = applyLiveMatchUpdate(m, hScore, aScore, stType, clock, []);
+            if (res.changed) changed = true;
+            if (res.goalAlertMsg) goalAlertMsg = res.goalAlertMsg;
+          });
+        }
+
+        // 3) Secondary Fallback: FotMob free API for any still-unmatched fixtures
+        remaining = todayMatches.filter(m => !matchedIds.has(m.id));
+        if (remaining.length) {
+          const fmData = await fetchJsonWithCorsFallback(`https://www.fotmob.com/api/matches?date=${todayCompact}`);
+          const fmMatches = [];
+          if (fmData && Array.isArray(fmData.leagues)) {
+            fmData.leagues.forEach(lg => {
+              if (Array.isArray(lg.matches)) fmMatches.push(...lg.matches);
+            });
+          }
+          remaining.forEach(m => {
+            if (matchedIds.has(m.id)) return;
+            const fm = fmMatches.find(e => {
+              const hName = (e.home && (e.home.name || e.home.shortName)) || '';
+              const aName = (e.away && (e.away.name || e.away.shortName)) || '';
+              return matchSides(m, hName, aName);
+            });
+            if (!fm || !fm.status) return;
+            if (!fm.status.started && !fm.status.finished) return;
+
+            matchedIds.add(m.id);
+            const stType = fm.status.finished ? 'post' : 'in';
+            const hScore = parseInt(fm.home && fm.home.score != null ? fm.home.score : '0', 10) || 0;
+            const aScore = parseInt(fm.away && fm.away.score != null ? fm.away.score : '0', 10) || 0;
+            const clock = stType === 'post'
+              ? 'FT'
+              : ((fm.status.liveTime && (fm.status.liveTime.short || fm.status.liveTime.long)) || '');
+            const res = applyLiveMatchUpdate(m, hScore, aScore, stType, clock, []);
+            if (res.changed) changed = true;
+            if (res.goalAlertMsg) goalAlertMsg = res.goalAlertMsg;
+          });
+        }
+
         if (changed) render();
         if (goalAlertMsg) showToast(goalAlertMsg);
         else if (manual) showToast(state.lang === 'ar' ? 'تم تحديث النتائج المباشرة' : 'Live scores refreshed');
@@ -3109,8 +3208,8 @@
     fetchLiveFootballScores(false);
     setInterval(() => fetchLiveWeather(false), 5 * 60 * 1000);
     setInterval(() => {
-      const hasLive = MATCHES.some(m => isMatchLive(m));
-      if (hasLive || state.activeTab === 'football') {
+      const hasLive = MATCHES.some(m => isMatchLive(m) || getMatchEffectiveStatus(m) === 'live');
+      if (hasLive || state.activeTab === 'football' || state.activeTab === 'all') {
         fetchLiveFootballScores(false);
       }
     }, 15 * 1000);
