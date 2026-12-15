@@ -24,9 +24,12 @@ jobs:
           cat << 'EOF' > run.js
           const admin = require("firebase-admin");
 
-          const MODELS = [
-            "gemini-2.5-flash",
+                    const MODELS = [
+            "gemini-3-flash",
+            "gemini-3-flash-preview",
+            "gemini-3.8-flash",
             "gemini-2.5-flash-lite",
+            "gemini-3.5-flash-lite",
             "gemini-2.0-flash"
           ];
 
@@ -42,9 +45,9 @@ jobs:
                 })
               });
 
-              if (res.status === 429) {
-                console.log(`429 on ${model}, switching to next model...`);
-                await new Promise(r => setTimeout(r, 3000));
+            if (res.status === 429 || res.status === 404) {
+                console.log(`${res.status} on ${model}, switching to next model...`);
+                if (res.status === 429) await new Promise(r => setTimeout(r, 3000));
                 continue;
               }
 
