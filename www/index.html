@@ -189,7 +189,7 @@
     let MATCHES = [
       { id: 'm_epl_eg_7', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-14', time: '17:00', home_ar: 'سموحة', home_en: 'Smouha', away_ar: 'الزمالك', away_en: 'Zamalek', score: 'vs', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
       { id: 'm_epl_eg_8', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-14', time: '20:00', home_ar: 'بيراميدز', home_en: 'Pyramids FC', away_ar: 'البنك الأهلي', away_en: 'National Bank', score: 'vs', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports 2', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
-      { id: 'm_epl_eg_9', t: 'egyptian_pl', status: 'live', date: '2026-12-14', time: '20:00', home_ar: 'الأهلي', home_en: 'Al Ahly', away_ar: 'بترول أسيوط', away_en: 'Asyut Petroleum', score: '2 - 0', liveClock: "68'", round_ar: 'الجولة 11 · ستاد القاهرة الدولي', round_en: 'Round 11 · Cairo Int’l Stadium', channel: 'ON Sport', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_epl_eg_9', t: 'egyptian_pl', status: 'live', date: '2026-12-14', time: '20:00', home_ar: 'الأهلي', home_en: 'Al Ahly', away_ar: 'بترول أسيوط', away_en: 'Asyut Petroleum', score: '4 - 1', liveClock: "78'", round_ar: 'الجولة 11 · ستاد القاهرة الدولي', round_en: 'Round 11 · Cairo Int’l Stadium', channel: 'ON Sport', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
       { id: 'm_epl_eg_10', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-16', time: '20:00', home_ar: 'المصري', home_en: 'Al Masry', away_ar: 'غزل المحلة', away_en: 'Ghazl El Mahalla', score: 'vs', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
       { id: 'm_epl_eg_11', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-28', time: '20:00', home_ar: 'الزمالك', home_en: 'Zamalek', away_ar: 'بيراميدز', away_en: 'Pyramids FC', score: 'vs', round_ar: 'الجولة 13 · 30 يونيو', round_en: 'Round 13 · 30 June Stadium', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
       { id: 'm_epl_eg_12', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-24', time: '20:00', home_ar: 'سيراميكا كليوباترا', home_en: 'Ceramica Cleopatra', away_ar: 'الأهلي', away_en: 'Al Ahly', score: 'vs', round_ar: 'الجولة 12 · الدوري المصري', round_en: 'Round 12 · Egyptian League', channel: 'ON Sport', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
@@ -828,7 +828,7 @@
         const rs = String(remSec % 60).padStart(2, '0');
         return isAr ? `بين الشوطين · ${rm}:${rs}` : `HT · ${rm}:${rs}`;
       }
-      if (mins < 115) return `${String(mins - 23).padStart(2, '0')}:${secs}`;
+      if (mins < 115) return `${String(mins - 21).padStart(2, '0')}:${secs}`;
       return `90+:${secs}`;
     }
 
@@ -1205,10 +1205,7 @@
                 </div>
                 <span class="font-extrabold text-xs truncate">${isAr ? tour.name_ar : tour.name_en}</span>
               </div>
-              ${isLive
-                ? `<a href="${m.liveUrl || 'https://www.365scores.com/ar/football/live'}" target="_blank" rel="noopener noreferrer" title="365Scores Live" class="font-bold text-[11px] px-2 py-0.5 rounded-md shrink-0 hover:brightness-110 transition ${badgeCls}">${badgeTxt} ↗</a>`
-                : `<span class="font-bold text-[11px] px-2 py-0.5 rounded-md shrink-0 ${badgeCls}">${badgeTxt}</span>`
-              }
+              <span class="font-bold text-[11px] px-2 py-0.5 rounded-md shrink-0 ${badgeCls}">${badgeTxt}</span>
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between gap-3">
             <div class="flex items-center justify-between gap-2 py-1">
@@ -1258,12 +1255,11 @@
                 <span>⚽ ${isAr ? 'جدول ونتائج كرة القدم — البطولات الـ 13' : 'Football Hub — All 16 Tournaments'}</span>
                 ${liveMatches.length ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-xs font-extrabold animate-pulse">🔴 ${liveMatches.length} ${isAr ? 'مباشر الآن' : 'LIVE'}</span>` : ''}
               </h2>
-              <p class="text-xs text-slate-500">${isAr ? 'توقيت القاهرة (UTC+2) · تحديث مباشر للنتائج والأهداف من 365Scores كل 60 ثانية' : 'Cairo Time (UTC+2) · Live scores & goals from 365Scores every 60s'}</p>
+              <p class="text-xs text-slate-500">${isAr ? 'توقيت القاهرة (UTC+2) · مزامنة مباشرة عبر Firebase وتحديث تلقائي كل 15 ثانية' : 'Cairo Time (UTC+2) · Firebase live sync & auto-refresh every 15s'}</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               ${statusHtml}
               <button type="button" id="refreshLiveScoresBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 border border-emerald-300 text-emerald-900 hover:bg-emerald-100 transition">🔄 ${isAr ? 'تحديث مباشر' : 'Live Refresh'}</button>
-              <a href="https://www.365scores.com/ar/football/live" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-amber-300 hover:bg-slate-800 transition">📺 365Scores</a>
             </div>
           </div>
           ${liveMatches.length ? `
@@ -2436,7 +2432,17 @@
         }, () => {});
 
         const bindings = [
-          ['matches', rows => { if (rows.length) MATCHES = rows; }],
+          ['matches', rows => {
+            if (!rows.length) return;
+            rows.forEach(r => {
+              const existing = MATCHES.find(x => x.id === r.id);
+              if (!existing) MATCHES.push(r);
+              else {
+                const keepLive = (existing.status === 'live' || existing.status === 'result') && existing.score && existing.score !== 'vs' && (!r.score || r.score === 'vs');
+                Object.assign(existing, r, keepLive ? { score: existing.score, status: existing.status, liveClock: existing.liveClock, goals: existing.goals } : {});
+              }
+            });
+          }],
           ['theatres_shows', rows => { if (rows.length) THEATRES_SHOWS = rows; }],
           ['dining_places', rows => { if (rows.length) DINING_PLACES = rows; }],
           ['landmarks', rows => { if (rows.length) LANDMARKS_EVENTS = rows; }],
@@ -2774,78 +2780,11 @@
       try {
         const today = getCairoTodayStr();
         const todayCompact = today.replace(/-/g, '');
-        const [yy, mm, dd] = today.split('-');
-        const date365 = `${dd}/${mm}/${yy}`;
-        const todayMatches = MATCHES.filter(m => m.date === today || getMatchEffectiveStatus(m) === 'live');
-        if (!todayMatches.length && !manual) return;
-
         let changed = false;
         let goalAlertMsg = '';
         const matchedIds = new Set();
 
-        // 1) Primary Source: 365Scores Live & Today Results (Arabic & English)
-        const langId = state.lang === 'ar' ? 27 : 1;
-        const url365All = `https://webws.365scores.com/web/games/allscores/?langId=${langId}&timezoneName=Africa/Cairo&userCountryId=-1&appTypeId=5&sports=1&startDate=${date365}&endDate=${date365}`;
-        const url365Cur = `https://webws.365scores.com/web/games/current/?langId=${langId}&timezoneName=Africa/Cairo&userCountryId=-1&appTypeId=5&sports=1`;
-        const [d365All, d365Cur] = await Promise.all([
-          fetchJsonWithCorsFallback(url365All),
-          fetchJsonWithCorsFallback(url365Cur)
-        ]);
-        const games365 = [
-          ...((d365Cur && Array.isArray(d365Cur.games)) ? d365Cur.games : []),
-          ...((d365All && Array.isArray(d365All.games)) ? d365All.games : [])
-        ];
-
-        if (games365.length) {
-          for (const m of todayMatches) {
-            const g = games365.find(item => {
-              const hc = item.homeCompetitor && (item.homeCompetitor.name || item.homeCompetitor.symbolicName || '');
-              const ac = item.awayCompetitor && (item.awayCompetitor.name || item.awayCompetitor.symbolicName || '');
-              const homeOk = teamNamesMatch(m.home_en, hc) || teamNamesMatch(m.home_ar, hc);
-              const awayOk = teamNamesMatch(m.away_en, ac) || teamNamesMatch(m.away_ar, ac);
-              return homeOk && awayOk;
-            });
-            if (!g) continue;
-            const sg = Number(g.statusGroup || 2);
-            if (sg !== 3 && sg !== 4) continue; // 3 = Live, 4 = Ended
-            matchedIds.add(m.id);
-            const stType = sg === 3 ? 'in' : 'post';
-            const hScore = Math.max(0, parseInt(g.homeCompetitor && g.homeCompetitor.score, 10) || 0);
-            const aScore = Math.max(0, parseInt(g.awayCompetitor && g.awayCompetitor.score, 10) || 0);
-            const rawStText = String(g.statusText || '').trim();
-            const rawGtDisp = String(g.gameTimeDisplay || '').trim();
-            const rawGtNum = (typeof g.gameTime === 'number' && g.gameTime >= 0) ? `${g.gameTime}'` : '';
-            const clock = isHalftimeClock(rawStText) ? rawStText : (rawGtDisp || rawGtNum || rawStText);
-
-            // Extract goal events if present on game object or fetch game details when score > 0
-            let goals = [];
-            let rawEvents = Array.isArray(g.events) ? g.events : [];
-            if (!rawEvents.length && (hScore + aScore) > 0 && g.id) {
-              const gd = await fetchJsonWithCorsFallback(`https://webws.365scores.com/web/game/?langId=${langId}&timezoneName=Africa/Cairo&appTypeId=5&gameId=${g.id}`);
-              if (gd && gd.game && Array.isArray(gd.game.events)) rawEvents = gd.game.events;
-            }
-            if (rawEvents.length) {
-              rawEvents.forEach(ev => {
-                const etId = ev.eventType && ev.eventType.id;
-                if (etId === 1) { // Goal in 365Scores
-                  const scorer = (ev.playerName || (ev.athlete && ev.athlete.name) || ev.shortPlayerName || '').trim();
-                  const minute = ev.gameTimeDisplay || (ev.gameTime ? `${ev.gameTime}'` : '');
-                  const isHome = g.homeCompetitor && String(ev.competitorId) === String(g.homeCompetitor.id);
-                  const teamLabel = isHome ? (state.lang === 'ar' ? m.home_ar : m.home_en) : (state.lang === 'ar' ? m.away_ar : m.away_en);
-                  goals.push({ minute, scorer, teamLabel });
-                }
-              });
-            }
-
-            if (g.venue && g.venue.name) m.stadium = g.venue.name;
-            if (g.id) m.liveUrl = `https://www.365scores.com/ar/football/match/${g.id}`;
-            if (comp.venue && comp.venue.fullName && !m.stadium) m.stadium = comp.venue.fullName;
-            const res = applyLiveMatchUpdate(m, hScore, aScore, stType, clock, goals);
-            if (res.changed) changed = true;
-            if (res.goalAlertMsg) goalAlertMsg = res.goalAlertMsg;
-          }
-        }
-
+        // Fetch live scores & goals from ESPN public CORS API
         const slugsToFetch = new Set(['all']);
         todayMatches.forEach(m => {
           if (ESPN_LEAGUE_SLUGS[m.t]) slugsToFetch.add(ESPN_LEAGUE_SLUGS[m.t]);
