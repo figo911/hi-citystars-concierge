@@ -16,102 +16,151 @@ jobs:
 
       - run: npm install firebase-admin
 
-      - name: Generate and publish report
+      - name: Fetch free live sources and publish to Firestore
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
           cat << 'EOF' > run.js
           const admin = require("firebase-admin");
 
-                    const MODELS = [
-            "gemini-3-flash",
-            "gemini-3-flash-preview",
-            "gemini-3.8-flash",
-            "gemini-2.5-flash-lite",
-            "gemini-3.5-flash-lite",
-            "gemini-2.0-flash"
-          ];
+          const sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+          admin.initializeApp({ credential: admin.credential.cert(sa) });
+          const db = admin.firestore();
 
-          async function callGemini(prompt, apiKey) {
-            for (const model of MODELS) {
-              const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-              const res = await fetch(url, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  contents: [{ parts: [{ text: prompt }] }],
-                  tools: [{ google_search: {} }]
-                })
-              });
+          const today = new Date(Date.now() + 2 * 3600 * 1000).toISOString().slice(0, 10);
+          const compactDate = today.replace(/-/g, "");
 
-            if (res.status === 429 || res.status === 404) {
-                console.log(`${res.status} on ${model}, switching to next model...`);
-                if (res.status === 429) await new Promise(r => setTimeout(r, 3000));
-                continue;
-              }
-
-              const data = await res.json();
-              if (!res.ok) {
-                throw new Error(`Gemini API error ${res.status} (${model}): ${JSON.stringify(data)}`);
-              }
-
-              const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n") || "";
-              if (text) return { text, model };
+          async function safeFetchText(url) {
+            try {
+              const res = await fetch(url, { headers: { "user-agent": "Mozilla/5.0" } });
+              return res.ok ? await res.text() : "";
+            } catch {
+              return "";
             }
-            throw new Error("All Gemini fallback models hit 429.");
+          }
+
+          async function safeFetchJson(url) {
+            try {
+              const res = await fetch(url, { headers: { "user-agent": "Mozilla/5.0" } });
+              return res.ok ? await res.json() : null;
+            } catch {
+              return null;
+            }
+          }
+
+          function decodeXml(s) {
+            return String(s || "")
+              .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+              .replace(/&amp;/g, "&")
+              .replace(/&lt;/g, "<")
+              .replace(/&gt;/g, ">")
+              .replace(/&quot;/g, '"')
+              .replace(/<[^>]+>/g, "")
+              .trim();
           }
 
           (async () => {
-            const sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
-            admin.initializeApp({
-              credential: admin.credential.cert(sa)
-            });
-            const db = admin.firestore();
+            const listings = [];
 
-            const today = new Date(Date.now() + 2 * 3600 * 1000).toISOString().slice(0, 10);
-            const prompt = `You are the concierge research assistant for Holiday Inn Cairo Citystars.
-          Today in Cairo (UTC+2) is ${today}. Search live web sources (TicketsMarche, Tazkarti, Cairo Opera House cairoopera.org, Grand Egyptian Museum, VOX/Scene/Zawya/Stars Cinema Citystars, Cairo360, Ministry of Culture theaters, official sports schedules, hotels, and Nile dinner cruises) and return a JSON object covering today and the next 29 days (30 days total) in Cairo and Giza.
+            // 1. Open-Meteo Weather for Holiday Inn Cairo Citystars
+            const wx = await safeFetchJson(
+              "https://api.open-meteo.com/v1/forecast?latitude=30.0729&longitude=31.3455&current=temperature_2m,weather_code,wind_speed_10m&daily=precipitation_probability_max&timezone=Africa%2FCairo&forecast_days=1"
+            );
+            const weatherSummary = wx?.current
+              ? {
+                  tempC: Math.round(wx.current.temperature_2m),
+                  windKmh: Math.round(wx.current.wind_speed_10m || 0),
+                  rainPct: wx.daily?.precipitation_probability_max?.[0] ?? 0,
+                  updatedAt: Date.now()
+                }
+              : null;
 
-          Include: concerts, Egyptian/Arab singers, theater, comedy, cinema, museums, exhibitions, tours, sports, family activities, dining, nightlife, hotel live music/parties, and both stationary and moving Nile dinner cruises (noting dock, departure time, duration, and inclusions). Exclude expired dates before ${today}.
+            // 2. ESPN Football (Egypt, Saudi, EPL, La Liga, UCL)
+            const leagues = [
+              { slug: "egy.1", label: "Egyptian Premier League" },
+              { slug: "ksa.1", label: "Saudi Pro League" },
+              { slug: "eng.1", label: "Premier League" },
+              { slug: "esp.1", label: "La Liga" },
+              { slug: "uefa.champions", label: "UEFA Champions League" }
+            ];
 
-          Return ONLY a single valid JSON object in this exact schema (max 150 items):
-          {"format":"cairo-giza-daily-v1","listings":[...]}
-
-          Every item in listings MUST have these string fields:
-          - id: unique string starting with "report:"
-          - en: English title
-          - ar: Arabic title
-          - category: one of dining/nightlife/concerts/theater/cinema/sports/culture/tours/outdoor/family/quiet/hotel
-          - area: "cairo" or "giza"
-          - district: neighborhood name
-          - date: "YYYY-MM-DD" (or "" for permanent daily venues)
-          - price: ticket/entry price if published, else ""
-          - hours: opening/show hours
-          - tags: comma-separated tags
-          - rules: key notes/rules (e.g., dress code, moving vs stationary boat, box office)
-          - booking: https booking URL or ""
-          - contact: phone/email or ""
-          - source: https source URL (at least one of source or booking must be non-empty)
-          - status: "confirmed" or "review"
-          - verified: "${today}"
-          - notesEn: short English concierge note
-          - notesAr: short Arabic concierge note`;
-
-            const { text, model } = await callGemini(prompt, process.env.GEMINI_API_KEY);
-            const match = text.match(/\{[\s\S]*"format"\s*:\s*"cairo-giza-daily-v1"[\s\S]*\}/);
-            if (!match) {
-              throw new Error("Could not find valid cairo-giza-daily-v1 JSON in response");
+            for (const lg of leagues) {
+              const data = await safeFetchJson(
+                `https://site.api.espn.com/apis/site/v2/sports/soccer/${lg.slug}/scoreboard?dates=${compactDate}`
+              );
+              const events = Array.isArray(data?.events) ? data.events : [];
+              for (const ev of events.slice(0, 10)) {
+                const comp = ev.competitions?.[0];
+                const home = comp?.competitors?.find(c => c.homeAway === "home")?.team?.displayName || "Home";
+                const away = comp?.competitors?.find(c => c.homeAway === "away")?.team?.displayName || "Away";
+                const dt = new Date(ev.date);
+                const cairoTime = new Date(dt.getTime() + 2 * 3600 * 1000).toISOString().slice(11, 16);
+                listings.push({
+                  id: `report:espn-${ev.id}`,
+                  en: `${home} vs ${away} (${lg.label})`,
+                  ar: `${home} × ${away} (${lg.label})`,
+                  category: "sports",
+                  area: "cairo",
+                  district: "Cairo / TV",
+                  date: today,
+                  price: "",
+                  hours: cairoTime,
+                  tags: `football,${lg.slug}`,
+                  rules: "Check Tazkarti for stadium entry",
+                  booking: "https://www.tazkarti.com/",
+                  contact: "",
+                  source: `https://www.espn.com/soccer/`,
+                  status: "confirmed",
+                  verified: today,
+                  notesEn: `${lg.label} match today.`,
+                  notesAr: `مباراة اليوم في ${lg.label}.`
+                });
+              }
             }
 
-            const payload = JSON.parse(match[0]);
-            await db.collection("daily_reports").doc(today).set({
-              ...payload,
-              modelUsed: model,
-              updatedAt: Date.now()
-            }, { merge: true });
+            // 3. Cairo360 Arabic RSS Feed
+            const rss = await safeFetchText("https://www.cairo360.com/ar/feed/");
+            const items = [...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 15);
+            items.forEach((m, idx) => {
+              const block = m[1];
+              const title = decodeXml(block.match(/<title>([\s\S]*?)<\/title>/)?.[1]);
+              const link = decodeXml(block.match(/<link>([\s\S]*?)<\/link>/)?.[1]);
+              if (!title || !link) return;
+              listings.push({
+                id: `report:c360-${compactDate}-${idx + 1}`,
+                en: title,
+                ar: title,
+                category: "culture",
+                area: "cairo",
+                district: "Cairo & Giza",
+                date: "",
+                price: "",
+                hours: "Daily",
+                tags: "cairo360,guide",
+                rules: "",
+                booking: link,
+                contact: "",
+                source: link,
+                status: "review",
+                verified: today,
+                notesEn: "Latest Cairo 360 highlight.",
+                notesAr: "أحدث ترشيحات كايرو 360."
+              });
+            });
 
-            console.log(`Published ${payload.listings?.length || 0} listings for ${today} using ${model}`);
+            // 4. Save to Firestore
+            const payload = {
+              format: "cairo-giza-daily-v1",
+              listings: listings.slice(0, 150),
+              weather: weatherSummary,
+              sourceMode: "direct-free-feeds",
+              updatedAt: Date.now()
+            };
+
+            await db.collection("daily_reports").doc(today).set(payload, { merge: true });
+            await db.collection("daily_reports").doc("latest").set(payload, { merge: true });
+
+            console.log(`Published ${payload.listings.length} free live listings for ${today}`);
           })();
           EOF
           node run.js
