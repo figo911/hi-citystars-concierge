@@ -109,7 +109,7 @@ jobs:
                   rules: "Check Tazkarti for stadium entry",
                   booking: "https://www.tazkarti.com/",
                   contact: "",
-                  source: `https://www.espn.com/soccer/`,
+                  source: "https://www.espn.com/soccer/",
                   status: "confirmed",
                   verified: today,
                   notesEn: `${lg.label} match today.`,
@@ -148,19 +148,39 @@ jobs:
               });
             });
 
-            // 4. Save to Firestore
+            // 4. Preserve existing non-ESPN/non-Cairo360 listings (upcoming or undated)
+            const latestRef = db.collection("daily_reports").doc("latest");
+            const prevSnap = await latestRef.get();
+            const prevListings = prevSnap.exists && Array.isArray(prevSnap.data()?.listings)
+              ? prevSnap.data().listings
+              : [];
+
+            const kept = prevListings.filter(item => {
+              const id = String(item?.id || "");
+              const isOldAutoFeed = id.startsWith("report:espn-") || id.startsWith("report:c360-");
+              const isExpired = item?.date && item.date < today;
+              return !isOldAutoFeed && !isExpired;
+            });
+
+            const mergedMap = new Map();
+            for (const item of [...kept, ...listings]) {
+              if (item?.id) mergedMap.set(item.id, item);
+            }
+            const mergedListings = Array.from(mergedMap.values()).slice(0, 150);
+
             const payload = {
               format: "cairo-giza-daily-v1",
-              listings: listings.slice(0, 150),
+              listings: mergedListings,
               weather: weatherSummary,
               sourceMode: "direct-free-feeds",
               updatedAt: Date.now()
             };
 
             await db.collection("daily_reports").doc(today).set(payload, { merge: true });
-            await db.collection("daily_reports").doc("latest").set(payload, { merge: true });
+            await latestRef.set(payload, { merge: true });
 
-            console.log(`Published ${payload.listings.length} free live listings for ${today}`);
+            console.log(`Published ${mergedListings.length} listings (${listings.length} fresh + ${kept.length} preserved) for ${today}`);
           })();
           EOF
           node run.js
+          
