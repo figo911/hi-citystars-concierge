@@ -68,3 +68,49 @@ jobs:
         with:
           name: HI-Citystars-Concierge-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+  sync-firestore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - run: npm install firebase-admin
+
+      - name: Sync daily-live.json to Firestore
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          cat << 'EOF' > sync.js
+          const admin = require("firebase-admin");
+          const fs = require("fs");
+
+          const sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+          admin.initializeApp({ credential: admin.credential.cert(sa) });
+          const db = admin.firestore();
+
+          (async () => {
+            const raw = JSON.parse(fs.readFileSync("www/data/daily-live.json", "utf8"));
+            const incoming = Array.isArray(raw) ? raw : (raw.listings || raw.events || []);
+
+            const ref = db.collection("daily_reports").doc("latest");
+            const snap = await ref.get();
+            const existing = snap.exists && Array.isArray(snap.data()?.listings) ? snap.data().listings : [];
+
+            const map = new Map();
+            for (const item of [...existing, ...incoming]) {
+              const key = item?.id || item?.url || item?.en || item?.ar;
+              if (key) map.set(key, item);
+            }
+
+            await ref.set({
+              listings: Array.from(map.values()).slice(0, 150),
+              updatedAt: Date.now()
+            }, { merge: true });
+
+            console.log(`Synced ${incoming.length} items from daily-live.json to Firestore`);
+          })();
+          EOF
+          node sync.js
