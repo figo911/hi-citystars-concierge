@@ -206,7 +206,7 @@
       { id: 'm_epl_eg_7', t: 'egyptian_pl', status: 'result', date: '2026-12-14', time: '17:00', home_ar: 'سموحة', home_en: 'Smouha', away_ar: 'الزمالك', away_en: 'Zamalek', score: '1 - 0', liveClock: 'FT', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports 1', commentator_ar: 'انتهت', commentator_en: 'Full Time' },
       { id: 'm_epl_eg_8', t: 'egyptian_pl', status: 'result', date: '2026-12-14', time: '20:00', home_ar: 'بيراميدز', home_en: 'Pyramids FC', away_ar: 'البنك الأهلي', away_en: 'National Bank', score: '2 - 0', liveClock: 'FT', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports 2', commentator_ar: 'انتهت', commentator_en: 'Full Time' },
       { id: 'm_epl_eg_9', t: 'egyptian_pl', status: 'result', date: '2026-12-14', time: '20:00', home_ar: 'الأهلي', home_en: 'Al Ahly', away_ar: 'بترول أسيوط', away_en: 'Asyut Petroleum', score: '4 - 1', liveClock: 'FT', round_ar: 'الجولة 11 · ستاد القاهرة الدولي', round_en: 'Round 11 · Cairo Int’l Stadium', channel: 'ON Sport', commentator_ar: 'انتهت', commentator_en: 'Full Time' },
-      { id: 'm_epl_eg_16', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-15', time: '17:00', home_ar: 'الجونة', home_en: 'El Gouna', away_ar: 'سماد أبوقير', away_en: 'Abou Qir Fertilizers', score: 'vs', round_ar: 'الجولة 11 · ستاد خالد بشارة', round_en: 'Round 11 · Khaled Beshara Stadium', channel: 'ON Time Sports 2', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
+      { id: 'm_epl_eg_16', t: 'egyptian_pl', status: 'result', date: '2026-12-15', time: '17:00', home_ar: 'الجونة', home_en: 'El Gouna', away_ar: 'سماد أبوقير', away_en: 'Abou Qir Fertilizers', score: '1 - 1', liveClock: 'FT', round_ar: 'الجولة 11 · ستاد خالد بشارة', round_en: 'Round 11 · Khaled Beshara Stadium', channel: 'ON Time Sports 2', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
       { id: 'm_epl_eg_17', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-15', time: '20:00', home_ar: 'القناة', home_en: 'El Qanah', away_ar: 'الاتحاد السكندري', away_en: 'Al Ittihad Alexandria', score: 'vs', round_ar: 'الجولة 11 · هيئة قناة السويس', round_en: 'Round 11 · Suez Canal Stadium', channel: 'ON Time Sports 2', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
       { id: 'm_epl_eg_18', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-15', time: '20:00', home_ar: 'وادي دجلة', home_en: 'Wadi Degla', away_ar: 'سيراميكا كليوباترا', away_en: 'Ceramica Cleopatra', score: 'vs', round_ar: 'الجولة 11 · ستاد السلام', round_en: 'Round 11 · Al Salam Stadium', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
       { id: 'm_epl_eg_10', t: 'egyptian_pl', status: 'upcoming', date: '2026-12-16', time: '20:00', home_ar: 'المصري', home_en: 'Al Masry', away_ar: 'غزل المحلة', away_en: 'Ghazl El Mahalla', score: 'vs', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports 1', commentator_ar: 'يُعلن لاحقاً', commentator_en: 'TBA' },
@@ -1122,9 +1122,10 @@
       }
 
       const activeMatches = MATCHES.filter(m => {
+        if (m.date && isPastCairoDay(m.date)) return false;
         const eff = getMatchEffectiveStatus(m);
         if (eff === 'result' || eff === 'live') return true;
-        return !isPastCairoDay(m.date) && !isExpired(m.date, m.time);
+        return !isExpired(m.date, m.time);
       });
 
       const teamMap = new Map();
@@ -2871,7 +2872,13 @@
         nationalbank: ['bankalahly', 'nbegypt', 'البنكالاهلي'],
         ceramicacleopatra: ['ceramica', 'سيراميكا'],
         ghazlelmahalla: ['mahalla', 'غزلالمحله'],
-        asyutpetroleum: ['petrolasyut', 'asyut', 'بترولاسيوط']
+        asyutpetroleum: ['petrolasyut', 'asyut', 'بترولاسيوط'],
+        elgouna: ['gouna', 'الجونه'],
+        abouqir: ['abouqirfertilizers', 'abuqir', 'سمادابوقير'],
+        elqanah: ['qanah', 'القناه'],
+        wadidegla: ['degla', 'واديدجله'],
+        alittihad: ['ittihad', 'ittihadalexandria', 'الاتحادالسكندري'],
+        alettifaq: ['ettifaq', 'الاتفاق']
       };
       for (const [k, list] of Object.entries(aliases)) {
         const group = [k, ...list];
@@ -3020,6 +3027,8 @@
         let changed = false;
         let goalAlertMsg = '';
         const matchedIds = new Set();
+        const todayMatches = MATCHES.filter(m => m.date === today || m.status === 'live');
+        if (!todayMatches.length) return;
 
         // Optional: trigger Cloudflare Worker API-Football -> Firestore sync if proxyUrl is configured
         if (API_FOOTBALL_CONFIG.proxyUrl) {
