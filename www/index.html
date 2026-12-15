@@ -1458,12 +1458,53 @@
       const txt = `${item.id || ''} ${item.region || ''} ${item.kind || ''} ${item.cuisine_en || ''} ${item.title_en || ''} ${item.name_en || ''} ${item.venue_en || ''}`.toLowerCase();
 
       if (category === 'landmarks') {
-        if (txt.includes('baron')) return { url: 'https://upload.wikimedia.org/wikipedia/commons/4/40/Baron_Empain.jpg', grad: 'from-amber-700 to-orange-900', icon: '🏰' };
-        if (txt.includes('saqqara') || txt.includes('dahshur') || txt.includes('memphis')) return { url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Saqqara%2C_Ancient_Egypt.jpg/1280px-Saqqara%2C_Ancient_Egypt.jpg', grad: 'from-amber-800 to-stone-900', icon: '🏜️' };
-        if (txt.includes('citadel') || txt.includes('sultan') || txt.includes('ibn tulun')) return { url: 'https://upload.wikimedia.org/wikipedia/commons/6/6f/Cairo_Citadel_DSCF3411.jpg', grad: 'from-emerald-800 to-slate-900', icon: '🕌' };
-        if (txt.includes('azhar') || txt.includes('hussein') || txt.includes('moez') || txt.includes('khan') || txt.includes('ghuri') || txt.includes('harawy') || txt.includes('bab ')) return { url: 'https://upload.wikimedia.org/wikipedia/commons/2/26/Al-Azhar_Mosque_01.jpg', grad: 'from-emerald-900 to-teal-950', icon: '🕌' };
-        if (txt.includes('church') || txt.includes('coptic') || txt.includes('babylon') || txt.includes('simon') || txt.includes('natrun')) return { url: 'https://upload.wikimedia.org/wikipedia/commons/3/3c/Hanging_Church%2C_Old_Cairo%2C_Egypt3.jpg', grad: 'from-sky-800 to-indigo-950', icon: '⛪' };
-        return { url: 'https://upload.wikimedia.org/wikipedia/commons/a/af/All_Gizah_Pyramids.jpg', grad: 'from-amber-700 to-emerald-950', icon: '🏛️' };
+        const LANDMARK_IMG = {
+          lm_1:  { url: 'https://static-2026.dezeen.com/uploads/2025/10/grand-egyptian-museum-heneghan-peng-architects-cultural-egypt-giza-architecture_dezeen_2364_hero.jpg', grad: 'from-amber-800 to-stone-950', icon: '🏛️' },
+          lm_2:  { url: 'https://upload.wikimedia.org/wikipedia/commons/a/af/All_Gizah_Pyramids.jpg', grad: 'from-amber-700 to-emerald-950', icon: '🔺' },
+          lm_3:  { url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Saqqara%2C_Ancient_Egypt.jpg/1280px-Saqqara%2C_Ancient_Egypt.jpg', grad: 'from-amber-800 to-stone-900', icon: '🏜️' },
+          lm_4:  { url: 'https://www.traveltoegypt.net/front/images/blog/The-red-pyramid-of-Dahshur.jpg', grad: 'from-orange-800 to-stone-950', icon: '🔺' },
+          lm_5:  { url: 'https://upload.wikimedia.org/wikipedia/commons/6/6c/Ramses_II_colossal_statue_in_Memphis_2010_3.jpg?utm_source=ar.wikipedia.org&utm_campaign=index&utm_content=original', grad: 'from-stone-700 to-amber-950', icon: '🗿' },
+          lm_6:  { url: 'https://egyptianmuseumcairo.eg/wp-content/uploads/2021/06/egyptian-museum-00988-1024x569.jpg', grad: 'from-rose-900 to-amber-950', icon: '🏛️' },
+          lm_7:  { url: 'https://nmec.gov.eg/wp-content/uploads/2023/01/musuem-Front-1024x682-1.webp', grad: 'from-slate-800 to-emerald-950', icon: '🏛️' },
+          lm_8:  { url: 'https://upload.wikimedia.org/wikipedia/commons/6/6f/Cairo_Citadel_DSCF3411.jpg', grad: 'from-emerald-800 to-slate-900', icon: '🕌' },
+          lm_9:  { url: 'https://upload.wikimedia.org/wikipedia/commons/d/da/GD-EG-Caire-Mus%C3%A9eIslam001.JPG?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original', grad: 'from-amber-900 to-slate-950', icon: '🏛️' },
+          lm_10: { url: 'https://upload.wikimedia.org/wikipedia/commons/9/9c/Kairo_-_Altkairo_05.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original', grad: 'from-sky-900 to-stone-950', icon: '🏛️' },
+          lm_11: { url: 'https://upload.wikimedia.org/wikipedia/commons/4/40/Baron_Empain.jpg', grad: 'from-amber-700 to-orange-900', icon: '🏰' },
+          lm_35: { url: 'https://upload.wikimedia.org/wikipedia/commons/8/83/Cairo_Tower_%2814795997855%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original', grad: 'from-sky-800 to-slate-950', icon: '🗼' },
+          lm_12: { url: 'https://www.egypttoursportal.com/images/2023/01/Mohamed-Ali-Manial-Palace-Egypt-Tours-Portal.jpg', grad: 'from-amber-800 to-rose-950', icon: '🏰' },
+          lm_13: { url: 'https://upload.wikimedia.org/wikipedia/commons/d/d3/Kairo_Gayer_Anderson_Museum_BW_3.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original', grad: 'from-stone-800 to-amber-950', icon: '🏛️' },
+          lm_14: { url: 'https://www.aucegypt.edu/sites/default/files/inline-images/Carriages%202.jpg', grad: 'from-amber-900 to-stone-950', icon: '🐎' },
+          lm_15: { url: 'https://upload.wikimedia.org/wikipedia/commons/8/84/Flickr_-_archer10_%28Dennis%29_-_Egypt-13A-061_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original', grad: 'from-emerald-900 to-slate-950', icon: '🕌' },
+          lm_16: { url: 'https://upload.wikimedia.org/wikipedia/commons/c/ce/Kairo_Ibn_Tulun_Moschee_BW_4.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original', grad: 'from-amber-900 to-stone-950', icon: '🕌' },
+          lm_17: { url: 'https://upload.wikimedia.org/wikipedia/commons/2/26/Al-Azhar_Mosque_01.jpg', grad: 'from-emerald-900 to-teal-950', icon: '🕌' },
+          lm_18: { url: 'https://upload.wikimedia.org/wikipedia/commons/2/2d/%D8%B3%D8%A7%D8%AD%D8%A9_%D9%88%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%AD%D8%B3%D9%8A%D9%86_%D8%A8%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original', grad: 'from-emerald-900 to-slate-950', icon: '🕌' },
+          lm_19: { url: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/%D8%AC%D8%A7%D9%85%D8%B9_%D8%B9%D9%85%D8%B1%D9%88_%D8%A8%D9%86_%D8%A7%D9%84%D8%B9%D8%A7%D8%B5.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original', grad: 'from-teal-900 to-slate-950', icon: '🕌' },
+          lm_20: { url: 'https://www.egypttoursportal.com/images/2025/07/Muizz-Street-Egypt-Tours-Portal.jpg', grad: 'from-amber-800 to-slate-950', icon: '🏮' },
+          lm_21: { url: 'https://upload.wikimedia.org/wikipedia/commons/7/74/%D8%AE%D8%A7%D9%86_%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D9%84%D9%8A_1.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original', grad: 'from-amber-700 to-rose-950', icon: '🏮' },
+          lm_22: { url: 'https://upload.wikimedia.org/wikipedia/commons/f/f9/Bab_Zuwayla_Cairo_12_0864.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original', grad: 'from-stone-800 to-amber-950', icon: '🏰' },
+          lm_23: { url: 'https://upload.wikimedia.org/wikipedia/commons/4/48/Fortress_of_Babylon%2C_built_by_Diocletian_300_CE%3B_Old_Cairo_%284%29_%2852086142797%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original', grad: 'from-amber-900 to-stone-950', icon: '🏛️' },
+          lm_24: { url: 'https://upload.wikimedia.org/wikipedia/commons/3/3c/Hanging_Church%2C_Old_Cairo%2C_Egypt3.jpg', grad: 'from-sky-800 to-indigo-950', icon: '⛪' },
+          lm_25: { url: 'https://www.egypttoursportal.com/images/2025/05/Abu-Serga-Church-Location-Egypt-Tours-Portal.jpg', grad: 'from-sky-900 to-stone-950', icon: '⛪' },
+          lm_26: { url: 'https://upload.wikimedia.org/wikipedia/commons/3/3c/Hanging_Church%2C_Old_Cairo%2C_Egypt3.jpg', grad: 'from-sky-800 to-indigo-950', icon: '⛪' },
+          lm_27: { url: 'https://upload.wikimedia.org/wikipedia/commons/a/ad/Cairo%2C_rotonda_di_san_giorgio%2C_01.JPG?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original', grad: 'from-amber-800 to-sky-950', icon: '⛪' },
+          lm_28: { url: 'https://www.egypttoursportal.com/images/2023/01/Cave-Church-of-Samaan-Al-Kharraz-Egypt-Tours-Portal.jpg', grad: 'from-stone-800 to-amber-950', icon: '⛪' },
+          lm_29: { url: 'https://upload.wikimedia.org/wikipedia/commons/0/0e/Cairo%2C_wikala_di_al-ghouri_02.jpg?utm_source=ar.wikipedia.org&utm_campaign=index&utm_content=original', grad: 'from-amber-800 to-rose-950', icon: '🏮' },
+          lm_30: { url: 'https://egymonuments.gov.eg/media/1524/dsc_0328.jpg', grad: 'from-amber-800 to-emerald-950', icon: '🏛️' },
+          lm_31: { url: 'https://www.inside-egypt.com/img/thumbs/w1200h800q85/news/a03ad8ce2a83e2d6f7e6.webp', grad: 'from-sky-800 to-amber-900', icon: '🏜️' },
+          lm_32: { url: 'https://upload.wikimedia.org/wikipedia/commons/0/09/Deir_as_Suriani.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original', grad: 'from-amber-800 to-stone-900', icon: '⛪' },
+          lm_33: { url: 'https://www.dynamics-travel.com/storage/34436/conversions/nep2ocpkp52uf5opaylb-webp.webp', grad: 'from-cyan-800 to-blue-950', icon: '🏖️' },
+          lm_34: { url: 'https://upload.wikimedia.org/wikipedia/commons/f/f1/%D9%82%D9%84%D8%B9%D8%A9_%D9%82%D8%A7%D9%8A%D8%AA%D8%A8%D8%A7%D9%8A_%D9%85%D9%86_%D8%A7%D9%84%D8%AC%D9%88.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original', grad: 'from-sky-800 to-indigo-950', icon: '🌊' }
+        };
+        if (item && item.id && LANDMARK_IMG[item.id]) return LANDMARK_IMG[item.id];
+        if (txt.includes('baron')) return LANDMARK_IMG.lm_11;
+        if (txt.includes('grand egyptian') || txt.includes('gem')) return LANDMARK_IMG.lm_1;
+        if (txt.includes('tower')) return LANDMARK_IMG.lm_35;
+        if (txt.includes('saqqara')) return LANDMARK_IMG.lm_3;
+        if (txt.includes('dahshur')) return LANDMARK_IMG.lm_4;
+        if (txt.includes('citadel')) return LANDMARK_IMG.lm_8;
+        if (txt.includes('azhar')) return LANDMARK_IMG.lm_17;
+        if (txt.includes('church') || txt.includes('coptic')) return LANDMARK_IMG.lm_24;
+        return LANDMARK_IMG.lm_2;
       }
       if (category === 'localfood') {
         const brandLogoIds = new Set(['lf_mc','lf_kfc','lf_ph','lf_bk','lf_hd','lf_dom','lf_pj','lf_bb','lf_cd','lf_cin','lf_kk']);
