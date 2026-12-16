@@ -2484,6 +2484,7 @@
         if (!item || !item.id) return;
         const cat = String(item.category || '').toLowerCase();
         if (item.date && item.date < todayStr) return;
+        if (String(item.status || '').toLowerCase() === 'review') return; // hidden until approved
 
         if (cat === 'concerts' || cat === 'nightlife' || cat === 'hotel') {
           if (!hasDuplicateItem(PARTIES_CONCERTS, item) && !hasDuplicateItem(THEATRES_SHOWS, item)) {
