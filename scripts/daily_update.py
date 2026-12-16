@@ -6,6 +6,7 @@ prunes past-day played matches, and writes www/data/daily-live.json.
 import json
 import os
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -60,6 +61,7 @@ def fetch_weather():
 
 
 ESPN_OK = 0
+ESPN_SUCCESS_TOURNAMENTS = set()
 TEAM_NAMES_AR = {
     "Al Ahly": "الأهلي",
     "Zamalek": "الزمالك",
@@ -160,19 +162,31 @@ def fetch_matches():
     global ESPN_OK
     matches = []
     # Rolling two-week window for upcoming fixtures of major clubs.
-    date_tokens = [(NOW_CAIRO + timedelta(days=d)).strftime("%Y%m%d") for d in range(0, 15)]
+    date_tokens = [(NOW_CAIRO + timedelta(days=d)).strftime("%Y%m%d") for d in range(0, 61)]
     seen = set()
 
     for espn_code, tour_id, default_channel in LEAGUES:
         events = []
-        # One request per day: ESPN answered 400 Bad Request to the date-range form
-        for day in date_tokens:
+        # ESPN date-range requests have returned HTTP 400, so fetch each day concurrently.
+        def load_day(day):
             url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/scoreboard?dates={day}"
-            try:
-                events.extend(fetch_json(url).get("events", []))
-                ESPN_OK += 1
-            except Exception as exc:
-                print(f"Skip {espn_code} {day}: {exc}")
+            return day, fetch_json(url).get("events", [])
+        with ThreadPoolExecutor(max_workers=12) as pool:
+            futures = {pool.submit(load_day, day): day for day in date_tokens}
+            successful_days = 0
+            for future in as_completed(futures):
+                day = futures[future]
+                try:
+                    _, day_events = future.result()
+                    events.extend(day_events)
+                    ESPN_OK += 1
+                    successful_days += 1
+                except Exception as exc:
+                    print(f"Skip {espn_code} {day}: {exc}")
+        if successful_days:
+            ESPN_SUCCESS_TOURNAMENTS.add(tour_id)
+        if successful_days < len(date_tokens):
+            print(f"WARNING: {tour_id}: {successful_days}/{len(date_tokens)} date requests succeeded")
 
         for ev in events:
             ev_id = f"live_{espn_code}_{ev.get('id')}"
@@ -270,7 +284,7 @@ def fetch_egyptian_league():
     """Egyptian Premier League from 365Scores (ESPN rejects egy.1)."""
     global EGYPT_OK
     matches = {}
-    for offset in range(0, 4):
+    for offset in range(0, 61):
         day = NOW_CAIRO + timedelta(days=offset)
         try:
             games = fetch_365_day(day, 1)
@@ -336,22 +350,33 @@ def main():
     matches = fetch_matches()
     egyptian = fetch_egyptian_league()
     print(f"Egyptian league: {len(egyptian)} matches (source answered: {EGYPT_OK})")
-    if not EGYPT_OK:  # keep what we already had rather than dropping the league
+    if not EGYPT_OK:  # keep existing Egyptian fixtures if the 365Scores source is unavailable
         egyptian = [m for m in payload.get("matches", [])
-                    if m.get("t") == "egyptian_pl" and m.get("date", "") >= TODAY_STR]
-    if matches or egyptian:
-        if not matches:
-            matches = [m for m in payload.get("matches", [])
-                       if m.get("t") != "egyptian_pl" and m.get("date", "") >= TODAY_STR]
-        unique = {}
-        for match in matches + egyptian:
-            key = (match.get("date", ""), match.get("t", ""), match.get("home_en", "").strip().casefold(), match.get("away_en", "").strip().casefold())
-            if key not in unique:
-                unique[key] = match
-            else:
-                unique[key].update({k: v for k, v in match.items() if v not in (None, "", [], "vs")})
-        matches = sorted(unique.values(), key=lambda m: (m["date"], m["time"]))
-        payload["matches"] = matches
+                    if m.get("t") == "egyptian_pl" and m.get("date", "") >= TODAY_STR] + egyptian
+    # Keep competitions without an active feed, and preserve old data for any feed that failed.
+    refreshed_tournaments = set(ESPN_SUCCESS_TOURNAMENTS)
+    if EGYPT_OK:
+        refreshed_tournaments.add("egyptian_pl")
+    preserved = [
+        m for m in payload.get("matches", [])
+        if m.get("date", "") >= TODAY_STR and m.get("t") not in refreshed_tournaments
+    ]
+    unique = {}
+    for match in preserved + matches + egyptian:
+        key = (match.get("date", ""), match.get("t", ""), match.get("home_en", "").strip().casefold(), match.get("away_en", "").strip().casefold())
+        if key not in unique:
+            unique[key] = match
+        else:
+            # Prefer non-empty new source fields, but never erase an existing score or goal list with blanks.
+            unique[key].update({k: v for k, v in match.items() if v not in (None, "", [], "vs")})
+    matches = sorted(unique.values(), key=lambda m: (m["date"], m["time"]))
+    payload["matches"] = matches
+    payload["fixtures_window_days"] = 60
+    payload["fixture_sources"] = {
+        "espn_tournaments_refreshed": sorted(ESPN_SUCCESS_TOURNAMENTS),
+        "egyptian_premier_league_refreshed": bool(EGYPT_OK),
+        "note": "Competitions without a confirmed automatic feed retain existing fixtures; verify their schedules manually."
+    }
     else:
         payload["matches"] = [m for m in payload.get("matches", []) if m.get("date", "") >= TODAY_STR]
     if os.environ.get("GITHUB_OUTPUT"):
