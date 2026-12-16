@@ -1,9 +1,7 @@
 name: Auto-Merge Concierge PR
 
 on:
-  workflow_run:
-    workflows: ["Daily Cairo Concierge Update"]
-    types: [completed]
+  # Manual only: Gemini's daily PRs wait for the owner to review and merge them.
   workflow_dispatch:
 
 permissions:
