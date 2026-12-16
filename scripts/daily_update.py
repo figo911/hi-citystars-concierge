@@ -4,6 +4,7 @@ Fetches live football fixtures (Africa/Cairo time) and Nasr City weather,
 prunes past-day played matches, and writes www/data/daily-live.json.
 """
 import json
+import os
 import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -29,7 +30,7 @@ LEAGUES = [
 
 
 def fetch_json(url: str, timeout: int = 12):
-    req = urllib.request.Request(url, headers={"User-Agent": "HI-Citystars-Concierge/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
@@ -55,22 +56,28 @@ def fetch_weather():
         return None
 
 
+ESPN_OK = 0
+
+
 def fetch_matches():
+    global ESPN_OK
     matches = []
     # Check today + next 3 days
     date_tokens = [(NOW_CAIRO + timedelta(days=d)).strftime("%Y%m%d") for d in range(0, 4)]
-    date_range = f"{date_tokens[0]}-{date_tokens[-1]}"
     seen = set()
 
     for espn_code, tour_id, default_channel in LEAGUES:
-        url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/scoreboard?dates={date_range}"
-        try:
-            data = fetch_json(url)
-        except Exception as exc:
-            print(f"Skip {espn_code}: {exc}")
-            continue
+        events = []
+        # One request per day: ESPN answered 400 Bad Request to the date-range form
+        for day in date_tokens:
+            url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/scoreboard?dates={day}"
+            try:
+                events.extend(fetch_json(url).get("events", []))
+                ESPN_OK += 1
+            except Exception as exc:
+                print(f"Skip {espn_code} {day}: {exc}")
 
-        for ev in data.get("events", []):
+        for ev in events:
             ev_id = f"live_{espn_code}_{ev.get('id')}"
             if ev_id in seen:
                 continue
@@ -158,6 +165,9 @@ def main():
         payload["matches"] = matches
     else:
         payload["matches"] = [m for m in payload.get("matches", []) if m.get("date", "") >= TODAY_STR]
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+            fh.write(f"espn_ok={'true' if ESPN_OK else 'false'}\n")
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Updated {out_path}: {len(payload.get('matches', []))} matches for {TODAY_STR}+")
 
