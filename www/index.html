@@ -805,10 +805,30 @@
 
     function t(key) { return I18N[state.lang][key]; }
 
+    // Cairo wall clock, DST-aware (UTC+2 in winter, UTC+3 in summer)
+    const cairoFmt = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Africa/Cairo', hourCycle: 'h23',
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit'
+    });
+
+    // A Date whose UTC fields read as the current time in Cairo
+    function cairoWallClock(ms) {
+      const p = {};
+      cairoFmt.formatToParts(new Date(ms)).forEach(x => p[x.type] = x.value);
+      return new Date(Date.UTC(+p.year, p.month - 1, +p.day, p.hour % 24, +p.minute, +p.second));
+    }
+
+    // Timestamp for a date + time written in Cairo local time
+    function cairoMs(dateStr, timeStr) {
+      const naive = new Date(dateStr + 'T' + (timeStr.length === 5 ? timeStr + ':00' : timeStr) + 'Z').getTime();
+      if (isNaN(naive)) return NaN;
+      const off = t => cairoWallClock(t).getTime() - t;
+      return naive - off(naive - off(naive));
+    }
+
     function getCairoTodayStr() {
-      // Current date in Cairo (UTC+2)
-      const cairoNow = new Date(Date.now() + 2 * 3600 * 1000);
-      return cairoNow.toISOString().slice(0, 10);
+      return cairoWallClock(Date.now()).toISOString().slice(0, 10);
     }
 
     function isPastCairoDay(dateStr) {
@@ -821,10 +841,10 @@
       if (isPastCairoDay(dateStr)) return true;
       if (!timeStr || timeStr === 'FT' || timeStr === 'TBD') {
         if (timeStr === 'FT') return false;
-        const endOfDay = new Date(dateStr + 'T23:59:59+02:00').getTime();
+        const endOfDay = cairoMs(dateStr, '23:59:59');
         return Date.now() > endOfDay;
       }
-      const startMs = new Date(dateStr + 'T' + timeStr + ':00+02:00').getTime();
+      const startMs = cairoMs(dateStr, timeStr);
       if (isNaN(startMs)) return false;
       return Date.now() > (startMs + 2.5 * 3600 * 1000);
     }
@@ -835,7 +855,7 @@
       if (m.status === 'live') return true;
       if (!m.date || !m.time || m.time === 'TBD' || m.time === 'FT') return false;
       if (m.date !== getCairoTodayStr()) return false;
-      const startMs = new Date(m.date + 'T' + m.time + ':00+02:00').getTime();
+      const startMs = cairoMs(m.date, m.time);
       if (isNaN(startMs)) return false;
       const now = Date.now();
       return now >= startMs && now <= (startMs + 120 * 60 * 1000);
@@ -868,7 +888,7 @@
       }
       if (rawClk && !/^\d+[':]?\d*$/.test(rawClk)) return rawClk;
       if (!m || !m.date || !m.time || m.time === 'TBD' || m.time === 'FT') return rawClk;
-      const startMs = new Date(m.date + 'T' + m.time + ':00+02:00').getTime();
+      const startMs = cairoMs(m.date, m.time);
       if (isNaN(startMs)) return rawClk;
       const diffSec = Math.max(0, Math.floor((Date.now() - startMs) / 1000));
       const mins = Math.floor(diffSec / 60);
@@ -887,7 +907,7 @@
     function getMatchLiveClock(m) {
       if (m && m.liveClock) return m.liveClock;
       if (!m || !m.date || !m.time) return '';
-      const startMs = new Date(m.date + 'T' + m.time + ':00+02:00').getTime();
+      const startMs = cairoMs(m.date, m.time);
       if (isNaN(startMs)) return '';
       const mins = Math.floor((Date.now() - startMs) / 60000);
       if (mins < 0) return '';
@@ -902,7 +922,7 @@
       if (m.status === 'result' || m.liveClock === 'FT' || m.liveClock === 'انتهت') return 'result';
       if (m.status === 'live') return 'live';
       if (m.date && m.time && m.time !== 'TBD' && m.time !== 'FT' && m.date === getCairoTodayStr()) {
-        const startMs = new Date(m.date + 'T' + m.time + ':00+02:00').getTime();
+        const startMs = cairoMs(m.date, m.time);
         if (!isNaN(startMs)) {
           const now = Date.now();
           if (now >= startMs && now <= (startMs + 120 * 60 * 1000)) return 'live';
@@ -1308,7 +1328,7 @@
                 <span>⚽ ${isAr ? 'جدول ونتائج كرة القدم — البطولات الـ 13' : 'Football Hub — All 16 Tournaments'}</span>
                 ${liveMatches.length ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-xs font-extrabold animate-pulse">🔴 ${liveMatches.length} ${isAr ? 'مباشر الآن' : 'LIVE'}</span>` : ''}
               </h2>
-              <p class="text-xs text-slate-500">${isAr ? 'توقيت القاهرة (UTC+2) · مزامنة مباشرة عبر Firebase وتحديث تلقائي كل 15 ثانية' : 'Cairo Time (UTC+2) · Firebase live sync & auto-refresh every 15s'}</p>
+              <p class="text-xs text-slate-500">${isAr ? 'توقيت القاهرة · مزامنة مباشرة عبر Firebase وتحديث تلقائي كل 15 ثانية' : 'Cairo Time · Firebase live sync & auto-refresh every 15s'}</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               ${statusHtml}
@@ -2920,7 +2940,7 @@
         const isDay = typeof cur.is_day === 'number' ? cur.is_day : 1;
         const wind = Math.round(cur.wind_speed_10m || 0);
         const rainDaily = (data.daily && Array.isArray(data.daily.precipitation_probability_max) ? data.daily.precipitation_probability_max[0] : 0) || 0;
-        const nowCairo = new Date(Date.now() + 2 * 3600 * 1000);
+        const nowCairo = cairoWallClock(Date.now());
         const hhmm = nowCairo.toISOString().slice(11, 16);
         const hourIdx = nowCairo.getUTCHours();
         const rainHourly = (data.hourly && Array.isArray(data.hourly.precipitation_probability) && typeof data.hourly.precipitation_probability[hourIdx] === 'number')

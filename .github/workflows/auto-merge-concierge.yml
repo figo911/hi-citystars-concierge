@@ -11,20 +11,42 @@ permissions:
   pull-requests: write
   actions: write
 
+concurrency:
+  group: concierge-auto-merge
+  cancel-in-progress: false
+
 jobs:
   auto-merge:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success') }}
     runs-on: ubuntu-latest
     steps:
-      - name: Merge open [concierge-ai] PR and redeploy
+      - name: Merge a verified bot PR and redeploy
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
         run: |
-          PR=$(gh pr list --repo "${{ github.repository }}" --state open --json number,title -q '[.[] | select(.title | startswith("[concierge-ai]"))][0].number')
-          if [ -n "$PR" ] && [ "$PR" != "null" ]; then
-            gh pr ready "$PR" --repo "${{ github.repository }}" || true
-            gh pr merge "$PR" --repo "${{ github.repository }}" --squash --delete-branch
-            gh workflow run "Deploy Website & Build Android APK" --repo "${{ github.repository }}"
-          else
-            echo "No open [concierge-ai] PR to merge."
-          fi
+          set -euo pipefail
+          FILE="www/data/daily-live.json"
+          PRS=$(gh api "repos/$REPO/pulls?state=open&base=main&per_page=100" | jq -r --arg repo "$REPO" '
+            .[] | select(.title | startswith("[concierge-ai]"))
+                | select(.user.login == "github-actions[bot]" and .user.type == "Bot")
+                | select(.head.repo.full_name == $repo)
+                | "\(.number) \(.head.sha)"')
+
+          while read -r PR SHA; do
+            [ -n "$PR" ] || continue
+            FILES=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | "\(.status) \(.filename)"')
+            if [ "$FILES" != "modified $FILE" ]; then
+              echo "::warning::PR #$PR changes more than $FILE - left for manual review"
+              continue
+            fi
+            if ! gh api -H "Accept: application/vnd.github.raw+json" "repos/$REPO/contents/$FILE?ref=$SHA" | jq -e 'type == "object"' > /dev/null; then
+              echo "::warning::PR #$PR has invalid JSON - left for manual review"
+              continue
+            fi
+            gh pr ready "$PR" --repo "$REPO" || true
+            gh pr merge "$PR" --repo "$REPO" --squash --delete-branch --match-head-commit "$SHA"
+            gh workflow run "Deploy Website & Build Android APK" --repo "$REPO" --ref main
+            exit 0
+          done <<< "$PRS"
+          echo "No eligible [concierge-ai] PR to merge."

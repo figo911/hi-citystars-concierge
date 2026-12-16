@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Daily automated updater for Holiday Inn Cairo Citystars Concierge Guide.
-Fetches live football fixtures (Cairo UTC+2) and Nasr City weather,
+Fetches live football fixtures (Africa/Cairo time) and Nasr City weather,
 prunes past-day played matches, and writes www/data/daily-live.json.
 """
 import json
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
-CAIRO_TZ = timezone(timedelta(hours=2))
+CAIRO_TZ = ZoneInfo("Africa/Cairo")
 NOW_CAIRO = datetime.now(CAIRO_TZ)
 TODAY_STR = NOW_CAIRO.strftime("%Y-%m-%d")
 
@@ -144,14 +145,21 @@ def main():
     out_path = Path("www/data/daily-live.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    payload = {
-        "updated_cairo": NOW_CAIRO.strftime("%Y-%m-%d %H:%M"),
-        "today_cairo": TODAY_STR,
-        "weather": fetch_weather(),
-        "matches": fetch_matches(),
-    }
+    # Start from the existing file so events, theatre, cinema etc. survive.
+    # A broken file raises here on purpose, rather than being overwritten.
+    payload = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {}
+    payload["updated_cairo"] = NOW_CAIRO.strftime("%Y-%m-%d %H:%M")
+    payload["today_cairo"] = TODAY_STR
+    weather = fetch_weather()
+    if weather:
+        payload["weather"] = weather
+    matches = fetch_matches()
+    if matches:
+        payload["matches"] = matches
+    else:
+        payload["matches"] = [m for m in payload.get("matches", []) if m.get("date", "") >= TODAY_STR]
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Updated {out_path}: {len(payload['matches'])} matches for {TODAY_STR}+")
+    print(f"Updated {out_path}: {len(payload.get('matches', []))} matches for {TODAY_STR}+")
 
 
 if __name__ == "__main__":
