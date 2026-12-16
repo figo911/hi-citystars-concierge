@@ -7,11 +7,24 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
       - run: |
-          python3 scripts/daily_update.py
-          echo B64START
-          gzip -9c www/data/daily-live.json | base64 -w 400
-          echo B64END
+          cat > t.js <<'JS'
+          const { chromium } = require('playwright-core');
+          (async () => {
+            const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+            const p = await (await b.newContext({ timezoneId: 'Africa/Cairo' })).newPage();
+            await p.goto('https://figo911.github.io/hi-citystars-concierge/', { waitUntil: 'domcontentloaded' });
+            await p.waitForTimeout(15000);
+            const r = await p.evaluate(async () => {
+              const badge = document.getElementById('weatherBadge').innerText.replace(/\s+/g, ' ');
+              const d = await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=30.0729&longitude=31.3455&current=temperature_2m,weather_code,wind_speed_10m,precipitation&hourly=precipitation_probability,precipitation&daily=precipitation_probability_max,precipitation_sum&timezone=Africa%2FCairo&forecast_days=2')).json();
+              return { badge, siteState: window._weatherState, now: d.current, daily: d.daily, hours: d.hourly.time.map((t, i) => t.slice(5) + ' ' + d.hourly.precipitation_probability[i] + '% ' + d.hourly.precipitation[i] + 'mm') };
+            });
+            console.log('RESULT', JSON.stringify(r, null, 1));
+            await b.close();
+          })();
+          JS
+          npm i playwright-core@1 >/dev/null 2>&1
+          node t.js
