@@ -1199,7 +1199,7 @@
       `).join('');
 
       const tourPills = [
-        `<button type="button" data-tour="all" class="tour-btn px-3 py-1.5 rounded-full text-xs font-bold transition ${state.footballTournament === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${isAr ? 'كل البطولات (16)' : 'All 16 Tournaments'}</button>`,
+        `<button type="button" data-tour="all" class="tour-btn px-3 py-1.5 rounded-full text-xs font-bold transition ${state.footballTournament === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${isAr ? 'كل البطولات (${TOURNAMENTS.length})' : 'All ${TOURNAMENTS.length} Tournaments'}</button>`,
         ...scopedTournaments.map(tr => {
           const cnt = activeMatches.filter(m => m.t === tr.id).length;
           return `<button type="button" data-tour="${tr.id}" class="tour-btn px-3 py-1.5 rounded-full text-xs font-bold transition ${state.footballTournament === tr.id ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${isAr ? tr.name_ar : tr.name_en} (${cnt})</button>`;
@@ -1256,11 +1256,11 @@
             <div class="flex items-center justify-between gap-2 py-1">
               <div class="flex-1 flex items-center gap-2 min-w-0">
                 ${renderTeamCrest(m.home_en, m.home_logo)}
-                <span class="font-extrabold text-xs sm:text-sm text-slate-900 leading-tight">${isAr ? m.home_ar : m.home_en}</span>
+                <span class="font-extrabold text-xs sm:text-sm text-slate-900 leading-tight">${isAr ? getArabicTeamName(m.home_en, m.home_ar) : m.home_en}</span>
               </div>
               <div class="px-2.5 py-1 rounded-xl font-extrabold text-xs sm:text-sm shrink-0 flex items-center gap-1 ${scoreCls}">${goalFlash ? '<span>⚽</span>' : ''}<span>${displayScore}</span></div>
               <div class="flex-1 flex items-center justify-end gap-2 min-w-0">
-                <span class="font-extrabold text-xs sm:text-sm text-slate-900 leading-tight text-end">${isAr ? m.away_ar : m.away_en}</span>
+                <span class="font-extrabold text-xs sm:text-sm text-slate-900 leading-tight text-end">${isAr ? getArabicTeamName(m.away_en, m.away_ar) : m.away_en}</span>
                 ${renderTeamCrest(m.away_en, m.away_logo)}
               </div>
             </div>
