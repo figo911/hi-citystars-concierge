@@ -31,6 +31,7 @@ jobs:
           python-version: '3.11'
 
       - name: Fetch Live Matches & Cairo Weather
+        id: fetch
         run: python3 scripts/daily_update.py
 
       - name: Commit Daily Data Update
@@ -53,3 +54,10 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # Runs last, so weather is still published, but the run turns red
+      - name: Check that ESPN answered
+        if: steps.fetch.outputs.espn_ok == 'false'
+        run: |
+          echo "::error::ESPN rejected every request, so matches were not updated"
+          exit 1
