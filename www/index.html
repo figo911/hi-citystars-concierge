@@ -2426,6 +2426,27 @@
       return String(v || '').trim().toLowerCase().replace(/[\s\-—–_·.,:()]+/g, ' ');
     }
 
+    // Text from outside sources (Firebase, Gemini, RSS, ESPN, pasted JSON) is inserted with innerHTML,
+    // so neutralise markup characters and allow only http(s) or relative links.
+    function safeData(v, key) {
+      if (Array.isArray(v)) return v.map(x => safeData(x, key));
+      if (v && typeof v === 'object') {
+        if (Object.getPrototypeOf(v) !== Object.prototype) return v;
+        const out = {};
+        Object.keys(v).forEach(k => { if (k !== '__proto__') out[k] = safeData(v[k], k); });
+        return out;
+      }
+      if (typeof v !== 'string') return v;
+      const isLink = /^\s*https?:\/\//i.test(v);
+      if (isLink || /^(url|href|link|booking|source|img|image|poster|src)$|_url$/i.test(key || '')) {
+        const u = v.trim();
+        if (!isLink && /^[^\/?#]*:/.test(u)) return '';
+        return u.replace(/["'<>`\\()\s]/g, c => '%' + c.charCodeAt(0).toString(16).padStart(2, '0')).replace(/&#/g, '&%23');
+      }
+      const map = { '<': '＜', '>': '＞', '"': '”', "'": '’', '`': '‘', '\\': '＼', '&': '＆' };
+      return v.replace(/[<>"'`\\&]/g, c => map[c]);
+    }
+
     function hasDuplicateItem(arr, item) {
       if (!Array.isArray(arr) || !item) return false;
       const id = String(item.id || '').trim();
@@ -2568,7 +2589,7 @@
       try {
         const raw = localStorage.getItem('hi_imported_daily_v1');
         if (!raw) return;
-        const parsed = JSON.parse(raw);
+        const parsed = safeData(JSON.parse(raw));
         if (parsed && Array.isArray(parsed.listings)) applyDailyReportListings(parsed.listings);
       } catch (e) {}
       const impBtn = document.getElementById('importDailyJsonBtn');
@@ -2581,7 +2602,7 @@
           );
           if (!txt) return;
           try {
-            const parsed = JSON.parse(txt.trim());
+            const parsed = safeData(JSON.parse(txt.trim()));
             const list = Array.isArray(parsed.listings) ? parsed.listings : (Array.isArray(parsed) ? parsed : []);
             if (!list.length) throw new Error('empty');
             localStorage.setItem('hi_imported_daily_v1', JSON.stringify({ format: 'cairo-giza-daily-v1', listings: list }));
@@ -2612,7 +2633,7 @@
           let updated = false;
           let pushGoalMsg = '';
           snap.docs.forEach(doc => {
-            const d = doc.data() || {};
+            const d = safeData(doc.data() || {});
             const target = MATCHES.find(x => x.id === doc.id);
             if (!target) return;
             const prev = window._prevMatchScores[target.id];
@@ -2661,7 +2682,7 @@
 
         db.collection('daily_reports').doc('latest').onSnapshot(doc => {
           if (!doc.exists) return;
-          const d = doc.data() || {};
+          const d = safeData(doc.data() || {});
           if (Array.isArray(d.listings) && d.listings.length) {
             if (typeof applyDailyReportListings === 'function') {
               applyDailyReportListings(d.listings);
@@ -2672,7 +2693,7 @@
 
         bindings.forEach(([col, apply]) => {
           db.collection(col).onSnapshot(snap => {
-            const rows = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            const rows = snap.docs.map(doc => ({ id: doc.id, ...safeData(doc.data()) }));
             apply(rows);
             render();
           }, err => {
@@ -2712,7 +2733,7 @@
       try {
         const res = await fetch('./data/daily-live.json', { cache: 'no-store' });
         if (!res.ok) return;
-        const data = await res.json();
+        const data = safeData(await res.json());
         const rawUpd = data.updated_at || data.updatedAt || data.date;
         if (rawUpd) {
           const d = new Date(rawUpd);
@@ -2897,7 +2918,7 @@
         const url = 'https://api.open-meteo.com/v1/forecast?latitude=30.0729&longitude=31.3455&current=temperature_2m,weather_code,wind_speed_10m,is_day,precipitation&hourly=precipitation_probability&daily=precipitation_probability_max&timezone=Africa%2FCairo&forecast_days=1';
         const res = await fetch(url, { cache: 'no-store' });
         if (!res.ok) return;
-        const data = await res.json();
+        const data = safeData(await res.json());
         const cur = data.current || {};
         if (typeof cur.temperature_2m !== 'number') return;
         const temp = Math.round(cur.temperature_2m);
@@ -3002,7 +3023,7 @@
       try {
         const raw = localStorage.getItem('hi_live_matches_v1');
         if (!raw) return;
-        const cache = JSON.parse(raw);
+        const cache = safeData(JSON.parse(raw));
         Object.entries(cache).forEach(([id, data]) => {
           const m = MATCHES.find(x => x.id === id);
           if (!m || !data) return;
@@ -3022,7 +3043,7 @@
     function saveLiveMatchToCache(m) {
       try {
         const raw = localStorage.getItem('hi_live_matches_v1');
-        const cache = raw ? JSON.parse(raw) : {};
+        const cache = raw ? safeData(JSON.parse(raw)) : {};
         cache[m.id] = {
           score: m.score,
           status: m.status,
@@ -3044,7 +3065,7 @@
       try {
         const r = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
         if (!r.ok) return null;
-        return await r.json();
+        return safeData(await r.json());
       } catch (e) {
         return null;
       } finally {
@@ -3153,7 +3174,7 @@
           `https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${todayCompact}`
         );
         const responses = await Promise.allSettled(
-          urls.map(u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.json() : null))
+          urls.map(u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.json().then(safeData) : null))
         );
 
         const espnEvents = [];
