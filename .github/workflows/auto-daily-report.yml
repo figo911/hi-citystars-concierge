@@ -6,6 +6,10 @@ on:
     - cron: '0 18 * * *'
   workflow_dispatch:
 
+concurrency:
+  group: concierge-firestore
+  cancel-in-progress: false
+
 jobs:
   generate-and-publish:
     runs-on: ubuntu-latest
@@ -27,7 +31,7 @@ jobs:
           admin.initializeApp({ credential: admin.credential.cert(sa) });
           const db = admin.firestore();
 
-          const today = new Date(Date.now() + 2 * 3600 * 1000).toISOString().slice(0, 10);
+          const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
           const compactDate = today.replace(/-/g, "");
 
           async function safeFetchText(url) {
@@ -94,7 +98,7 @@ jobs:
                 const home = comp?.competitors?.find(c => c.homeAway === "home")?.team?.displayName || "Home";
                 const away = comp?.competitors?.find(c => c.homeAway === "away")?.team?.displayName || "Away";
                 const dt = new Date(ev.date);
-                const cairoTime = new Date(dt.getTime() + 2 * 3600 * 1000).toISOString().slice(11, 16);
+                const cairoTime = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(dt);
                 listings.push({
                   id: `report:espn-${ev.id}`,
                   en: `${home} vs ${away} (${lg.label})`,
