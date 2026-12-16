@@ -199,7 +199,10 @@
       { id: 'uel', scope: 'european', name_ar: 'الدوري الأوروبي', name_en: 'UEFA Europa League', url: 'https://www.uefa.com/uefaeuropaleague/fixtures-results/' },
       { id: 'egypt_super_cup', scope: 'egyptian', name_ar: 'كأس السوبر المصري', name_en: 'Egyptian Super Cup', url: 'https://www.efa.com.eg/ar/' },
       { id: 'caf_super_cup', scope: 'african', name_ar: 'كأس السوبر الإفريقي', name_en: 'CAF Super Cup', url: 'https://www.cafonline.com/' },
-      { id: 'fifa_club_wc', scope: 'european', name_ar: 'كأس الإنتركونتيننتال ومونديال الأندية', name_en: 'FIFA Intercontinental & Club World Cup', url: 'https://www.fifa.com/fifaplus/en/tournaments' }
+      { id: 'ligue1', scope: 'european', name_ar: 'الدوري الفرنسي', name_en: 'French Ligue 1', url: 'https://www.ligue1.com/' },
+      { id: 'uecl', scope: 'european', name_ar: 'دوري المؤتمر الأوروبي', name_en: 'UEFA Conference League', url: 'https://www.uefa.com/uefaconferenceleague/' },
+      { id: 'fifa_intercontinental', scope: 'european', name_ar: 'كأس الإنتركونتيننتال', name_en: 'FIFA Intercontinental Cup', url: 'https://www.fifa.com/' },
+      { id: 'fifa_club_wc', scope: 'european', name_ar: 'كأس العالم للأندية', name_en: 'FIFA Club World Cup', url: 'https://www.fifa.com/tournaments/mens/club-world-cup' }
     ];
 
     let MATCHES = [
@@ -1129,7 +1132,7 @@
         state.footballTournament = 'all';
       }
 
-      const activeMatches = MATCHES.filter(m => {
+      const activeMatches = [...new Map(MATCHES.filter(Boolean).map(m => [normalizeMatchKey(m), m])).values()].filter(m => {
         if (m.date && isPastCairoDay(m.date)) return false;
         const eff = getMatchEffectiveStatus(m);
         if (eff === 'result' || eff === 'live') return true;
