@@ -11,29 +11,22 @@ jobs:
     steps:
       - run: |
           cat > t.py <<'PY'
-          import json, urllib.request, collections as C
+          import json, urllib.request
           def get(d, lang):
               u=f"https://webws.365scores.com/web/games/allscores/?appTypeId=5&langId={lang}&timezoneName=Africa/Cairo&userCountryId=131&sports=1&startDate={d}&endDate={d}"
               return json.load(urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=20))
-          seen={}
+          tr={}
           for d in ["16/12/2026","17/12/2026","18/12/2026","19/12/2026","20/12/2026"]:
-              r=get(d,1); g=r.get("games") or []
-              comps={c["id"]:c for c in r.get("competitions") or []}
-              countries={c["id"]:c["name"] for c in r.get("countries") or []}
-              n=C.Counter(x["competitionId"] for x in g)
-              for cid,k in n.items():
-                  c=comps.get(cid,{}); seen[cid]=(c.get("name"),countries.get(c.get("countryId")))
-              print(d,"games",len(g))
-              for x in g:
-                  if "Fayha" in x["homeCompetitor"]["name"]+x["awayCompetitor"]["name"]:
-                      print("FAYHA",json.dumps(x,ensure_ascii=False)[:900])
-                      a=get(d,27)
-                      for y in a["games"]:
-                          if y["id"]==x["id"]: print("AR",y["startTime"],y["homeCompetitor"]["name"],y["awayCompetitor"]["name"])
-          import re
-          pat=re.compile(r"premier league|laliga|la liga|serie a|bundesliga|super lig|süper|champions|europa|confed|saudi|roshn|pro league",re.I)
-          want={"England","Spain","Italy","Germany","Turkey","Türkiye","Saudi Arabia","Europe","Africa","International"}
-          for cid,(name,co) in seen.items():
-              if name and (pat.search(name)) and (co in want or co is None): print(cid,name,co)
+              r=get(d,1); ar={g["id"]:g for g in get(d,27)["games"]}
+              for c in r.get("competitions") or []:
+                  if "uper" in c["name"] or "Champions League" in c["name"] or "Europa" in c["name"]: tr[c["id"]]=(c["name"],c.get("countryId"))
+              for x in r["games"]:
+                  if x["competitionId"]==649:
+                      h,a=x["homeCompetitor"],x["awayCompetitor"]; z=ar.get(x["id"],x)
+                      print(x["startTime"],x["statusText"],h["id"],h.get("imageVersion"),h["name"],"|",a["name"],"||",z["homeCompetitor"]["name"],"|",z["awayCompetitor"]["name"])
+          print(tr)
+          u="https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v2/Competitors/96895"
+          r=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=20)
+          print("logo",r.status,r.headers.get("content-type"),len(r.read()))
           PY
           python3 t.py
