@@ -2754,8 +2754,10 @@
           MATCHES.forEach(m => byKey.set(`${m.date}_${m.home_en}_${m.away_en}`.toLowerCase(), m));
           data.matches.forEach(m => {
             const k = `${m.date}_${m.home_en}_${m.away_en}`.toLowerCase();
-            if (!byKey.has(k)) MATCHES.push(m);
-            else Object.assign(byKey.get(k), { score: m.score, status: m.status, time: m.time, ...(m.liveClock ? { liveClock: m.liveClock } : {}), ...(Array.isArray(m.goals) ? { goals: m.goals } : {}) });
+            // Sources spell Egyptian clubs differently ("El Mahalla" / "El-Mehalla"): same day, time and home team = same game
+            const same = byKey.get(k) || (m.t === 'egyptian_pl' && MATCHES.find(x => x.t === m.t && x.date === m.date && (x.time === m.time || m.time === 'FT') && teamNamesMatch(x.home_en, m.home_en)));
+            if (!same) MATCHES.push(m);
+            else Object.assign(same, { score: m.score, status: m.status, time: m.time, ...(m.liveClock ? { liveClock: m.liveClock } : {}), ...(Array.isArray(m.goals) ? { goals: m.goals } : {}) });
           });
         }
         const liveTheatres = Array.isArray(data.theatres) ? data.theatres : (Array.isArray(data.events) ? data.events : []);
@@ -3233,11 +3235,52 @@
       } catch (e) {}
     }
 
+    // Egyptian Premier League live scores: ESPN does not serve this league, 365Scores does.
+    async function fetchEgyptianLiveScores() {
+      try {
+        if (document.hidden) return;
+        const today = getCairoTodayStr();
+        const todays = MATCHES.filter(m => m.t === 'egyptian_pl' && m.date === today);
+        const hm = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()).split(':');
+        const nowMin = (+hm[0]) * 60 + (+hm[1]);
+        const inWindow = todays.some(m => {
+          if (m.status === 'live') return true;
+          const t = /^(\d{1,2}):(\d{2})$/.exec(m.time || '');
+          if (!t) return false;
+          const start = (+t[1]) * 60 + (+t[2]);
+          return nowMin >= start - 10 && nowMin <= start + 240;
+        });
+        if (!inWindow) return; // no requests when no Egyptian game is on
+        const d = today.split('-').reverse().join('/');
+        const url = 'https://webws.365scores.com/web/games/allscores/?appTypeId=5&langId=1&timezoneName=Africa/Cairo&userCountryId=131&sports=1&startDate=' + d + '&endDate=' + d;
+        const data = safeData(await fetchWithTimeout(url, 8000));
+        if (!data || !Array.isArray(data.games)) return;
+        let changed = false, goalMsg = '';
+        data.games.forEach(g => {
+          if (g.competitionId !== 552 || (g.statusGroup !== 3 && g.statusGroup !== 4)) return;
+          const h = g.homeCompetitor || {}, a = g.awayCompetitor || {};
+          const m = todays.find(x => x.id === 'live_365_' + g.id)
+            || todays.find(x => teamNamesMatch(x.home_en, h.name)); // a club plays once a day; away spellings vary
+          if (!m || !(h.score >= 0) || !(a.score >= 0)) return;
+          const ended = g.statusGroup === 4;
+          const clock = /half\s*time/i.test(g.statusText || '') ? 'HT' : (g.gameTimeDisplay || '');
+          const res = applyLiveMatchUpdate(m, parseInt(h.score, 10), parseInt(a.score, 10), ended ? 'post' : 'in', clock, null);
+          if (res.changed) changed = true;
+          if (res.goalAlertMsg) goalMsg = res.goalAlertMsg;
+        });
+        if (changed) render();
+        if (goalMsg) showToast(goalMsg);
+      } catch (e) {}
+    }
+
     loadLiveMatchesCache();
     initFirebaseSync();
     loadDailyLiveJson();
     fetchLiveWeather(false);
     fetchLiveFootballScores(false);
+    setTimeout(fetchEgyptianLiveScores, 2500);
+    setInterval(fetchEgyptianLiveScores, 30 * 1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) fetchEgyptianLiveScores(); });
     setInterval(() => fetchLiveWeather(false), 5 * 60 * 1000);
     setInterval(() => {
       const hasLive = MATCHES.some(m => isMatchLive(m));
