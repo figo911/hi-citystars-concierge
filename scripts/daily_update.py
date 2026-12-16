@@ -183,7 +183,7 @@ def fetch_matches():
                     successful_days += 1
                 except Exception as exc:
                     print(f"Skip {espn_code} {day}: {exc}")
-        if successful_days:
+        if successful_days == len(date_tokens):
             ESPN_SUCCESS_TOURNAMENTS.add(tour_id)
         if successful_days < len(date_tokens):
             print(f"WARNING: {tour_id}: {successful_days}/{len(date_tokens)} date requests succeeded")
