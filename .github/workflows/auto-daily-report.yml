@@ -158,6 +158,14 @@ jobs:
               ? prevSnap.data().listings
               : [];
 
+            // Keep the owner's approvals: a Cairo360 item whose status was changed from "review" stays approved
+            const approved = new Map(prevListings
+              .filter(item => String(item?.id || "").startsWith("report:c360-") && item.status !== "review" && item.source)
+              .map(item => [item.source, item.status]));
+            for (const item of listings) {
+              if (item.id.startsWith("report:c360-") && approved.has(item.source)) item.status = approved.get(item.source);
+            }
+
             const kept = prevListings.filter(item => {
               const id = String(item?.id || "");
               const isOldAutoFeed = id.startsWith("report:espn-") || id.startsWith("report:c360-");
