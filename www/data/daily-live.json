@@ -1,9 +1,118 @@
 {
-  "updated_cairo": "2026-12-16 08:56",
+  "updated_cairo": "2026-12-16 12:00",
   "today_cairo": "2026-12-16",
   "weather": {
     "ar": "مدينة نصر: 13°م · فرصة أمطار 38%",
     "en": "Nasr City: 13°C · 38% rain chance"
   },
-  "matches": []
+  "matches": [
+    {
+      "id": "live_egyptian_pl_1",
+      "t": "egyptian_pl",
+      "status": "upcoming",
+      "date": "2026-12-16",
+      "time": "20:00",
+      "home_ar": "الأهلي",
+      "home_en": "Al Ahly",
+      "away_ar": "الزمالك",
+      "away_en": "Zamalek",
+      "score": "vs",
+      "round_ar": "16 ديسمبر",
+      "round_en": "Dec 16",
+      "channel": "ON Time Sports 1",
+      "commentator_ar": "حسب القناة الناقلة",
+      "commentator_en": "Per Broadcaster"
+    }
+  ],
+  "theatres": [
+    {
+      "id": "th_1",
+      "kind": "state",
+      "title_ar": "مسرح البالون — غرام في الكرنك وفرقة رضا",
+      "title_en": "Balloon Theater — Gharam Fel Karnak & Reda Troupe",
+      "eventDate": "2026-12-31",
+      "eventTime": "20:00",
+      "price": "50–150 EGP",
+      "url": "https://www.moc.gov.eg/",
+      "img": {
+        "url": "https://img.youm7.com/xlarge/202612031120172017_14631.jpg",
+        "grad": "from-rose-800 to-slate-900",
+        "icon": "🎭"
+      }
+    },
+    {
+      "id": "nye_saad_1",
+      "kind": "nye",
+      "title_ar": "حفل أحمد سعد وبوسي وليجي سي — ليلة رأس السنة (التجمع)",
+      "title_en": "Ahmed Saad, Boussy & Lege-Cy NYE Concert — New Cairo",
+      "eventDate": "2026-12-31",
+      "eventTime": "20:00",
+      "price": "Cairo Spots / TKT House",
+      "url": "https://cairospots.com/",
+      "img": {
+        "url": "https://d3vzzcunewy153.cloudfront.net/img/17f95c00-4ab0-492d-94a6-3a647e5ea2fe/c3ae9e62b505a0615f99ada8877bf5cb.jpg",
+        "grad": "from-purple-900 to-slate-900",
+        "icon": "🎤"
+      }
+    },
+    {
+      "id": "nye_sher_1",
+      "kind": "nye",
+      "title_ar": "حفلة وجالا رأس السنة 2027 — فندق شيراتون القاهرة (الدقي)",
+      "title_en": "New Year's Eve Gala & Club Lounge — Sheraton Cairo",
+      "eventDate": "2026-12-31",
+      "eventTime": "20:00",
+      "price": "Hotel Package",
+      "url": "https://www.marriott.com/en-gb/offers/experiences-new-year-s-eve-package-off-262505/caisi-sheraton-cairo-hotel-and-casino",
+      "img": {
+        "url": "https://cairoopera.org/media/gpdf3tr2/232356d4b320-0bba-4f10-82d0-cef1e41ea390.jpg",
+        "grad": "from-amber-800 to-slate-900",
+        "icon": "🥂"
+      }
+    },
+    {
+      "id": "th_16",
+      "kind": "culture",
+      "title_ar": "مسرحية جت سليمة — مسرح الفلكي",
+      "title_en": "Gat Saleema (Comedy Play) — Falaki Theater",
+      "eventDate": "2026-12-23",
+      "eventTime": "20:00",
+      "price": "300 EGP",
+      "url": "https://oazis.app/en/whats-on/cairo/this-weekend",
+      "img": {
+        "url": "https://data.kairooo.com/event-pictures/gat-saleema-2026-12-23-v2-sm.webp?v=1796734944155",
+        "grad": "from-rose-800 to-slate-900",
+        "icon": "🎭"
+      }
+    },
+    {
+      "id": "th_19",
+      "kind": "culture",
+      "title_ar": "مسرحية فين قلبي (محمد فوزي) — مسرح موفنبيك 6 أكتوبر",
+      "title_en": "Mohamed Fawzi's Play (Fein Alby) — The Theater Movenpick",
+      "eventDate": "2026-12-17",
+      "eventTime": "21:00",
+      "price": "500–1500 EGP",
+      "url": "https://www.kairooo.com/event/mohamed-fawzis-play-2026-12-18",
+      "img": {
+        "url": "https://data.kairooo.com/event-pictures/mohamed-fawzis-play-2026-12-17-v2.webp?v=1795784523566",
+        "grad": "from-teal-800 to-slate-900",
+        "icon": "🎭"
+      }
+    }
+  ],
+  "cinema": [
+    {
+      "id": "mov_cs_1",
+      "cinema": "citystars",
+      "title_ar": "كثيب (Dune)",
+      "title_en": "Dune",
+      "lang": "English · 12+",
+      "duration": "10:15 ص (180 ج) · 4:15 م و10:15 م (200 ج)",
+      "rating": "7.8",
+      "venue_ar": "سينما سيتي ستارز (الدور 5)",
+      "venue_en": "City Stars Cinema (5th Floor)",
+      "url": "https://elcinema.com/en/theater/3101050/"
+    }
+  ]
 }
