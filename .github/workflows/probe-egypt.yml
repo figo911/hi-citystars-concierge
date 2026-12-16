@@ -7,32 +7,33 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 5
     steps:
       - run: |
-          cat > t.js <<'JS'
-          const { chromium } = require('playwright-core');
-          (async () => {
-            const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
-            const c = await b.newContext({ timezoneId: 'Africa/Cairo', viewport: {width:390,height:844} });
-            const p = await c.newPage();
-            p.on('response', r => { if (r.url().includes('365scores')) console.log('REQ', new Date().toISOString(), r.status(), r.url().slice(0,200)); });
-            await p.goto('https://figo911.github.io/hi-citystars-concierge/', { waitUntil: 'domcontentloaded' });
-            for (let i = 0; i < 4; i++) {
-              await p.waitForTimeout(i ? 45000 : 15000);
-              const r = await p.evaluate(async () => {
-                const site = MATCHES.filter(m => m.t === 'egyptian_pl' && m.date === '2026-12-16');
-                let src;
-                try {
-                  const d = await (await fetch('https://webws.365scores.com/web/games/allscores/?appTypeId=5&langId=1&timezoneName=Africa/Cairo&userCountryId=131&sports=1&startDate=16/12/2026&endDate=16/12/2026', {cache:'no-store'})).json();
-                  src = (d.games||[]).filter(g => g.competitionId === 552).map(g => [g.id, g.statusGroup, g.statusText, g.gameTimeDisplay, g.homeCompetitor.name, g.homeCompetitor.score, g.awayCompetitor.score, g.awayCompetitor.name]);
-                } catch (e) { src = String(e); }
-                return { site, src };
-              });
-              console.log('CHECK', i, new Date().toISOString(), JSON.stringify(r, null, 1));
-            }
-            await b.close();
-          })();
-          JS
-          npm i playwright-core@1 >/dev/null 2>&1
-          node t.js
+          cat > t.py <<'PY'
+          import json, urllib.request, collections as C
+          def get(d, lang):
+              u=f"https://webws.365scores.com/web/games/allscores/?appTypeId=5&langId={lang}&timezoneName=Africa/Cairo&userCountryId=131&sports=1&startDate={d}&endDate={d}"
+              return json.load(urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=20))
+          seen={}
+          for d in ["16/12/2026","17/12/2026","18/12/2026","19/12/2026","20/12/2026"]:
+              r=get(d,1); g=r.get("games") or []
+              comps={c["id"]:c for c in r.get("competitions") or []}
+              countries={c["id"]:c["name"] for c in r.get("countries") or []}
+              n=C.Counter(x["competitionId"] for x in g)
+              for cid,k in n.items():
+                  c=comps.get(cid,{}); seen[cid]=(c.get("name"),countries.get(c.get("countryId")))
+              print(d,"games",len(g))
+              for x in g:
+                  if "Fayha" in x["homeCompetitor"]["name"]+x["awayCompetitor"]["name"]:
+                      print("FAYHA",json.dumps(x,ensure_ascii=False)[:900])
+                      a=get(d,27)
+                      for y in a["games"]:
+                          if y["id"]==x["id"]: print("AR",y["startTime"],y["homeCompetitor"]["name"],y["awayCompetitor"]["name"])
+          import re
+          pat=re.compile(r"premier league|laliga|la liga|serie a|bundesliga|super lig|süper|champions|europa|confed|saudi|roshn|pro league",re.I)
+          want={"England","Spain","Italy","Germany","Turkey","Türkiye","Saudi Arabia","Europe","Africa","International"}
+          for cid,(name,co) in seen.items():
+              if name and (pat.search(name)) and (co in want or co is None): print(cid,name,co)
+          PY
+          python3 t.py
