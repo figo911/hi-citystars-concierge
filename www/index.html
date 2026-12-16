@@ -202,8 +202,18 @@
       { id: 'ligue1', scope: 'european', name_ar: 'الدوري الفرنسي', name_en: 'French Ligue 1', url: 'https://www.ligue1.com/' },
       { id: 'uecl', scope: 'european', name_ar: 'دوري المؤتمر الأوروبي', name_en: 'UEFA Conference League', url: 'https://www.uefa.com/uefaconferenceleague/' },
       { id: 'fifa_intercontinental', scope: 'european', name_ar: 'كأس الإنتركونتيننتال', name_en: 'FIFA Intercontinental Cup', url: 'https://www.fifa.com/' },
+      { id: 'egypt_nt', scope: 'egyptian', name_ar: 'منتخب مصر', name_en: 'Egypt national team', url: 'https://www.efa.com.eg/ar/' },
+      { id: 'other_cups', scope: 'european', name_ar: 'كؤوس وبطولات أخرى', name_en: 'Cups & other competitions', url: 'https://www.365scores.com/' },
       { id: 'fifa_club_wc', scope: 'european', name_ar: 'كأس العالم للأندية', name_en: 'FIFA Club World Cup', url: 'https://www.fifa.com/tournaments/mens/club-world-cup' }
     ];
+
+    // The only teams in the football filter. Their matches come from scripts/daily_update.py (TEAMS_365).
+    const TEAMS = [
+      ['Al Ahly', 'الأهلي'], ['Zamalek', 'الزمالك'], ['Pyramids FC', 'بيراميدز'], ['Egypt', 'منتخب مصر'],
+      ['Real Madrid', 'ريال مدريد'], ['Barcelona', 'برشلونة'], ['Paris Saint-Germain', 'باريس سان جيرمان'],
+      ['Manchester City', 'مانشستر سيتي'], ['Chelsea', 'تشيلسي'], ['Arsenal', 'أرسنال']
+    ];
+    let TEAM_MODE = false;
 
     let MATCHES = [
       { id: 'm_epl_eg_7', t: 'egyptian_pl', status: 'result', date: '2026-12-14', time: '17:00', home_ar: 'سموحة', home_en: 'Smouha', away_ar: 'الزمالك', away_en: 'Zamalek', score: '1 - 0', liveClock: 'FT', round_ar: 'الجولة 11', round_en: 'Round 11', channel: 'ON Time Sports 1', commentator_ar: 'انتهت', commentator_en: 'Full Time' },
@@ -1168,10 +1178,11 @@
         addTeam(m.home_en, m.home_ar);
         addTeam(m.away_en, m.away_ar);
       });
+      if (TEAM_MODE) TEAMS.forEach(([en, ar]) => { if (!teamMap.has(en)) teamMap.set(en, { en, ar, count: 0 }); });
       if (state.footballTeam !== 'all' && !teamMap.has(state.footballTeam)) {
         state.footballTeam = 'all';
       }
-      const allTeams = [...teamMap.values()].sort((a, b) =>
+      const allTeams = TEAM_MODE ? TEAMS.map(([en]) => teamMap.get(en)) : [...teamMap.values()].sort((a, b) =>
         (isAr ? a.ar : a.en).localeCompare((isAr ? b.ar : b.en), isAr ? 'ar' : 'en')
       );
       const formatTeamLabel = (tm) => {
@@ -1179,7 +1190,7 @@
         if (tm.en === 'Al-Ahli') return isAr ? 'الأهلي السعودي' : 'Al-Ahli (Saudi)';
         return isAr ? getArabicTeamName(tm.en, tm.ar) : tm.en;
       };
-      const featuredKeys = ['Al Ahly', 'Zamalek', 'Pyramids FC', 'Al-Hilal', 'Al-Nassr', 'Al-Ittihad', 'Al-Ahli', 'Liverpool', 'Real Madrid', 'Barcelona'];
+      const featuredKeys = TEAMS.map(x => x[0]);
       const featuredTeams = featuredKeys.map(k => teamMap.get(k)).filter(Boolean);
 
       const liveMatches = activeMatches.filter(m => getMatchEffectiveStatus(m) === 'live');
@@ -1217,8 +1228,8 @@
       `).join('');
 
       const tourPills = [
-        `<button type="button" data-tour="all" class="tour-btn px-3 py-1.5 rounded-full text-xs font-bold transition ${state.footballTournament === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${isAr ? `كل البطولات (${TOURNAMENTS.length})` : `All ${TOURNAMENTS.length} Tournaments`}</button>`,
-        ...scopedTournaments.map(tr => {
+        `<button type="button" data-tour="all" class="tour-btn px-3 py-1.5 rounded-full text-xs font-bold transition ${state.footballTournament === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${isAr ? 'كل البطولات' : 'All Tournaments'}</button>`,
+        ...scopedTournaments.filter(tr => !TEAM_MODE || activeMatches.some(m => m.t === tr.id)).map(tr => {
           const cnt = activeMatches.filter(m => m.t === tr.id).length;
           return `<button type="button" data-tour="${tr.id}" class="tour-btn px-3 py-1.5 rounded-full text-xs font-bold transition ${state.footballTournament === tr.id ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${isAr ? tr.name_ar : tr.name_en} (${cnt})</button>`;
         })
@@ -1266,7 +1277,7 @@
                   <img src="${m.league_logo || lm.logo}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'" class="w-full h-full object-contain">
                   <span style="display:none" class="text-sm">${lm.icon}</span>
                 </div>
-                <span class="font-extrabold text-xs truncate">${isAr ? tour.name_ar : tour.name_en}</span>
+                <span class="font-extrabold text-xs truncate">${(m.t === 'other_cups' && (isAr ? m.comp_ar : m.comp_en)) || (isAr ? tour.name_ar : tour.name_en)}</span>
               </div>
               <span class="font-bold text-[11px] px-2 py-0.5 rounded-md shrink-0 ${badgeCls}">${badgeTxt}</span>
             </div>
@@ -2694,7 +2705,7 @@
             if (!rows.length) return;
             rows.forEach(r => {
               const existing = MATCHES.find(x => x.id === r.id) || MATCHES.find(x => normalizeMatchKey(x) === normalizeMatchKey(r));
-              if (!existing) MATCHES.push(r);
+              if (!existing) { if (!TEAM_MODE) MATCHES.push(r); }
               else {
                 const keepLive = (existing.status === 'live' || existing.status === 'result') && existing.score && existing.score !== 'vs' && (!r.score || r.score === 'vs');
                 Object.assign(existing, r, keepLive ? { score: existing.score, status: existing.status, liveClock: existing.liveClock, goals: existing.goals } : {});
@@ -2778,7 +2789,12 @@
           I18N.ar.weatherBadge = data.weather.ar || I18N.ar.weatherBadge;
           I18N.en.weatherBadge = data.weather.en || I18N.en.weatherBadge;
         }
-        if (Array.isArray(data.matches) && data.matches.length) {
+        if (data.team_fixtures && Array.isArray(data.matches)) {
+          // Complete schedule of the chosen teams: it replaces the built-in list
+          TEAM_MODE = true;
+          MATCHES = data.matches;
+          render();
+        } else if (Array.isArray(data.matches) && data.matches.length) {
           data.matches.forEach(m => {
             const same = MATCHES.find(x => x.id === m.id) || MATCHES.find(x => sameFixture(x, m));
             if (!same) { MATCHES.push(m); return; }
