@@ -7,6 +7,7 @@ import json
 import os
 import re
 import unicodedata
+import time
 import urllib.request
 from difflib import SequenceMatcher
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -415,6 +416,101 @@ def enrich_from_365(matches):
     print(f"365Scores names/logos: matched {matched} of {len(matches)} matches")
 
 
+# The only teams shown on the site: every match they play, in any competition.
+# 365Scores team id -> (English name, Arabic name). To add a team, add one line here and in TEAMS in www/index.html.
+TEAMS_365 = {
+    8200: ("Al Ahly", "الأهلي"),
+    8201: ("Zamalek", "الزمالك"),
+    22143: ("Pyramids FC", "بيراميدز"),
+    5100: ("Egypt", "منتخب مصر"),
+    131: ("Real Madrid", "ريال مدريد"),
+    132: ("Barcelona", "برشلونة"),
+    480: ("Paris Saint-Germain", "باريس سان جيرمان"),
+    110: ("Manchester City", "مانشستر سيتي"),
+    106: ("Chelsea", "تشيلسي"),
+    104: ("Arsenal", "أرسنال"),
+}
+COMP_365 = {
+    552: ("egyptian_pl", "ON Sport"),
+    553: ("egypt_cup", "ON Sport"),
+    7808: ("capital_cup", "ON Sport"),
+    624: ("caf_cl", "beIN SPORTS"),
+    627: ("caf_cc", "beIN SPORTS"),
+    7: ("epl", "beIN SPORTS"),
+    11: ("laliga", "beIN SPORTS"),
+    35: ("ligue1", "beIN SPORTS"),
+    572: ("ucl", "beIN SPORTS"),
+    573: ("uel", "beIN SPORTS"),
+}
+
+
+def _team_games(team_id, kind, lang):
+    url = (f"https://webws.365scores.com/web/games/{kind}/?competitors={team_id}"
+           f"&appTypeId=5&langId={lang}&timezoneName=Africa/Cairo&userCountryId=131")
+    for attempt in (1, 2, 3):
+        try:
+            return fetch_json(url, timeout=20).get("games") or []
+        except Exception:
+            if attempt == 3:
+                raise
+            time.sleep(3 * attempt)
+
+
+def fetch_team_matches():
+    """All matches of the chosen teams, any competition. None if any request fails."""
+    out = {}
+    for team_id in TEAMS_365:
+        for kind in ("results", "fixtures"):  # results: today's finished games
+            try:
+                games = _team_games(team_id, kind, 1)
+                arabic = {g["id"]: g for g in _team_games(team_id, kind, 27)}
+            except Exception as exc:
+                print(f"365Scores {kind} failed for {TEAMS_365[team_id][0]}: {exc}")
+                return None
+            for g in games:
+                dt = datetime.fromisoformat(g["startTime"]).astimezone(CAIRO_TZ)
+                date = dt.strftime("%Y-%m-%d")
+                if date < TODAY_STR:
+                    continue
+                home, away = g["homeCompetitor"], g["awayCompetitor"]
+                if team_id not in (home.get("id"), away.get("id")):
+                    continue
+                ar = arabic.get(g["id"], g)
+                group = g.get("statusGroup")
+                hs, as_ = int(home.get("score", -1)), int(away.get("score", -1))
+                status, time_str, score = "upcoming", dt.strftime("%H:%M"), "vs"
+                if group == 4 and hs >= 0 and as_ >= 0:
+                    status, time_str, score = "result", "FT", f"{hs} - {as_}"
+                elif group == 3 and hs >= 0 and as_ >= 0:
+                    score = f"{hs} - {as_} (LIVE)"
+                elif group != 2:
+                    continue  # postponed, cancelled or unknown
+                tour, channel = COMP_365.get(g.get("competitionId"), ("other_cups", "—"))
+                if 5100 in (home.get("id"), away.get("id")):
+                    tour = "egypt_nt"
+                m = {
+                    "id": f"live_365_{g['id']}", "sid": f"live_365_{g['id']}",
+                    "t": tour, "status": status, "date": date, "time": time_str, "score": score,
+                    "comp_en": (g.get("competitionDisplayName") or "").strip(),
+                    "comp_ar": (ar.get("competitionDisplayName") or g.get("competitionDisplayName") or "").strip(),
+                    "round_en": "", "round_ar": "", "channel": channel,
+                    "commentator_ar": "حسب القناة الناقلة", "commentator_en": "Per Broadcaster",
+                }
+                for side, team in (("home", home), ("away", away)):
+                    known = TEAMS_365.get(team.get("id"))
+                    m[f"{side}_en"] = known[0] if known else team["name"]
+                    m[f"{side}_ar"] = known[1] if known else (ar[f"{side}Competitor"].get("name") or team["name"])
+                    m[f"{side}_logo"] = _logo_365(team)
+                out[g["id"]] = m
+    return sorted(out.values(), key=lambda m: (m["date"], m["time"]))
+
+
+def write_outputs(ok):
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+            fh.write(f"espn_ok=true\negypt_ok={'true' if ok else 'false'}\n")
+
+
 def main():
     out_path = Path("www/data/daily-live.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -427,6 +523,19 @@ def main():
     weather = fetch_weather()
     if weather:
         payload["weather"] = weather
+    team_matches = fetch_team_matches()
+    if team_matches or payload.get("team_fixtures"):
+        if team_matches:
+            payload["matches"] = team_matches
+            payload["team_fixtures"] = True
+            for old in ("fixtures_window_days", "fixture_sources"):
+                payload.pop(old, None)
+        else:  # keep the last good list rather than bringing back every league
+            payload["matches"] = [m for m in payload.get("matches", []) if m.get("date", "") >= TODAY_STR]
+        write_outputs(bool(team_matches))
+        out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"Updated {out_path}: {len(payload['matches'])} matches for {TODAY_STR}+ (source ok: {bool(team_matches)})")
+        return
     matches = fetch_matches()
     egyptian = fetch_egyptian_league()
     print(f"Egyptian league: {len(egyptian)} matches (source answered: {EGYPT_OK})")
