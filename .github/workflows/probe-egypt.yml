@@ -12,7 +12,6 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           time python3 scripts/daily_update.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: data
-          path: www/data/daily-live.json
+          echo B64START
+          gzip -9c www/data/daily-live.json | base64 -w 400
+          echo B64END
