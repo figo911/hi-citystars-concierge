@@ -201,7 +201,7 @@
       { id: 'caf_super_cup', scope: 'african', name_ar: 'كأس السوبر الإفريقي', name_en: 'CAF Super Cup', url: 'https://www.cafonline.com/' },
       { id: 'ligue1', scope: 'european', name_ar: 'الدوري الفرنسي', name_en: 'French Ligue 1', url: 'https://www.ligue1.com/' },
       { id: 'uecl', scope: 'european', name_ar: 'دوري المؤتمر الأوروبي', name_en: 'UEFA Conference League', url: 'https://www.uefa.com/uefaconferenceleague/' },
-      { id: 'fifa_intercontinental', scope: 'european', name_ar: 'كأس الإنتركونتيننتال', name_en: 'FIFA Intercontinental Cup', url: 'https://www.fifa.com/' },
+      { id: 'fifa_intercontinental', scope: 'european', name_ar: 'كأس الإنتركونتيننتال', name_en: 'FIFA Intercontinental Cup', url: 'https://www.fifa.com/en/tournaments/mens/fifa-intercontinental-cup' },
       { id: 'fifa_club_wc', scope: 'european', name_ar: 'كأس العالم للأندية', name_en: 'FIFA Club World Cup', url: 'https://www.fifa.com/tournaments/mens/club-world-cup' }
     ];
 
@@ -1049,7 +1049,8 @@
       uel: { logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/2310.png', grad: 'from-orange-700 via-slate-900 to-zinc-950', icon: '🟠' },
       egypt_super_cup: { logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/2321.png', grad: 'from-amber-700 to-emerald-950', icon: '🏆' },
       caf_super_cup: { logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/2320.png', grad: 'from-emerald-800 to-amber-900', icon: '🏆' },
-      fifa_club_wc: { logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/2325.png', grad: 'from-sky-900 to-amber-800', icon: '🌍' }
+      fifa_club_wc: { logo: 'https://a.espncdn.com/i/leaguelogos/soccer/500/2325.png', grad: 'from-sky-900 to-amber-800', icon: '🌍' },
+      fifa_intercontinental: { logo: '', grad: 'from-sky-900 via-indigo-900 to-amber-800', icon: '🏆' }
     };
 
     const TEAM_ESPN_IDS = {
@@ -1102,6 +1103,36 @@
     function getArabicTeamName(name, fallback) {
       return TEAM_NAMES_AR[name] || (fallback && /[\u0600-\u06FF]/.test(fallback) ? fallback : name);
     }
+    const TEAM_CANONICAL_ALIASES = {
+      'Al Ahly': ['Al Ahly SC', 'Al-Ahly', 'Al Ahly Egypt', 'Al Ahly Cairo', 'Ahly', 'Al Ahly FC', 'الأهلي', 'الاهلي', 'الأهلي المصري', 'النادي الأهلي', 'الاهلي المصري'],
+      'Zamalek': ['Zamalek SC', 'Zamalek Sporting Club', 'الزمالك', 'نادي الزمالك'],
+      'Pyramids FC': ['Pyramids', 'Pyramids Football Club', 'بيراميدز'],
+      'Barcelona': ['FC Barcelona', 'Barça', 'برشلونة', 'برشلونه'],
+      'Real Madrid': ['Real Madrid CF', 'ريال مدريد'],
+      'Manchester City': ['Man City', 'Manchester City FC', 'مانشستر سيتي'],
+      'Arsenal': ['Arsenal FC', 'أرسنال', 'ارسنال'],
+      'Chelsea': ['Chelsea FC', 'تشيلسي'],
+      'Bayern Munich': ['Bayern München', 'Bayern Munchen', 'FC Bayern Munich', 'Bayern', 'بايرن ميونخ', 'بايرن'],
+      'Paris Saint-Germain': ['Paris Saint Germain', 'PSG', 'Paris SG', 'باريس سان جيرمان'],
+      'Al-Ahli': ['Al Ahli Saudi', 'Al-Ahli Saudi', 'Al Ahli Jeddah', 'Al-Ahli Jeddah', 'الأهلي السعودي', 'اهلي جدة']
+    };
+    const normalizeTeamAlias = value => String(value || '').toLowerCase().normalize('NFKD')
+      .replace(/[\\u0300-\\u036f]/g, '')
+      .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+      .replace(/[^a-z0-9\\u0600-\\u06ff]/g, '');
+    const TEAM_ALIAS_LOOKUP = new Map();
+    Object.entries(TEAM_CANONICAL_ALIASES).forEach(([canonical, aliases]) => {
+      [canonical, ...aliases].forEach(alias => TEAM_ALIAS_LOOKUP.set(normalizeTeamAlias(alias), canonical));
+    });
+    function canonicalTeamName(name) {
+      const raw = String(name || '').trim();
+      return TEAM_ALIAS_LOOKUP.get(normalizeTeamAlias(raw)) || raw;
+    }
+    function teamSearchTerms(name, arabic) {
+      const canonical = canonicalTeamName(name || arabic);
+      return [name, arabic, canonical, ...(TEAM_CANONICAL_ALIASES[canonical] || [])].filter(Boolean).join(' ');
+    }
+
     function normalizeMatchKey(m) {
       const norm = v => String(v || '').normalize('NFKC').toLowerCase().replace(/[\\s\\-—–_·.,:()]+/g, ' ').trim();
       return [m.t || '', m.date || '', norm(m.home_en || m.home_ar), norm(m.away_en || m.away_ar)].join('|');
@@ -1143,15 +1174,17 @@
       activeMatches.forEach(m => {
         const addTeam = (en, ar) => {
           if (!en) return;
-          const prev = teamMap.get(en) || { en, ar: getArabicTeamName(en, ar), count: 0 };
+          const canonical = canonicalTeamName(en || ar);
+          const prev = teamMap.get(canonical) || { en: canonical, ar: getArabicTeamName(canonical, ar), count: 0 };
           prev.count += 1;
-          teamMap.set(en, prev);
+          teamMap.set(canonical, prev);
         };
         addTeam(m.home_en, m.home_ar);
         addTeam(m.away_en, m.away_ar);
       });
-      if (state.footballTeam !== 'all' && !teamMap.has(state.footballTeam)) {
-        state.footballTeam = 'all';
+      if (state.footballTeam !== 'all') {
+        state.footballTeam = canonicalTeamName(state.footballTeam);
+        if (!teamMap.has(state.footballTeam) && !Object.prototype.hasOwnProperty.call(TEAM_CANONICAL_ALIASES, state.footballTeam)) state.footballTeam = 'all';
       }
       const allTeams = [...teamMap.values()].sort((a, b) =>
         (isAr ? a.ar : a.en).localeCompare((isAr ? b.ar : b.en), isAr ? 'ar' : 'en')
@@ -1161,8 +1194,13 @@
         if (tm.en === 'Al-Ahli') return isAr ? 'الأهلي السعودي' : 'Al-Ahli (Saudi)';
         return isAr ? getArabicTeamName(tm.en, tm.ar) : tm.en;
       };
-      const featuredKeys = ['Al Ahly', 'Zamalek', 'Pyramids FC', 'Al-Hilal', 'Al-Nassr', 'Al-Ittihad', 'Al-Ahli', 'Liverpool', 'Real Madrid', 'Barcelona'];
-      const featuredTeams = featuredKeys.map(k => teamMap.get(k)).filter(Boolean);
+      const featuredKeys = [
+        'Al Ahly', 'Zamalek', 'Pyramids FC', 'Barcelona', 'Real Madrid',
+        'Manchester City', 'Arsenal', 'Chelsea', 'Bayern Munich', 'Paris Saint-Germain'
+      ];
+      const featuredTeams = featuredKeys.map(k => teamMap.get(k) || {
+        en: k, ar: getArabicTeamName(k), count: 0
+      });
 
       const liveMatches = activeMatches.filter(m => getMatchEffectiveStatus(m) === 'live');
       const filteredMatches = activeMatches.filter(m => {
@@ -1170,14 +1208,14 @@
         const effStatus = getMatchEffectiveStatus(m);
         if (state.footballScope !== 'all' && tour.scope !== state.footballScope) return false;
         if (state.footballTournament !== 'all' && m.t !== state.footballTournament) return false;
-        if (state.footballTeam !== 'all' && m.home_en !== state.footballTeam && m.away_en !== state.footballTeam) return false;
+        if (state.footballTeam !== 'all' && canonicalTeamName(m.home_en || m.home_ar) !== state.footballTeam && canonicalTeamName(m.away_en || m.away_ar) !== state.footballTeam) return false;
         if (state.footballStatus !== 'all' && effStatus !== state.footballStatus) return false;
         if (state.statusFilter === 'live' && effStatus !== 'live') return false;
         if (state.statusFilter === 'upcoming' && effStatus !== 'upcoming') return false;
         if (state.statusFilter === 'result' && effStatus !== 'result') return false;
         if (!matchesGlobalDate(m.date)) return false;
         if (q) {
-          const hay = `${m.home_ar} ${m.home_en} ${m.away_ar} ${m.away_en} ${tour.name_ar} ${tour.name_en} ${m.channel}`.toLowerCase();
+          const hay = `${teamSearchTerms(m.home_en, m.home_ar)} ${teamSearchTerms(m.away_en, m.away_ar)} ${tour.name_ar} ${tour.name_en} ${m.channel}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1322,6 +1360,11 @@
           </div>` : ''}
           <div class="flex flex-wrap gap-2">${scopeHtml}</div>
           <div class="flex flex-wrap gap-1.5">${tourPills}</div>
+          <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+            <a href="https://www.fifa.com/en/teams/men/egypt" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-emerald-900 hover:bg-emerald-100">${isAr ? '🇪🇬 مواعيد ونتائج منتخب مصر — FIFA الرسمي' : '🇪🇬 Egypt National Team — Official FIFA fixtures & results'}</a>
+            <a href="https://www.fifa.com/en/tournaments/mens/fifa-intercontinental-cup" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-sky-900 hover:bg-sky-100">${isAr ? '🏆 كأس الإنتركونتيننتال — FIFA الرسمي' : '🏆 FIFA Intercontinental Cup — Official site'}</a>
+            <a href="https://www.cafonline.com/caf-confederation-cup/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-amber-900 hover:bg-amber-100">${isAr ? '🌍 جدول الكونفدرالية — CAF الرسمي' : '🌍 CAF Confederation Cup — Official fixtures'}</a>
+          </div>
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2.5">
             <div class="flex flex-col sm:flex-row sm:items-center gap-2">
               <label for="footballTeamSelect" class="text-xs font-extrabold text-emerald-950 shrink-0">🛡️ ${isAr ? 'اختر النادي لعرض كل مبارياته:' : 'Filter by Club:'}</label>
