@@ -1,5 +1,5 @@
 {
-  "updated_cairo": "2026-12-17 00:00",
+  "updated_cairo": "2026-12-17 12:00",
   "today_cairo": "2026-12-17",
   "weather": {
     "ar": "مدينة نصر: 12°م · فرصة أمطار 0%",
@@ -5683,5 +5683,34 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v9/Competitors/132"
     }
   ],
-  "team_fixtures": true
+  "team_fixtures": true,
+  "theatres": [
+    {
+      "id": "badr-nour-2027-01-15",
+      "kind": "live",
+      "title_ar": "بدر نور — عرض ستاند أب كوميدي (ساقية الصاوي)",
+      "title_en": "Badr Nour — Stand-Up Comedy Special",
+      "eventDate": "2027-01-15",
+      "eventTime": "20:00",
+      "url": "https://www.culturewheel.com/en/events/OG1P04Y1JB"
+    },
+    {
+      "id": "elsohbageya-2027-01-16",
+      "kind": "live",
+      "title_ar": "حفل فرقة الصهبجية — ساقية الصاوي",
+      "title_en": "Elsohbageya Live — El Sawy Culturewheel",
+      "eventDate": "2027-01-16",
+      "eventTime": "19:00",
+      "url": "https://www.culturewheel.com/en/events/VAxyBqK19o"
+    },
+    {
+      "id": "mahmoud-akram-2027-01-16",
+      "kind": "live",
+      "title_ar": "حفل المطرب محمود أكرم — ساقية الصاوي",
+      "title_en": "Mahmoud Akram Live — El Sawy Culturewheel",
+      "eventDate": "2027-01-16",
+      "eventTime": "19:00",
+      "url": "https://www.culturewheel.com/en/events/W8kWW4EkR6"
+    }
+  ]
 }
