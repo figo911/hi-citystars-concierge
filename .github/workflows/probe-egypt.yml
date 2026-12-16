@@ -9,9 +9,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
       - run: |
-          python3 scripts/daily_update.py
-          echo B64START
-          gzip -9c www/data/daily-live.json | base64 -w 400
-          echo B64END
+          cat > t.py <<'PY'
+          import json, urllib.request, re
+          seen = {}
+          def walk(o):
+              if isinstance(o, dict):
+                  if o.get("id") and o.get("name") and "imageVersion" in o and o.get("sportId") == 1:
+                      seen[o["id"]] = (o["name"], o.get("imageVersion"))
+                  for v in o.values(): walk(v)
+              elif isinstance(o, list):
+                  for v in o: walk(v)
+          for c in (552, 649, 624, 627):
+              for kind in ("standings/?competitions=", "games/fixtures/?competitions=", "games/results/?competitions=", "competitors/?competitions="):
+                  u = f"https://webws.365scores.com/web/{kind}{c}&appTypeId=5&langId=1&timezoneName=Africa/Cairo&userCountryId=131"
+                  try: walk(json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent":"Mozilla/5.0"}), timeout=20)))
+                  except Exception as e: print("skip", u, e)
+          p = re.compile(r"ceramica|bank|qanah|canal|abha|agosto|asko", re.I)
+          for i, (n, v) in seen.items():
+              if p.search(n): print(i, v, n)
+          PY
+          python3 t.py
