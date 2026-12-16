@@ -7,27 +7,11 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          cat > t.py <<'PY'
-          import json, urllib.request, urllib.parse
-          def get(path, **q):
-              q.update(appTypeId=5, langId=1, timezoneName="Africa/Cairo", userCountryId=131)
-              u = "https://webws.365scores.com/web/" + path + "?" + urllib.parse.urlencode(q)
-              return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent":"Mozilla/5.0"}), timeout=20))
-          for name in ("Paris Saint-Germain", "Egypt"):
-              for path in ("search/", "search/competitors/"):
-                  try:
-                      r = get(path, query=name, filter="competitors", sports=1)
-                      for c in (r.get("competitors") or [])[:6]: print("SEARCH", name, c.get("id"), c.get("name"), c.get("countryId"), c.get("type"))
-                  except Exception as e: print("search fail", path, e)
-          for i in (8200, 8201, 22143, 131, 132, 110, 106, 104):
-              try:
-                  r = get("games/fixtures/", competitors=i)
-                  g = r.get("games") or []
-                  print("TEAM", i, len(g), "paging:", json.dumps(r.get("paging"))[:400])
-                  for x in g[:40]: print("   ", x["startTime"], x["competitionId"], x.get("competitionDisplayName"), "|", x["homeCompetitor"]["name"], "v", x["awayCompetitor"]["name"])
-              except Exception as e: print("TEAM", i, "fail", e)
-          PY
-          python3 t.py
+          python3 scripts/daily_update.py
+          echo B64START
+          gzip -9c www/data/daily-live.json | base64 -w 400
+          echo B64END
