@@ -15,7 +15,6 @@ NOW_CAIRO = datetime.now(CAIRO_TZ)
 TODAY_STR = NOW_CAIRO.strftime("%Y-%m-%d")
 
 LEAGUES = [
-    ("egy.1", "egyptian_pl", "ON Time Sports 1"),
     ("ksa.1", "saudi_pl", "ثمانية (Thmanyah)"),
     ("caf.champions", "caf_cl", "beIN SPORTS HD 6"),
     ("caf.confed", "caf_cc", "beIN SPORTS HD 6"),
@@ -148,6 +147,76 @@ def fetch_matches():
     return matches
 
 
+EGYPT_OK = False
+EGYPT_COMPETITION_ID = 552  # Egyptian Premier League on 365Scores
+
+
+def fetch_365_day(day, lang_id):
+    d = day.strftime("%d/%m/%Y")
+    url = (
+        "https://webws.365scores.com/web/games/allscores/"
+        f"?appTypeId=5&langId={lang_id}&timezoneName=Africa/Cairo&userCountryId=131&sports=1"
+        f"&startDate={d}&endDate={d}"
+    )
+    games = fetch_json(url, timeout=20).get("games") or []
+    return [g for g in games if g.get("competitionId") == EGYPT_COMPETITION_ID]
+
+
+def fetch_egyptian_league():
+    """Egyptian Premier League from 365Scores (ESPN rejects egy.1)."""
+    global EGYPT_OK
+    matches = {}
+    for offset in range(0, 4):
+        day = NOW_CAIRO + timedelta(days=offset)
+        try:
+            games = fetch_365_day(day, 1)
+            EGYPT_OK = True
+        except Exception as exc:
+            print(f"Skip 365Scores {day:%Y-%m-%d}: {exc}")
+            continue
+        arabic = {}
+        if games:
+            try:
+                arabic = {g["id"]: g for g in fetch_365_day(day, 27)}
+            except Exception as exc:
+                print(f"Arabic names unavailable {day:%Y-%m-%d}: {exc}")
+        for g in games:
+            try:
+                dt = datetime.fromisoformat(g["startTime"]).astimezone(CAIRO_TZ)
+                home, away = g["homeCompetitor"], g["awayCompetitor"]
+                ar = arabic.get(g["id"], g)
+                group = g.get("statusGroup")
+                hs, as_ = int(home.get("score", -1)), int(away.get("score", -1))
+                status, time_str, score = "upcoming", dt.strftime("%H:%M"), "vs"
+                if group == 4 and hs >= 0 and as_ >= 0:
+                    status, time_str, score = "result", "FT", f"{hs} - {as_}"
+                elif group == 3 and hs >= 0 and as_ >= 0:
+                    score = f"{hs} - {as_} (LIVE)"
+                elif group != 2:
+                    continue  # postponed, cancelled or unknown
+                rnd = g.get("roundNum")
+                matches[g["id"]] = {
+                    "id": f"live_365_{g['id']}",
+                    "t": "egyptian_pl",
+                    "status": status,
+                    "date": dt.strftime("%Y-%m-%d"),
+                    "time": time_str,
+                    "home_ar": ar["homeCompetitor"].get("name") or home["name"],
+                    "home_en": home["name"],
+                    "away_ar": ar["awayCompetitor"].get("name") or away["name"],
+                    "away_en": away["name"],
+                    "score": score,
+                    "round_ar": f"الجولة {rnd}" if rnd else "",
+                    "round_en": f"Round {rnd}" if rnd else "",
+                    "channel": "ON Sport",
+                    "commentator_ar": "حسب القناة الناقلة",
+                    "commentator_en": "Per Broadcaster",
+                }
+            except Exception as exc:
+                print("Skip one Egyptian game:", exc)
+    return list(matches.values())
+
+
 def main():
     out_path = Path("www/data/daily-live.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -161,13 +230,25 @@ def main():
     if weather:
         payload["weather"] = weather
     matches = fetch_matches()
-    if matches:
+    egyptian = fetch_egyptian_league()
+    print(f"Egyptian league: {len(egyptian)} matches (source answered: {EGYPT_OK})")
+    if not EGYPT_OK:  # keep what we already had rather than dropping the league
+        egyptian = [m for m in payload.get("matches", [])
+                    if m.get("t") == "egyptian_pl" and m.get("date", "") >= TODAY_STR]
+    if matches or egyptian:
+        if not matches:
+            matches = [m for m in payload.get("matches", [])
+                       if m.get("t") != "egyptian_pl" and m.get("date", "") >= TODAY_STR]
+        matches = sorted(matches + egyptian, key=lambda m: (m["date"], m["time"]))
         payload["matches"] = matches
     else:
         payload["matches"] = [m for m in payload.get("matches", []) if m.get("date", "") >= TODAY_STR]
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
             fh.write(f"espn_ok={'true' if ESPN_OK else 'false'}\n")
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+            fh.write(f"egypt_ok={'true' if EGYPT_OK else 'false'}\n")
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Updated {out_path}: {len(payload.get('matches', []))} matches for {TODAY_STR}+")
 
