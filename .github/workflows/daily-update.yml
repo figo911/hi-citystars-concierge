@@ -2,8 +2,8 @@ name: Daily Auto-Update Concierge Data
 
 on:
   schedule:
-    # Every three calendar days at about 08:09 Cairo winter time (09:09 in summer)
-    - cron: '9 6 */3 * *'
+    # Every Monday at 06:09 UTC (08:09 Cairo winter / 09:09 summer)
+    - cron: '9 6 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -55,7 +55,7 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-      # Runs last, so weather is still published, but the run turns red
+      # Runs last so deployment status also reports unavailable fixture feeds.
       - name: Check that ESPN answered
         if: steps.fetch.outputs.espn_ok == 'false'
         run: |
