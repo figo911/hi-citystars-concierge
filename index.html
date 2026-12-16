@@ -1117,9 +1117,9 @@
       'Al-Ahli': ['Al Ahli Saudi', 'Al-Ahli Saudi', 'Al Ahli Jeddah', 'Al-Ahli Jeddah', 'الأهلي السعودي', 'اهلي جدة']
     };
     const normalizeTeamAlias = value => String(value || '').toLowerCase().normalize('NFKD')
-      .replace(/[\\u0300-\\u036f]/g, '')
+      .replace(/[\u0300-\u036f]/g, '')
       .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
-      .replace(/[^a-z0-9\\u0600-\\u06ff]/g, '');
+      .replace(/[^a-z0-9\u0600-\u06ff]/g, '');
     const TEAM_ALIAS_LOOKUP = new Map();
     Object.entries(TEAM_CANONICAL_ALIASES).forEach(([canonical, aliases]) => {
       [canonical, ...aliases].forEach(alias => TEAM_ALIAS_LOOKUP.set(normalizeTeamAlias(alias), canonical));
