@@ -62,8 +62,8 @@ jobs:
           echo "::error::ESPN rejected every request, so matches were not updated"
           exit 1
 
-      - name: Check that the Egyptian league source answered
+      - name: Check that 365Scores answered
         if: always() && steps.fetch.outputs.egypt_ok == 'false'
         run: |
-          echo "::error::365Scores did not answer, so the Egyptian league was not updated"
+          echo "::error::365Scores did not answer, so Arabic names, logos and the Egyptian league were not updated"
           exit 1
