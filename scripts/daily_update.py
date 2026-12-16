@@ -380,8 +380,6 @@ def main():
         "egyptian_premier_league_refreshed": bool(EGYPT_OK),
         "note": "Competitions without a confirmed automatic feed retain existing fixtures; verify their schedules manually."
     }
-    else:
-        payload["matches"] = [m for m in payload.get("matches", []) if m.get("date", "") >= TODAY_STR]
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
             fh.write(f"espn_ok={'true' if ESPN_OK else 'false'}\n")
