@@ -68,7 +68,17 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          # Download servers sometimes answer "429 Too Many Requests": retry with longer waits
+          waits=(60 180 300)
+          for attempt in 1 2 3 4; do
+            ./gradlew assembleDebug && exit 0
+            [ "$attempt" -eq 4 ] && break
+            wait_s=${waits[$((attempt-1))]}
+            echo "::warning::APK build attempt $attempt failed, retrying in ${wait_s}s"
+            sleep "$wait_s"
+          done
+          echo "::error::APK build failed after 4 attempts"
+          exit 1
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
