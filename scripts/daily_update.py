@@ -23,7 +23,11 @@ LEAGUES = [
     ("ita.1", "seriea", "stc tv / STARZPLAY"),
     ("tur.1", "superlig", "beIN SPORTS TR"),
     ("ger.1", "bundesliga", "beIN SPORTS HD"),
+    ("fra.1", "ligue1", "beIN SPORTS HD"),
     ("uefa.champions", "ucl", "beIN SPORTS HD"),
+    ("uefa.europa.conf", "uecl", "beIN SPORTS HD"),
+    ("fifa.cwc", "fifa_club_wc", "FIFA+"),
+    ("fifa.ic", "fifa_intercontinental", "FIFA+"),
     ("uefa.europa", "uel", "beIN SPORTS HD"),
 ]
 
@@ -56,13 +60,107 @@ def fetch_weather():
 
 
 ESPN_OK = 0
+TEAM_NAMES_AR = {
+    "Al Ahly": "الأهلي",
+    "Zamalek": "الزمالك",
+    "Pyramids FC": "بيراميدز",
+    "Smouha": "سموحة",
+    "Al Masry": "المصري",
+    "Ghazl El Mahalla": "غزل المحلة",
+    "ENPPI": "إنبي",
+    "Petrojet": "بتروجت",
+    "Asyut Petroleum": "بترول أسيوط",
+    "Tala'ea El Gaish": "طلائع الجيش",
+    "El Gouna": "الجونة",
+    "Wadi Degla": "وادي دجلة",
+    "Al Ittihad Alexandria": "الاتحاد السكندري",
+    "Al Mokawloon Al Arab": "المقاولون العرب",
+    "Modern Sport FC": "مودرن سبورت",
+    "National Bank": "البنك الأهلي",
+    "Ceramica Cleopatra": "سيراميكا كليوباترا",
+    "El Qanah": "القناة",
+    "Abou Qir Fertilizers": "أبو قير للأسمدة",
+    "Al Fateh": "الفتح",
+    "Al Kholood": "الخلود",
+    "Al Shabab": "الشباب",
+    "Neom SC": "نيوم",
+    "Al Nassr": "النصر",
+    "Al Hilal": "الهلال",
+    "Al Ittihad": "الاتحاد",
+    "Al Riyadh": "الرياض",
+    "Al Khaleej": "الخليج",
+    "Al Taawoun": "التعاون",
+    "Al Faisaly": "الفيصلي",
+    "Liverpool": "ليفربول",
+    "Manchester City": "مانشستر سيتي",
+    "Arsenal": "أرسنال",
+    "Chelsea": "تشيلسي",
+    "Manchester United": "مانشستر يونايتد",
+    "Tottenham": "توتنهام",
+    "Newcastle United": "نيوكاسل يونايتد",
+    "Aston Villa": "أستون فيلا",
+    "Fulham": "فولهام",
+    "Brentford": "برينتفورد",
+    "Crystal Palace": "كريستال بالاس",
+    "Bournemouth": "بورنموث",
+    "Leeds United": "ليدز يونايتد",
+    "Barcelona": "برشلونة",
+    "Real Madrid": "ريال مدريد",
+    "Atlético Madrid": "أتلتيكو مدريد",
+    "Real Betis": "ريال بيتيس",
+    "Valencia": "فالنسيا",
+    "Celta Vigo": "سيلتا فيجو",
+    "AC Milan": "ميلان",
+    "Inter Milan": "إنتر ميلان",
+    "Juventus": "يوفنتوس",
+    "Napoli": "نابولي",
+    "AS Roma": "روما",
+    "Lazio": "لاتسيو",
+    "Bayern Munich": "بايرن ميونخ",
+    "Borussia Dortmund": "بوروسيا دورتموند",
+    "Bayer Leverkusen": "باير ليفركوزن",
+    "RB Leipzig": "لايبزيغ",
+    "Werder Bremen": "فيردر بريمن",
+    "Galatasaray": "غلطة سراي",
+    "Fenerbahçe": "فنربخشة",
+    "Beşiktaş": "بشكتاش",
+    "Trabzonspor": "طرابزون سبور",
+    "Raja Casablanca": "الرجاء الرياضي",
+    "CR Belouizdad": "شباب بلوزداد"
+}
+
+
+def team_name_ar(name):
+    return TEAM_NAMES_AR.get(name, name)
+
+
+def fetch_event_goals(espn_code, event_id, home_id, away_id):
+    """Fetch scorer and minute from ESPN event summary when available."""
+    try:
+        summary = fetch_json(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/summary?event={event_id}", timeout=10)
+        goals = []
+        for play in summary.get("scoringPlays") or []:
+            participants = play.get("participants") or []
+            athlete = (participants[0].get("athlete") or {}) if participants else {}
+            scorer = athlete.get("displayName") or athlete.get("fullName") or ""
+            team_id = str((play.get("team") or {}).get("id") or "")
+            minute = (play.get("clock") or {}).get("displayValue") or ""
+            if not minute:
+                period = (play.get("period") or {}).get("number")
+                minute = f"{period}'" if period else ""
+            if scorer:
+                goals.append({"scorer": scorer, "scorer_en": scorer, "scorer_ar": scorer, "minute": minute, "teamLabel": "home" if team_id == str(home_id) else ("away" if team_id == str(away_id) else "")})
+        return goals
+    except Exception as exc:
+        print(f"Goal details unavailable for {event_id}: {exc}")
+        return []
 
 
 def fetch_matches():
     global ESPN_OK
     matches = []
-    # Check today + next 3 days
-    date_tokens = [(NOW_CAIRO + timedelta(days=d)).strftime("%Y%m%d") for d in range(0, 4)]
+    # Rolling two-week window for upcoming fixtures of major clubs.
+    date_tokens = [(NOW_CAIRO + timedelta(days=d)).strftime("%Y%m%d") for d in range(0, 15)]
     seen = set()
 
     for espn_code, tour_id, default_channel in LEAGUES:
@@ -125,17 +223,23 @@ def fetch_matches():
             if status == "upcoming" and dt_cairo + timedelta(hours=2.5) < NOW_CAIRO:
                 continue
 
+            home_team = home.get("team", {})
+            away_team = away.get("team", {})
+            goals = fetch_event_goals(espn_code, ev.get("id"), home_team.get("id"), away_team.get("id")) if state_str in ("in", "post") else []
             matches.append({
                 "id": ev_id,
                 "t": tour_id,
                 "status": status,
                 "date": match_date,
                 "time": time_str,
-                "home_ar": home_name,
+                "home_ar": team_name_ar(home_name),
                 "home_en": home_name,
-                "away_ar": away_name,
+                "home_logo": home_team.get("logo") or ((home_team.get("logos") or [{}])[0].get("href")),
+                "away_ar": team_name_ar(away_name),
                 "away_en": away_name,
+                "away_logo": away_team.get("logo") or ((away_team.get("logos") or [{}])[0].get("href")),
                 "score": score,
+                "goals": goals,
                 "round_ar": dt_cairo.strftime("%d %b"),
                 "round_en": dt_cairo.strftime("%b %d"),
                 "channel": default_channel,
@@ -239,7 +343,14 @@ def main():
         if not matches:
             matches = [m for m in payload.get("matches", [])
                        if m.get("t") != "egyptian_pl" and m.get("date", "") >= TODAY_STR]
-        matches = sorted(matches + egyptian, key=lambda m: (m["date"], m["time"]))
+        unique = {}
+        for match in matches + egyptian:
+            key = (match.get("date", ""), match.get("t", ""), match.get("home_en", "").strip().casefold(), match.get("away_en", "").strip().casefold())
+            if key not in unique:
+                unique[key] = match
+            else:
+                unique[key].update({k: v for k, v in match.items() if v not in (None, "", [], "vs")})
+        matches = sorted(unique.values(), key=lambda m: (m["date"], m["time"]))
         payload["matches"] = matches
     else:
         payload["matches"] = [m for m in payload.get("matches", []) if m.get("date", "") >= TODAY_STR]
