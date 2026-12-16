@@ -1068,6 +1068,12 @@
     };
 
     const TEAM_LOGO_MAP = {
+      'National Bank': 'https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v3/Competitors/50527',
+      'El Qanah': 'https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v3/Competitors/12252',
+      'Ceramica Cleopatra': 'https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v3/Competitors/50882',
+      'Abha': 'https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v4/Competitors/14898',
+      '1º de Agosto': 'https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v1/Competitors/18408',
+      'ASKO Kara': 'https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v2/Competitors/10778',
       'Al Ahly': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/JdNbaaw7JlDHvPHZaX2V2A_500x500.png',
       'Zamalek': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/RDTXHVLGhO3Emt27QslOCw_500x500.png',
       'Pyramids FC': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/_880UCbaux4wc8GngA9SLw_500x500.png',
@@ -1103,8 +1109,20 @@
       return TEAM_NAMES_AR[name] || (fallback && /[\u0600-\u06FF]/.test(fallback) ? fallback : name);
     }
     function normalizeMatchKey(m) {
-      const norm = v => String(v || '').normalize('NFKC').toLowerCase().replace(/[\\s\\-—–_·.,:()]+/g, ' ').trim();
+      const norm = v => String(v || '').normalize('NFKC').toLowerCase().replace(/[\s\-—–_·.,:()]+/g, ' ').trim();
       return [m.t || '', m.date || '', norm(m.home_en || m.home_ar), norm(m.away_en || m.away_ar)].join('|');
+    }
+    function normArName(s) {
+      return String(s || '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[\s\-ـ.]/g, '').toLowerCase();
+    }
+    // The same game arrives spelled differently per source: same league, same day, same home or away club
+    function sameFixture(x, m) {
+      if (x.t !== m.t || x.date !== m.date) return false;
+      const club = s => {
+        const a = normArName(getArabicTeamName(x[s + '_en'], x[s + '_ar'])), b = normArName(getArabicTeamName(m[s + '_en'], m[s + '_ar']));
+        return (!!a && a === b) || teamNamesMatch(x[s + '_en'], m[s + '_en']);
+      };
+      return club('home') || club('away');
     }
     function renderTeamCrest(teamNameEn, explicitLogo) {
       const espnId = TEAM_ESPN_IDS[teamNameEn];
@@ -1199,7 +1217,7 @@
       `).join('');
 
       const tourPills = [
-        `<button type="button" data-tour="all" class="tour-btn px-3 py-1.5 rounded-full text-xs font-bold transition ${state.footballTournament === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${isAr ? 'كل البطولات (${TOURNAMENTS.length})' : 'All ${TOURNAMENTS.length} Tournaments'}</button>`,
+        `<button type="button" data-tour="all" class="tour-btn px-3 py-1.5 rounded-full text-xs font-bold transition ${state.footballTournament === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${isAr ? `كل البطولات (${TOURNAMENTS.length})` : `All ${TOURNAMENTS.length} Tournaments`}</button>`,
         ...scopedTournaments.map(tr => {
           const cnt = activeMatches.filter(m => m.t === tr.id).length;
           return `<button type="button" data-tour="${tr.id}" class="tour-btn px-3 py-1.5 rounded-full text-xs font-bold transition ${state.footballTournament === tr.id ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${isAr ? tr.name_ar : tr.name_en} (${cnt})</button>`;
@@ -2761,23 +2779,23 @@
           I18N.en.weatherBadge = data.weather.en || I18N.en.weatherBadge;
         }
         if (Array.isArray(data.matches) && data.matches.length) {
-          const byKey = new Map();
-          MATCHES.forEach(m => {
-            byKey.set(String(m.id || ''), m);
-            byKey.set(normalizeMatchKey(m), m);
-          });
           data.matches.forEach(m => {
-            const same = byKey.get(String(m.id || '')) || byKey.get(normalizeMatchKey(m));
-            if (!same) {
-              MATCHES.push(m);
-              byKey.set(String(m.id || ''), m);
-              byKey.set(normalizeMatchKey(m), m);
-            } else {
-              const keepLive = same.score && same.score !== 'vs' && (!m.score || m.score === 'vs');
-              Object.assign(same, m, keepLive ? { score: same.score, status: same.status, time: same.time, goals: same.goals } : {});
-              byKey.set(normalizeMatchKey(same), same);
-            }
+            const same = MATCHES.find(x => x.id === m.id) || MATCHES.find(x => sameFixture(x, m));
+            if (!same) { MATCHES.push(m); return; }
+            const keep = {};
+            if (same.score && same.score !== 'vs' && (!m.score || m.score === 'vs')) Object.assign(keep, { score: same.score, status: same.status, time: same.time, goals: same.goals });
+            ['home_ar', 'away_ar'].forEach(k => { if (/[\u0600-\u06FF]/.test(same[k] || '')) keep[k] = same[k]; });
+            ['home_logo', 'away_logo'].forEach(k => { if (!m[k] && same[k]) keep[k] = same[k]; });
+            Object.assign(same, m, keep);
           });
+          // Give the same club its logo on its other fixtures too
+          const logos = new Map();
+          MATCHES.forEach(m => ['home', 'away'].forEach(s => { if (m[s + '_logo']) logos.set(normArName(m[s + '_ar']), m[s + '_logo']); }));
+          MATCHES.forEach(m => ['home', 'away'].forEach(s => {
+            const l = logos.get(normArName(m[s + '_ar']));
+            if (!m[s + '_logo'] && l && !TEAM_LOGO_MAP[m[s + '_en']]) m[s + '_logo'] = l;
+          }));
+          render();
         }
         const liveTheatres = Array.isArray(data.theatres) ? data.theatres : (Array.isArray(data.events) ? data.events : []);
         if (liveTheatres.length) {
@@ -3207,7 +3225,7 @@
         });
 
         todayMatches.forEach(m => {
-          if (matchedIds.has(m.id)) return;
+          if (matchedIds.has(m.id) || m.sid) return; // games with a 365Scores id get their score from there
           const ev = espnEvents.find(e => {
             const comp = e.competitions && e.competitions[0];
             if (!comp || !Array.isArray(comp.competitors) || comp.competitors.length < 2) return false;
@@ -3259,7 +3277,7 @@
       try {
         if (document.hidden) return;
         const today = getCairoTodayStr();
-        const todays = MATCHES.filter(m => m.t === 'egyptian_pl' && m.date === today);
+        const todays = MATCHES.filter(m => m.date === today && (m.t === 'egyptian_pl' || m.sid));
         const hm = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()).split(':');
         const nowMin = (+hm[0]) * 60 + (+hm[1]);
         const inWindow = todays.some(m => {
@@ -3276,10 +3294,10 @@
         if (!data || !Array.isArray(data.games)) return;
         let changed = false, goalMsg = '';
         data.games.forEach(g => {
-          if (g.competitionId !== 552 || (g.statusGroup !== 3 && g.statusGroup !== 4)) return;
+          if ((g.statusGroup !== 3 && g.statusGroup !== 4)) return;
           const h = g.homeCompetitor || {}, a = g.awayCompetitor || {};
-          const m = todays.find(x => x.id === 'live_365_' + g.id)
-            || todays.find(x => teamNamesMatch(x.home_en, h.name)); // a club plays once a day; away spellings vary
+          const m = todays.find(x => x.sid === 'live_365_' + g.id || x.id === 'live_365_' + g.id)
+            || (g.competitionId === 552 && todays.find(x => x.t === 'egyptian_pl' && !x.sid && teamNamesMatch(x.home_en, h.name))); // a club plays once a day; away spellings vary
           if (!m || !(h.score >= 0) || !(a.score >= 0)) return;
           const ended = g.statusGroup === 4;
           const clock = /half\s*time/i.test(g.statusText || '') ? 'HT' : (g.gameTimeDisplay || '');

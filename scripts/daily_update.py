@@ -5,7 +5,10 @@ prunes past-day played matches, and writes www/data/daily-live.json.
 """
 import json
 import os
+import re
+import unicodedata
 import urllib.request
+from difflib import SequenceMatcher
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -338,6 +341,80 @@ def fetch_egyptian_league():
     return list(matches.values())
 
 
+def _club_key(name):
+    s = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode().lower()
+    words = [w for w in re.split(r"[^a-z0-9]+", s) if w and w not in {"fc", "sc", "cf", "club", "al", "el", "sk", "fk", "ac", "as"}]
+    return "".join(words)
+
+
+def _club_score(a, b):
+    a, b = _club_key(a), _club_key(b)
+    if not a or not b:
+        return 0
+    if a == b or (min(len(a), len(b)) >= 4 and (a in b or b in a)):
+        return 1
+    return SequenceMatcher(None, a, b).ratio()
+
+
+def _logo_365(team):
+    return (
+        "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,"
+        f"d_Competitors:default1.png/v{team.get('imageVersion') or 1}/Competitors/{team['id']}"
+    )
+
+
+def enrich_from_365(matches):
+    """Add Arabic club names, logos, real kickoff times and the live-score id from 365Scores."""
+    def load(day, lang):
+        d = datetime.strptime(day, "%Y-%m-%d").strftime("%d/%m/%Y")
+        url = ("https://webws.365scores.com/web/games/allscores/"
+               f"?appTypeId=5&langId={lang}&timezoneName=Africa/Cairo&userCountryId=131&sports=1&startDate={d}&endDate={d}")
+        return fetch_json(url, timeout=20).get("games") or []
+
+    def one_day(day):
+        try:
+            return day, load(day, 1), {g["id"]: g for g in load(day, 27)}
+        except Exception as exc:
+            print(f"365Scores names/logos unavailable {day}: {exc}")
+            return day, [], {}
+
+    days = sorted({m["date"] for m in matches if m.get("date", "") >= TODAY_STR})
+    matched = 0
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for day, games, arabic in pool.map(one_day, days):
+            for m in matches:
+                if m.get("date") != day:
+                    continue
+                best, best_score = None, 0
+                for g in games:
+                    if m.get("id") == f"live_365_{g['id']}":
+                        best, best_score = g, 9
+                        break
+                    h = _club_score(m.get("home_en"), g["homeCompetitor"].get("name"))
+                    a = _club_score(m.get("away_en"), g["awayCompetitor"].get("name"))
+                    if min(h, a) < 0.5 or max(h, a) < 0.8:
+                        continue
+                    if re.search(r"U\d\d|Women|\(W\)", g["homeCompetitor"].get("name", "")):
+                        continue
+                    if h + a > best_score:
+                        best, best_score = g, h + a
+                if not best:
+                    continue
+                matched += 1
+                ar = arabic.get(best["id"], {})
+                m["sid"] = f"live_365_{best['id']}"
+                for side in ("home", "away"):
+                    team = best[f"{side}Competitor"]
+                    name_ar = (ar.get(f"{side}Competitor") or {}).get("name")
+                    if name_ar:
+                        m[f"{side}_ar"] = name_ar
+                    if team.get("id"):
+                        m[f"{side}_logo"] = _logo_365(team)
+                if m.get("status") == "upcoming" and best.get("statusGroup") == 2:
+                    m["time"] = datetime.fromisoformat(best["startTime"]).astimezone(CAIRO_TZ).strftime("%H:%M")
+    print(f"365Scores names/logos: matched {matched} of {len(matches)} matches")
+
+
 def main():
     out_path = Path("www/data/daily-live.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -373,6 +450,7 @@ def main():
             # Prefer non-empty new source fields, but never erase an existing score or goal list with blanks.
             unique[key].update({k: v for k, v in match.items() if v not in (None, "", [], "vs")})
     matches = sorted(unique.values(), key=lambda m: (m["date"], m["time"]))
+    enrich_from_365(matches)
     payload["matches"] = matches
     payload["fixtures_window_days"] = 60
     payload["fixture_sources"] = {
