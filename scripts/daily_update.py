@@ -284,11 +284,12 @@ def fetch_egyptian_league():
     """Egyptian Premier League from 365Scores (ESPN rejects egy.1)."""
     global EGYPT_OK
     matches = {}
+    successful_days = 0
     for offset in range(0, 61):
         day = NOW_CAIRO + timedelta(days=offset)
         try:
             games = fetch_365_day(day, 1)
-            EGYPT_OK = True
+            successful_days += 1
         except Exception as exc:
             print(f"Skip 365Scores {day:%Y-%m-%d}: {exc}")
             continue
@@ -332,6 +333,8 @@ def fetch_egyptian_league():
                 }
             except Exception as exc:
                 print("Skip one Egyptian game:", exc)
+    EGYPT_OK = successful_days == 61
+    print(f"365Scores coverage: {successful_days}/61 days")
     return list(matches.values())
 
 
