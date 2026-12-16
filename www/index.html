@@ -3326,6 +3326,38 @@
       } catch (e) {}
     }
 
+    // Show every time on the page in 24-hour format ("8:00 PM" / "8:00 م" -> "20:00"), whatever the data says.
+    function to24hText(text) {
+      const SUF = '(AM|PM|am|pm|a\\.m\\.|p\\.m\\.|صباحًا|صباحاً|صباحا|مساءً|مساءًا|مساء|ص|م)(?![A-Za-z\\u0621-\\u064A])';
+      const T = '(1[0-2]|0?[1-9]):([0-5]\\d)';
+      const isPm = x => /^(p|م)/i.test(x);
+      const fmt = (h, min, pm) => String((+h % 12) + (pm ? 12 : 0)).padStart(2, '0') + ':' + (min || '00');
+      return text
+        // a range with one suffix at the end: "9:00 - 11:00 PM"
+        .replace(new RegExp('(?<![\\d:])' + T + '(\\s*(?:[-–—]|to|إلى|حتى)\\s*)' + T + '\\s*' + SUF, 'g'), (all, h1, m1, sep, h2, m2, suf) => {
+          const pm = isPm(suf), same = (h1 % 12) <= (h2 % 12);
+          return fmt(h1, m1, same ? pm : !pm) + sep + fmt(h2, m2, pm);
+        })
+        .replace(new RegExp('(?<![\\d:])' + T + '\\s*' + SUF, 'g'), (all, h, min, suf) => fmt(h, min, isPm(suf)))
+        // whole hours, English only ("9 PM"): in Arabic "5 م" can also mean 5 metres
+        .replace(/(?<![\d:.])(1[0-2]|0?[1-9])\s?(AM|PM)(?![A-Za-z])/g, (all, h, suf) => fmt(h, '00', suf === 'PM'));
+    }
+    function to24hNode(root) {
+      const fix = n => {
+        if (!/\d/.test(n.nodeValue) || (n.parentElement && n.parentElement.closest('script, style, textarea'))) return;
+        const v = to24hText(n.nodeValue);
+        if (v !== n.nodeValue) n.nodeValue = v;
+      };
+      if (root.nodeType === 3) return fix(root);
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) fix(w.currentNode);
+    }
+    to24hNode(document.body);
+    new MutationObserver(list => list.forEach(r => {
+      if (r.type === 'characterData') to24hNode(r.target);
+      else r.addedNodes.forEach(n => { if (n.nodeType === 1 || n.nodeType === 3) to24hNode(n); });
+    })).observe(document.body, { childList: true, subtree: true, characterData: true });
+
     loadLiveMatchesCache();
     initFirebaseSync();
     loadDailyLiveJson();
