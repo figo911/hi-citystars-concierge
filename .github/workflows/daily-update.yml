@@ -2,8 +2,8 @@ name: Daily Auto-Update Concierge Data
 
 on:
   schedule:
-    # Every Monday at 06:09 UTC (08:09 Cairo winter / 09:09 summer)
-    - cron: '9 6 * * 1'
+    # Every Wednesday at 06:09 UTC (08:09 Cairo winter / 09:09 summer)
+    - cron: '9 6 * * 3'
   workflow_dispatch:
 
 permissions:
