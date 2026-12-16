@@ -147,8 +147,21 @@ def fetch_matches():
     return matches
 
 
-EGYPT_OK = False
-EGYPT_COMPETITION_ID = 552  # Egyptian Premier League on 365Scores
+OK_365 = False
+# 365Scores competition id -> (our tournament id, TV channel). It gives Arabic names and club logos.
+COMPETITIONS_365 = {
+    552: ("egyptian_pl", "ON Sport"),
+    649: ("saudi_pl", "ثمانية (Thmanyah)"),
+    624: ("caf_cl", "beIN SPORTS HD 6"),
+    627: ("caf_cc", "beIN SPORTS HD 6"),
+    7: ("epl", "beIN SPORTS HD 1"),
+    11: ("laliga", "beIN SPORTS HD 3"),
+    17: ("seriea", "stc tv / STARZPLAY"),
+    78: ("superlig", "beIN SPORTS TR"),
+    25: ("bundesliga", "beIN SPORTS HD"),
+    572: ("ucl", "beIN SPORTS HD"),
+    573: ("uel", "beIN SPORTS HD"),
+}
 
 
 def fetch_365_day(day, lang_id):
@@ -159,18 +172,27 @@ def fetch_365_day(day, lang_id):
         f"&startDate={d}&endDate={d}"
     )
     games = fetch_json(url, timeout=20).get("games") or []
-    return [g for g in games if g.get("competitionId") == EGYPT_COMPETITION_ID]
+    return [g for g in games if g.get("competitionId") in COMPETITIONS_365]
 
 
-def fetch_egyptian_league():
-    """Egyptian Premier League from 365Scores (ESPN rejects egy.1)."""
-    global EGYPT_OK
+def logo_365(team):
+    if not team.get("id"):
+        return ""
+    return (
+        "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,"
+        f"d_Competitors:default1.png/v{team.get('imageVersion') or 1}/Competitors/{team['id']}"
+    )
+
+
+def fetch_365_matches():
+    """All our leagues from 365Scores: Arabic + English names, logos, real kickoff times."""
+    global OK_365
     matches = {}
     for offset in range(0, 4):
         day = NOW_CAIRO + timedelta(days=offset)
         try:
             games = fetch_365_day(day, 1)
-            EGYPT_OK = True
+            OK_365 = True
         except Exception as exc:
             print(f"Skip 365Scores {day:%Y-%m-%d}: {exc}")
             continue
@@ -182,6 +204,7 @@ def fetch_egyptian_league():
                 print(f"Arabic names unavailable {day:%Y-%m-%d}: {exc}")
         for g in games:
             try:
+                tour, channel = COMPETITIONS_365[g["competitionId"]]
                 dt = datetime.fromisoformat(g["startTime"]).astimezone(CAIRO_TZ)
                 home, away = g["homeCompetitor"], g["awayCompetitor"]
                 ar = arabic.get(g["id"], g)
@@ -197,7 +220,7 @@ def fetch_egyptian_league():
                 rnd = g.get("roundNum")
                 matches[g["id"]] = {
                     "id": f"live_365_{g['id']}",
-                    "t": "egyptian_pl",
+                    "t": tour,
                     "status": status,
                     "date": dt.strftime("%Y-%m-%d"),
                     "time": time_str,
@@ -205,15 +228,17 @@ def fetch_egyptian_league():
                     "home_en": home["name"],
                     "away_ar": ar["awayCompetitor"].get("name") or away["name"],
                     "away_en": away["name"],
+                    "home_logo": logo_365(home),
+                    "away_logo": logo_365(away),
                     "score": score,
                     "round_ar": f"الجولة {rnd}" if rnd else "",
                     "round_en": f"Round {rnd}" if rnd else "",
-                    "channel": "ON Sport",
+                    "channel": channel,
                     "commentator_ar": "حسب القناة الناقلة",
                     "commentator_en": "Per Broadcaster",
                 }
             except Exception as exc:
-                print("Skip one Egyptian game:", exc)
+                print("Skip one game:", exc)
     return list(matches.values())
 
 
@@ -229,26 +254,21 @@ def main():
     weather = fetch_weather()
     if weather:
         payload["weather"] = weather
-    matches = fetch_matches()
-    egyptian = fetch_egyptian_league()
-    print(f"Egyptian league: {len(egyptian)} matches (source answered: {EGYPT_OK})")
-    if not EGYPT_OK:  # keep what we already had rather than dropping the league
-        egyptian = [m for m in payload.get("matches", [])
-                    if m.get("t") == "egyptian_pl" and m.get("date", "") >= TODAY_STR]
-    if matches or egyptian:
-        if not matches:
-            matches = [m for m in payload.get("matches", [])
-                       if m.get("t") != "egyptian_pl" and m.get("date", "") >= TODAY_STR]
-        matches = sorted(matches + egyptian, key=lambda m: (m["date"], m["time"]))
-        payload["matches"] = matches
-    else:
-        payload["matches"] = [m for m in payload.get("matches", []) if m.get("date", "") >= TODAY_STR]
+    matches = fetch_365_matches()
+    print(f"365Scores: {len(matches)} matches (source answered: {OK_365})")
+    espn_ok = True
+    if not OK_365:
+        # Backup: ESPN (English names only, no Egyptian league); keep the Egyptian games we already had
+        matches = fetch_matches()
+        espn_ok = bool(ESPN_OK)
+        kept = [m for m in payload.get("matches", [])
+                if m.get("date", "") >= TODAY_STR and (not matches or m.get("t") == "egyptian_pl")]
+        matches += kept
+    payload["matches"] = sorted(matches, key=lambda m: (m["date"], m["time"]))
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
-            fh.write(f"espn_ok={'true' if ESPN_OK else 'false'}\n")
-    if os.environ.get("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
-            fh.write(f"egypt_ok={'true' if EGYPT_OK else 'false'}\n")
+            fh.write(f"espn_ok={'true' if espn_ok else 'false'}\n")
+            fh.write(f"egypt_ok={'true' if OK_365 else 'false'}\n")
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Updated {out_path}: {len(payload.get('matches', []))} matches for {TODAY_STR}+")
 

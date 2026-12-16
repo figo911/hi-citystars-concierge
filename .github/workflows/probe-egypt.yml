@@ -9,24 +9,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          cat > t.py <<'PY'
-          import json, urllib.request
-          def get(d, lang):
-              u=f"https://webws.365scores.com/web/games/allscores/?appTypeId=5&langId={lang}&timezoneName=Africa/Cairo&userCountryId=131&sports=1&startDate={d}&endDate={d}"
-              return json.load(urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=20))
-          tr={}
-          for d in ["16/12/2026","17/12/2026","18/12/2026","19/12/2026","20/12/2026"]:
-              r=get(d,1); ar={g["id"]:g for g in get(d,27)["games"]}
-              for c in r.get("competitions") or []:
-                  if "uper" in c["name"] or "Champions League" in c["name"] or "Europa" in c["name"]: tr[c["id"]]=(c["name"],c.get("countryId"))
-              for x in r["games"]:
-                  if x["competitionId"]==649:
-                      h,a=x["homeCompetitor"],x["awayCompetitor"]; z=ar.get(x["id"],x)
-                      print(x["startTime"],x["statusText"],h["id"],h.get("imageVersion"),h["name"],"|",a["name"],"||",z["homeCompetitor"]["name"],"|",z["awayCompetitor"]["name"])
-          print(tr)
-          u="https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v2/Competitors/96895"
-          r=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=20)
-          print("logo",r.status,r.headers.get("content-type"),len(r.read()))
-          PY
-          python3 t.py
+          python3 scripts/daily_update.py
+          echo B64START
+          gzip -9c www/data/daily-live.json | base64 -w 400
+          echo B64END
