@@ -9,20 +9,32 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
       - run: |
-          python3 scripts/daily_update.py
-          cat > p.py <<'PY'
-          import json, sys
-          sys.path.insert(0, "scripts")
-          import daily_update as du
-          from datetime import timedelta
-          for m in json.load(open("www/data/daily-live.json"))["matches"]:
-              if m["t"] == "egyptian_pl": print("SAVED", m["date"], m["time"], m["home_en"], "|", m["home_ar"], "vs", m["away_en"], "|", m["away_ar"], m["score"], m["round_en"])
-          du.NOW_CAIRO = du.NOW_CAIRO - timedelta(days=1)
-          for m in du.fetch_egyptian_league():
-              if m["date"] == "2026-12-15": print("YESTERDAY", m["home_en"], m["score"], m["away_en"], m["status"])
-          PY
-          python3 p.py
+          cat > t.js <<'JS'
+          const { chromium } = require('playwright-core');
+          (async () => {
+            const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+            const p = await b.newPage();
+            await p.goto('https://figo911.github.io/hi-citystars-concierge/', { waitUntil: 'domcontentloaded' });
+            const r = await p.evaluate(async () => {
+              try {
+                const res = await fetch('https://webws.365scores.com/web/games/allscores/?appTypeId=5&langId=1&timezoneName=Africa/Cairo&userCountryId=131&sports=1&startDate=15/12/2026&endDate=15/12/2026', { cache: 'no-store' });
+                const d = await res.json();
+                return { ok: res.status, egypt: (d.games || []).filter(g => g.competitionId === 552).map(g => [g.id, g.statusGroup, g.statusText, g.gameTime, g.gameTimeDisplay, g.homeCompetitor.name, g.homeCompetitor.score, g.awayCompetitor.score, g.awayCompetitor.name]),
+                         live: (d.games || []).filter(g => g.statusGroup === 3).slice(0, 4).map(g => [g.statusText, g.shortStatusText, g.gameTime, g.gameTimeDisplay]) };
+              } catch (e) { return { blocked: String(e) }; }
+            });
+            console.log('RESULT', JSON.stringify(r, null, 1));
+            const n = await p.evaluate(async () => {
+              try {
+                const res = await fetch('https://webws.365scores.com/web/games/allscores/?appTypeId=5&langId=1&timezoneName=Africa/Cairo&userCountryId=131&sports=1&startDate=16/12/2026&endDate=16/12/2026&onlyLiveGames=true');
+                const d = await res.json();
+                return (d.games || []).filter(g => g.statusGroup === 3).slice(0, 6).map(g => [g.statusText, g.shortStatusText, g.gameTime, g.gameTimeDisplay]);
+              } catch (e) { return String(e); }
+            });
+            console.log('LIVE NOW', JSON.stringify(n));
+            await b.close();
+          })();
+          JS
+          npm i playwright-core@1 >/dev/null 2>&1
+          node t.js
