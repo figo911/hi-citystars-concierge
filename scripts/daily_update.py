@@ -429,8 +429,15 @@ TEAMS_365 = {
     110: ("Manchester City", "مانشستر سيتي"),
     106: ("Chelsea", "تشيلسي"),
     104: ("Arsenal", "أرسنال"),
+    5457: ("Al-Hilal", "الهلال"),
+    7549: ("Al-Nassr", "النصر"),
+    8593: ("Al-Ittihad", "الاتحاد"),
+    8946: ("Al-Ahli", "الأهلي السعودي"),
 }
+# Teams shown only in one competition (365Scores competition id). 649 = Saudi Pro League
+ONLY_IN_365 = {5457: 649, 7549: 649, 8593: 649, 8946: 649}
 COMP_365 = {
+    649: ("saudi_pl", "ثمانية (Thmanyah)"),
     552: ("egyptian_pl", "ON Sport"),
     553: ("egypt_cup", "ON Sport"),
     7808: ("capital_cup", "ON Sport"),
@@ -474,6 +481,8 @@ def fetch_team_matches():
                     continue
                 home, away = g["homeCompetitor"], g["awayCompetitor"]
                 if team_id not in (home.get("id"), away.get("id")):
+                    continue
+                if ONLY_IN_365.get(team_id, g.get("competitionId")) != g.get("competitionId"):
                     continue
                 ar = arabic.get(g["id"], g)
                 group = g.get("statusGroup")
