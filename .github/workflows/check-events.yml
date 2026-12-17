@@ -1,0 +1,18 @@
+name: Check events and links
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 7,19 * * *'
+  pull_request:
+    paths: ['www/**']
+  push:
+    branches: [main, 'fix/events-filters-images-links']
+    paths: ['www/**', 'scripts/check_events.py']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_events.py
