@@ -1,9 +1,9 @@
 {
-  "updated_cairo": "2026-12-17 08:57",
+  "updated_cairo": "2026-12-17 17:41",
   "today_cairo": "2026-12-17",
   "weather": {
-    "ar": "مدينة نصر: 12°م · فرصة أمطار 3%",
-    "en": "Nasr City: 12°C · 3% rain chance"
+    "ar": "مدينة نصر: 17°م · فرصة أمطار 3%",
+    "en": "Nasr City: 17°C · 3% rain chance"
   },
   "matches": [
     {
@@ -13,7 +13,7 @@
       "status": "upcoming",
       "date": "2026-12-17",
       "time": "16:45",
-      "score": "vs",
+      "score": "0 - 2 (LIVE)",
       "comp_en": "Saudi League",
       "comp_ar": "الدوري السعودي",
       "round_en": "",
@@ -177,7 +177,7 @@
       "commentator_en": "Per Broadcaster",
       "home_en": "Saint-Pierre Milizac",
       "home_ar": "Saint-Pierre Milizac",
-      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v1/Competitors/85036",
+      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v2/Competitors/85036",
       "away_en": "Paris Saint-Germain",
       "away_ar": "باريس سان جيرمان",
       "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v7/Competitors/480"
