@@ -5692,7 +5692,7 @@
       "title_en": "Akher Zapheer Band Live — El Sawy Culturewheel",
       "eventDate": "2026-12-19",
       "eventTime": "19:00",
-      "url": "https://www.culturewheel.com/en/events/0gkQOZz1bl"
+      "url": "https://www.culturewheel.com/en/events"
     },
     {
       "id": "mostafa-shawky-2026-12-19",
@@ -5710,7 +5710,7 @@
       "title_en": "Papillon Band Live — El Sawy Culturewheel",
       "eventDate": "2026-12-21",
       "eventTime": "19:00",
-      "url": "https://www.culturewheel.com/en/events/WyDKz0G16P"
+      "url": "https://www.culturewheel.com/en/events"
     },
     {
       "id": "ali-el-haggar-2026-12-23",
@@ -5728,7 +5728,7 @@
       "title_en": "Cassette 90s Live — El Sawy Culturewheel",
       "eventDate": "2026-12-24",
       "eventTime": "19:00",
-      "url": "https://www.culturewheel.com/en/events/4GxRYZNkjy"
+      "url": "https://www.culturewheel.com/en/events"
     },
     {
       "id": "mounib-band-2026-12-26",
@@ -5737,7 +5737,7 @@
       "title_en": "Mounib Band Live — El Sawy Culturewheel",
       "eventDate": "2026-12-26",
       "eventTime": "20:00",
-      "url": "https://www.culturewheel.com/en/events/YJ1lqZQDLm"
+      "url": "https://www.culturewheel.com/en/events"
     },
     {
       "id": "al-hadra-2026-12-27",
@@ -5746,7 +5746,7 @@
       "title_en": "Al Hadra Sufi Chant Band Live — El Sawy Culturewheel",
       "eventDate": "2026-12-27",
       "eventTime": "19:00",
-      "url": "https://www.culturewheel.com/en/events/rzDb5jj1w3"
+      "url": "https://www.culturewheel.com/en/events"
     },
     {
       "id": "afoul-al-mohraqa-2026-12-28",
@@ -5755,7 +5755,7 @@
       "title_en": "Afoul Al Mohraqa Play — El Sawy Culturewheel",
       "eventDate": "2026-12-28",
       "eventTime": "19:30",
-      "url": "https://www.culturewheel.com/en/events/mR1Je70xnB"
+      "url": "https://www.culturewheel.com/en/events"
     },
     {
       "id": "nogoum-masreya-2026-12-30",
@@ -5764,16 +5764,16 @@
       "title_en": "Nogoum Masreya Band Live — El Sawy Culturewheel",
       "eventDate": "2026-12-30",
       "eventTime": "19:00",
-      "url": "https://www.culturewheel.com/en/events/oeD8z98xQb"
+      "url": "https://www.culturewheel.com/en/events"
     },
     {
       "id": "mohammad-mounir-2026-12-31",
       "kind": "nye",
-      "title_ar": "حفل محمد منير (سهرة رأس السنة) — ساقية الصاوي",
-      "title_en": "Mohammad Mounir New Year's Eve Concert — El Sawy Culturewheel",
+      "title_ar": "عرض عرائس ماريونيت لأغاني محمد منير (بدون حضور منير) — ساقية الصاوي",
+      "title_en": "Mohamed Mounir Songs Marionette Puppet Show (not a live Mounir concert) — El Sawy",
       "eventDate": "2026-12-31",
-      "eventTime": "20:00",
-      "url": "https://www.culturewheel.com/en/events/Lm10EZnDy7"
+      "eventTime": "19:30",
+      "url": "https://www.culturewheel.com/ar/events/Lm10EwZDy7"
     },
     {
       "id": "tablet-el-sitt-2026-12-31",
@@ -5782,7 +5782,7 @@
       "title_en": "Tablet El Sitt New Year's Eve Concert — El Sawy Culturewheel",
       "eventDate": "2026-12-31",
       "eventTime": "21:00",
-      "url": "https://www.culturewheel.com/en/events/Jz1wzZzxma"
+      "url": "https://www.culturewheel.com/en/events"
     },
     {
       "id": "badr-nour-2027-01-15",
