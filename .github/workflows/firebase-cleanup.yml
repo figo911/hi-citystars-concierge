@@ -1,0 +1,22 @@
+name: Firebase cleanup (remove blocked venues, upsert Nile boats)
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: concierge-firestore
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install firebase-admin
+      - name: Clean Firestore and upsert boats
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/firebase_cleanup.cjs
