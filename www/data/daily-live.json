@@ -5686,6 +5686,105 @@
   "team_fixtures": true,
   "theatres": [
     {
+      "id": "akher-zapheer-2026-12-19",
+      "kind": "live",
+      "title_ar": "حفل فرقة آخر زفير — ساقية الصاوي",
+      "title_en": "Akher Zapheer Band Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-19",
+      "eventTime": "19:00",
+      "url": "https://www.culturewheel.com/en/events/0gkQOZz1bl"
+    },
+    {
+      "id": "mostafa-shawky-2026-12-19",
+      "kind": "live",
+      "title_ar": "حفل مصطفى شوقي — ساقية الصاوي",
+      "title_en": "Mostafa Shawky Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-19",
+      "eventTime": "20:00",
+      "url": "https://www.culturewheel.com/en/events/lg14zdakaY"
+    },
+    {
+      "id": "papillon-band-2026-12-21",
+      "kind": "live",
+      "title_ar": "حفل فرقة بابيون — ساقية الصاوي",
+      "title_en": "Papillon Band Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-21",
+      "eventTime": "19:00",
+      "url": "https://www.culturewheel.com/en/events/WyDKz0G16P"
+    },
+    {
+      "id": "ali-el-haggar-2026-12-23",
+      "kind": "live",
+      "title_ar": "حفل علي الحجار — ساقية الصاوي",
+      "title_en": "Ali El Haggar Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-23",
+      "eventTime": "20:30",
+      "url": "https://www.culturewheel.com/en/events/7nDpW5M14o"
+    },
+    {
+      "id": "cassette-90s-2026-12-24",
+      "kind": "live",
+      "title_ar": "حفل كاسيت 90 — ساقية الصاوي",
+      "title_en": "Cassette 90s Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-24",
+      "eventTime": "19:00",
+      "url": "https://www.culturewheel.com/en/events/4GxRYZNkjy"
+    },
+    {
+      "id": "mounib-band-2026-12-26",
+      "kind": "live",
+      "title_ar": "حفل فرقة منيب بند — ساقية الصاوي",
+      "title_en": "Mounib Band Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-26",
+      "eventTime": "20:00",
+      "url": "https://www.culturewheel.com/en/events/YJ1lqZQDLm"
+    },
+    {
+      "id": "al-hadra-2026-12-27",
+      "kind": "live",
+      "title_ar": "حفل فرقة الحضرة للإنشاد الصوفي — ساقية الصاوي",
+      "title_en": "Al Hadra Sufi Chant Band Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-27",
+      "eventTime": "19:00",
+      "url": "https://www.culturewheel.com/en/events/rzDb5jj1w3"
+    },
+    {
+      "id": "afoul-al-mohraqa-2026-12-28",
+      "kind": "live",
+      "title_ar": "مسرحية أفول المحرقة — ساقية الصاوي",
+      "title_en": "Afoul Al Mohraqa Play — El Sawy Culturewheel",
+      "eventDate": "2026-12-28",
+      "eventTime": "19:30",
+      "url": "https://www.culturewheel.com/en/events/mR1Je70xnB"
+    },
+    {
+      "id": "nogoum-masreya-2026-12-30",
+      "kind": "live",
+      "title_ar": "حفل نجوم مصرية — ساقية الصاوي",
+      "title_en": "Nogoum Masreya Band Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-30",
+      "eventTime": "19:00",
+      "url": "https://www.culturewheel.com/en/events/oeD8z98xQb"
+    },
+    {
+      "id": "mohammad-mounir-2026-12-31",
+      "kind": "nye",
+      "title_ar": "حفل محمد منير (سهرة رأس السنة) — ساقية الصاوي",
+      "title_en": "Mohammad Mounir New Year's Eve Concert — El Sawy Culturewheel",
+      "eventDate": "2026-12-31",
+      "eventTime": "20:00",
+      "url": "https://www.culturewheel.com/en/events/Lm10EZnDy7"
+    },
+    {
+      "id": "tablet-el-sitt-2026-12-31",
+      "kind": "nye",
+      "title_ar": "حفل فرقة طبلة الست (سهرة رأس السنة) — ساقية الصاوي",
+      "title_en": "Tablet El Sitt New Year's Eve Concert — El Sawy Culturewheel",
+      "eventDate": "2026-12-31",
+      "eventTime": "21:00",
+      "url": "https://www.culturewheel.com/en/events/Jz1wzZzxma"
+    },
+    {
       "id": "badr-nour-2027-01-15",
       "kind": "live",
       "title_ar": "بدر نور — عرض ستاند أب كوميدي (ساقية الصاوي)",
