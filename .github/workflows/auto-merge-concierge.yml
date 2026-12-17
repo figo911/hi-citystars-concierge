@@ -44,6 +44,17 @@ jobs:
               echo "::warning::PR #$PR has invalid JSON - left for manual review"
               continue
             fi
+            # Run main's event and link check against the PR's data before merging it
+            CHK=$(mktemp -d)
+            mkdir -p "$CHK/scripts" "$CHK/www/data"
+            raw() { gh api -H "Accept: application/vnd.github.raw+json" "repos/$REPO/contents/$1?ref=$2"; }
+            raw scripts/check_events.py main > "$CHK/scripts/check_events.py"
+            raw www/index.html main > "$CHK/www/index.html"
+            raw "$FILE" "$SHA" > "$CHK/$FILE"
+            if ! (cd "$CHK" && env -u GH_TOKEN python3 scripts/check_events.py); then
+              echo "::warning::PR #$PR failed the event/link check - left for manual review"
+              continue
+            fi
             gh pr ready "$PR" --repo "$REPO" || true
             gh pr merge "$PR" --repo "$REPO" --squash --delete-branch --match-head-commit "$SHA"
             gh workflow run "Deploy Website & Build Android APK" --repo "$REPO" --ref main
