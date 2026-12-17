@@ -1895,6 +1895,7 @@
       ['play', '🎭', 'مسرحيات', 'Plays'],
       ['show', '✨', 'عروض', 'Shows'],
       ['night', '🌙', 'سهرات', 'Nightlife'],
+      ['boat', '🚢', 'مراكب عائمة', 'Nile Boats'],
       ['nye', '🎆', 'حفلات رأس السنة (31/12)', 'New Year’s Eve (Dec 31)']
     ];
     const ENT_SOURCES = [
@@ -1949,6 +1950,7 @@
       if (/عرض|\bshow\b|comed|stand-?up|كوميد|ستاند|عرائس|puppet|ماريونيت|سيرك|circus|باليه|ballet|magic|سحر|تنورة|tanoura|ليالي|nights\b/.test(ti)) c.add('show');
       if (e.kind === 'party' || /سهر|party|nightlife|disco|ديسكو|lounge|لاونج|dinner|عشاء|cruise|احتفالات|celebration/.test(ti) || srcs.includes('hotel') || srcs.includes('boats')) c.add('night');
       if (/حفل|concert|\blive\b|band|أوركسترا|orchestra|symphon|choir|كورال|tribute|إنشاد|طرب|tarab|recital|festival|مهرجان/.test(ti)) c.add('concert');
+      if (srcs.includes('boats')) c.add('boat');
       if (/عرائس|puppet|marionette|ماريونيت/.test(ti)) c.delete('concert');
       if (![...c].some(k => k !== 'nye') ) c.add(e._src === 'th' ? 'show' : 'concert');
       return [...c];
