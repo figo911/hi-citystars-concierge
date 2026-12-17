@@ -2003,7 +2003,7 @@
         return chip('data-entsrc', 'ent-src-btn', k, state.entSource === k, `${ic} ${isAr ? ar : en}`.trim(), n);
       }).join('');
 
-      const catPill = { concert: ['🎤', 'حفل', 'Concert'], play: ['🎭', 'مسرحية', 'Play'], show: ['✨', 'عرض', 'Show'], night: ['🌙', 'سهرة', 'Night'], nye: ['🎆', 'رأس السنة', 'NYE'] };
+      const catPill = { concert: ['🎤', 'حفل', 'Concert'], play: ['🎭', 'مسرحية', 'Play'], show: ['✨', 'عرض', 'Show'], night: ['🌙', 'سهرة', 'Night'], boat: ['🚢', 'مركب نيلي', 'Nile boat'], nye: ['🎆', 'رأس السنة', 'NYE'] };
       const dayLabel = d => {
         if (!d) return isAr ? 'بدون تاريخ محدد — راجع المصدر' : 'No fixed date — check the source';
         return new Date(d + 'T00:00:00Z').toLocaleDateString(isAr ? 'ar-EG' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
