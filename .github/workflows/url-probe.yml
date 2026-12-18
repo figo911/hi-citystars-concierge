@@ -1,0 +1,20 @@
+name: url-probe
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "URLs separated by spaces"
+        required: true
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe
+        env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          for u in $URLS; do
+            code=$(curl -sL -o /tmp/b.html -w '%{http_code}' -A 'Mozilla/5.0' --max-time 25 "$u" || echo ERR)
+            t=$(grep -oi '<title[^>]*>[^<]*' /tmp/b.html 2>/dev/null | head -1 | cut -c1-90)
+            echo "$code | $u | $t"
+          done
