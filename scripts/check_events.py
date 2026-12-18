@@ -27,14 +27,18 @@ def check(item):
     url, name = item
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36'})
     try:
-        with urllib.request.urlopen(req, timeout=25) as r: return r.status, url, name
+        with urllib.request.urlopen(req, timeout=25) as r:
+            body = r.read(300000).decode('utf-8', 'ignore')
+            t = re.search(r'<title[^>]*>(.*?)</title>', body, re.S | re.I)
+            if r.status == 200 and t and re.search(r'\b404\b|not found|page not found', t.group(1), re.I): return 'SOFT404', url, name
+            return r.status, url, name
     except urllib.error.HTTPError as e: return e.code, url, name
     except urllib.error.URLError as e:
         return ('DNS' if isinstance(e.reason, socket.gaierror) else 'unknown: ' + str(e.reason)[:80]), url, name
     except Exception as e: return 'unknown: ' + type(e).__name__, url, name
 with ThreadPoolExecutor(8) as ex:
     for st, url, name in ex.map(check, links.items()):
-        dead = st in (404, 410, 'DNS')
+        dead = st in (404, 410, 'DNS', 'SOFT404')
         print('DEAD' if dead else 'ok  ' if st == 200 else '??  ', st, name, url)
         if dead: bad.append(f'{name}: dead link ({st}) {url}')
 print(f'\n{len(links)} links checked, {len(bad)} problems')
