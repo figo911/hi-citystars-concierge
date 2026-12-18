@@ -1,9 +1,9 @@
 {
-  "updated_cairo": "2026-12-18 08:57",
+  "updated_cairo": "2026-12-18 17:40",
   "today_cairo": "2026-12-18",
   "weather": {
-    "ar": "مدينة نصر: 12°م · فرصة أمطار 0%",
-    "en": "Nasr City: 12°C · 0% rain chance"
+    "ar": "مدينة نصر: 18°م · فرصة أمطار 0%",
+    "en": "Nasr City: 18°C · 0% rain chance"
   },
   "matches": [
     {
@@ -841,6 +841,50 @@
       "away_en": "Brentford",
       "away_ar": "برينتفورد",
       "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v3/Competitors/63"
+    },
+    {
+      "id": "live_365_4925159",
+      "sid": "live_365_4925159",
+      "t": "other_cups",
+      "status": "upcoming",
+      "date": "2027-01-06",
+      "time": "16:00",
+      "score": "vs",
+      "comp_en": "Copa del Rey - Round of 16",
+      "comp_ar": "كأس ملك إسبانيا - دور الـ 16",
+      "round_en": "",
+      "round_ar": "",
+      "channel": "—",
+      "commentator_ar": "حسب القناة الناقلة",
+      "commentator_en": "Per Broadcaster",
+      "home_en": "CE Europa",
+      "home_ar": "يوروبا",
+      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v2/Competitors/13902",
+      "away_en": "Real Madrid",
+      "away_ar": "ريال مدريد",
+      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v10/Competitors/131"
+    },
+    {
+      "id": "live_365_4925161",
+      "sid": "live_365_4925161",
+      "t": "other_cups",
+      "status": "upcoming",
+      "date": "2027-01-06",
+      "time": "16:00",
+      "score": "vs",
+      "comp_en": "Copa del Rey - Round of 16",
+      "comp_ar": "كأس ملك إسبانيا - دور الـ 16",
+      "round_en": "",
+      "round_ar": "",
+      "channel": "—",
+      "commentator_ar": "حسب القناة الناقلة",
+      "commentator_en": "Per Broadcaster",
+      "home_en": "Sporting Gijon",
+      "home_ar": "سبورتينج خيخون",
+      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v1/Competitors/153",
+      "away_en": "Barcelona",
+      "away_ar": "برشلونة",
+      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v9/Competitors/132"
     },
     {
       "id": "live_365_4741909",
