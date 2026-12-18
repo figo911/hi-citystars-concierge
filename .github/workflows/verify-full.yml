@@ -3,14 +3,36 @@ name: Verify all event links and images
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/verify_full.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: verify-report
-          path: out/
+      - name: Make PNG thumbnails for review
+        run: |
+          pip install pillow >/dev/null 2>&1 || true
+          python3 - <<'PY'
+          import glob, os
+          from PIL import Image
+          os.makedirs('pub', exist_ok=True)
+          for f in glob.glob('out/img/*') + glob.glob('out/og/*'):
+              try:
+                  im = Image.open(f).convert('RGB'); im.thumbnail((700, 700))
+                  im.save('pub/' + f.replace('out/', '').replace('/', '_').rsplit('.', 1)[0] + '.png')
+              except Exception as e:
+                  print('skip', f, e)
+          PY
+          cp out/report.txt pub/report.txt
+      - name: Publish review files to verify-artifacts branch
+        run: |
+          cd pub
+          git init -q -b verify-artifacts
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "verification artifacts"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" verify-artifacts
