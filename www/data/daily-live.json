@@ -1,5 +1,5 @@
 {
-  "updated_cairo": "2026-12-19 08:50",
+  "updated_cairo": "2026-12-19 15:23",
   "today_cairo": "2026-12-19",
   "weather": {
     "ar": "مدينة نصر: 12°م · فرصة أمطار 0%",
@@ -5706,6 +5706,26 @@
       "price": "From 450 EGP"
     },
     {
+      "id": "daniel-sami-2026-12-20",
+      "kind": "live",
+      "title_ar": "حفل دانيال سامي — ساقية الصاوي",
+      "title_en": "Daniel Sami Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-20",
+      "eventTime": "19:00",
+      "url": "https://www.culturewheel.com/en/events/daniel-sami",
+      "price": "From 250 EGP"
+    },
+    {
+      "id": "mariam-talaat-2026-12-20",
+      "kind": "live",
+      "title_ar": "حفل مريم طلعت — ساقية الصاوي",
+      "title_en": "Mariam Talaat Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-20",
+      "eventTime": "19:30",
+      "url": "https://www.culturewheel.com/en/events/mariam-talaat",
+      "price": "From 350 EGP"
+    },
+    {
       "id": "papillon-band-2026-12-21",
       "kind": "live",
       "title_ar": "حفل فرقة بابيون — ساقية الصاوي",
@@ -5736,6 +5756,36 @@
       "price": "From 400 EGP"
     },
     {
+      "id": "ali-quandil-2026-12-25",
+      "kind": "live",
+      "title_ar": "حفل علي قنديل — ساقية الصاوي",
+      "title_en": "Ali Quandil Stand-Up Comedy Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-25",
+      "eventTime": "20:00",
+      "url": "https://www.culturewheel.com/en/events/ali-quandil",
+      "price": "From 400 EGP"
+    },
+    {
+      "id": "karim-heraje-2026-12-25",
+      "kind": "live",
+      "title_ar": "حفل كريم حراجي — ساقية الصاوي",
+      "title_en": "Karim Heraje Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-25",
+      "eventTime": "20:00",
+      "url": "https://www.culturewheel.com/en/events/karim-heraje",
+      "price": "From 300 EGP"
+    },
+    {
+      "id": "cassette-band-2026-12-26",
+      "kind": "live",
+      "title_ar": "حفل فرقة كاسيت — ساقية الصاوي",
+      "title_en": "Cassette Band Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-26",
+      "eventTime": "19:00",
+      "url": "https://www.culturewheel.com/en/events/cassette-band",
+      "price": "From 200 EGP"
+    },
+    {
       "id": "mounib-band-2026-12-26",
       "kind": "live",
       "title_ar": "حفل فرقة منيب بند — ساقية الصاوي",
@@ -5764,6 +5814,26 @@
       "eventTime": "19:30",
       "url": "https://www.culturewheel.com/en/events/mR1Je70xnB",
       "price": "From 100 EGP"
+    },
+    {
+      "id": "moamen-khaled-2026-12-28",
+      "kind": "live",
+      "title_ar": "حفل مؤمن خالد — ساقية الصاوي",
+      "title_en": "Moamen Khaled Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-28",
+      "eventTime": "20:00",
+      "url": "https://www.culturewheel.com/en/events/moamen-khaled",
+      "price": "From 250 EGP"
+    },
+    {
+      "id": "aya-akil-2026-12-29",
+      "kind": "live",
+      "title_ar": "حفل آية عقيل — ساقية الصاوي",
+      "title_en": "Aya Akil Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-29",
+      "eventTime": "20:00",
+      "url": "https://www.culturewheel.com/en/events/aya-akil",
+      "price": "From 200 EGP"
     },
     {
       "id": "nogoum-masreya-2026-12-30",
