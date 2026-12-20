@@ -1,5 +1,5 @@
 {
-  "updated_cairo": "2026-12-19 17:35",
+  "updated_cairo": "2026-12-20 12:00",
   "today_cairo": "2026-12-19",
   "weather": {
     "ar": "مدينة نصر: 17°م · فرصة أمطار 0%",
@@ -5706,6 +5706,43 @@
       "price": "From 450 EGP"
     },
     {
+      "id": "min-nisf-al-aql-2026-12-20",
+      "kind": "live",
+      "title_ar": "ندوة من نصف العقل إلى العقل الكامل — ساقية الصاوي",
+      "title_en": "Min Nisf Al Aql Ila Al Aql Al Kamel — El Sawy Culturewheel",
+      "eventDate": "2026-12-20",
+      "eventTime": "18:00",
+      "url": "https://www.culturewheel.com/en/events/0gkQOWz1bl"
+    },
+    {
+      "id": "daniel-sami-2026-12-20",
+      "kind": "live",
+      "title_ar": "حفل دانيال سامي — ساقية الصاوي",
+      "title_en": "Daniel Sami Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-20",
+      "eventTime": "19:00",
+      "url": "https://www.culturewheel.com/en/events/4bkVz3mklB"
+    },
+    {
+      "id": "mariam-talaat-2026-12-20",
+      "kind": "live",
+      "title_ar": "حفل مريم طلعت — ساقية الصاوي",
+      "title_en": "Mariam Talaat Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-20",
+      "eventTime": "19:30",
+      "url": "https://www.culturewheel.com/en/events/Zzkj4oe192"
+    },
+    {
+      "id": "bimp-lizikit-soad-2026-12-20",
+      "kind": "live",
+      "title_ar": "حفل بينب ليزيكيت وسعاد (ترييوت سيستم أوف أ داون) — كايرو جاز كلوب العجوزة",
+      "title_en": "Bimp Lizikit & So3ad (System of a Down Tribute) — Cairo Jazz Club Agouza",
+      "eventDate": "2026-12-20",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/bimp-lizikit-soad-system-of-a-down-tribute-2026-12-20",
+      "img": "https://data.kairooo.com/event-pictures/bimp-lizikit-soad-system-of-a-down-tribute-2026-12-20.webp?v=1797253401779"
+    },
+    {
       "id": "papillon-band-2026-12-21",
       "kind": "live",
       "title_ar": "حفل فرقة بابيون — ساقية الصاوي",
@@ -5714,6 +5751,86 @@
       "eventTime": "19:00",
       "url": "https://www.culturewheel.com/en/events/WyDKz0G16P",
       "price": "From 200 EGP"
+    },
+    {
+      "id": "andromida-boom-room-2026-12-21",
+      "kind": "live",
+      "title_ar": "حفل أندروميدا (ترييوت بينك فلويد) — بوم روم التجمع",
+      "title_en": "Andromida (Pink Floyd Tribute) — Boom Room New Cairo",
+      "eventDate": "2026-12-21",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/andromida-x-boom-room-2026-12-21",
+      "img": "https://data.kairooo.com/event-pictures/andromida-x-boom-room-2026-12-21.webp?v=1795784523566"
+    },
+    {
+      "id": "casino-badia-2026-12-21",
+      "kind": "live",
+      "title_ar": "حفل كازينو بديعة — جراموفون الزمالك",
+      "title_en": "Casino Badi3a Live — Gramophone Zamalek",
+      "eventDate": "2026-12-21",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/casino-badia-2026-12-21",
+      "img": "https://data.kairooo.com/event-pictures/casino-badia-2026-12-21.webp?v=1796648513162"
+    },
+    {
+      "id": "fairouz-sinatra-gaby-bishara-2026-12-22",
+      "kind": "live",
+      "title_ar": "حفل فيروز وسيناترا مع جابي بشارة — بوم روم التجمع",
+      "title_en": "Fairouz × Sinatra with Gaby Bishara — Boom Room New Cairo",
+      "eventDate": "2026-12-22",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/fairouz-sinatra-with-gaby-bishara-at-boom-room-2026-12-22",
+      "img": "https://data.kairooo.com/event-pictures/fairouz-sinatra-with-gaby-bishara-at-boom-room-2026-12-22.webp?v=1795784523566"
+    },
+    {
+      "id": "christmas-gala-el-hadidi-2026-12-22",
+      "kind": "live",
+      "title_ar": "حفل الكريسماس - جالا الحديدي — دار الأوبرا المصرية",
+      "title_en": "Christmas Concert - Gala El Hadidi — Cairo Opera House",
+      "eventDate": "2026-12-22",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/christmas-concert-gala-el-hadidi-2026-12-22",
+      "img": "https://data.kairooo.com/event-pictures/christmas-concert-gala-el-hadidi-2026-12-22.webp?v=1796487300062"
+    },
+    {
+      "id": "komedy-koshk-2026-12-22",
+      "kind": "live",
+      "title_ar": "عرض كوميدي كوشك — كايرو جاز كلوب 610 الشيخ زايد",
+      "title_en": "Komedy Koshk — Cairo Jazz Club 610 Sheikh Zayed",
+      "eventDate": "2026-12-22",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/komedy-koshk-2026-12-22",
+      "img": "https://data.kairooo.com/event-pictures/komedy-koshk-2026-12-22.webp?v=1796821316483"
+    },
+    {
+      "id": "cassette-90-gramophone-2026-12-23",
+      "kind": "live",
+      "title_ar": "حفل كاسيت 90 — جراموفون الزمالك",
+      "title_en": "Cassette 90 Live — Gramophone Zamalek",
+      "eventDate": "2026-12-23",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/cast-90-2026-12-23",
+      "img": "https://data.kairooo.com/event-pictures/cast-90-2026-12-23.webp?v=1796648513162"
+    },
+    {
+      "id": "gat-saleema-2026-12-23",
+      "kind": "live",
+      "title_ar": "مسرحية جات سليمة — مسرح الفلكي وسط البلد",
+      "title_en": "Gat Saleema Play — Falaki Theater Downtown",
+      "eventDate": "2026-12-23",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/gat-saleema-2026-12-23-v2",
+      "img": "https://data.kairooo.com/event-pictures/gat-saleema-2026-12-23-v2.webp?v=1797598936246"
+    },
+    {
+      "id": "neveen-allouba-christmas-2026-12-23",
+      "kind": "live",
+      "title_ar": "حفل نيفين علوبة وأصدقائها للكريسماس — مسرح الجمهورية",
+      "title_en": "Neveen Allouba & Friends Christmas Concert — Gomhouria Theatre",
+      "eventDate": "2026-12-23",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/neveen-allouba-friends-christmas-concert-2026-12-23",
+      "img": "https://data.kairooo.com/event-pictures/neveen-allouba-friends-christmas-concert-2026-12-23.webp?v=1796746241691"
     },
     {
       "id": "ali-el-haggar-2026-12-23",
@@ -5734,6 +5851,83 @@
       "eventTime": "19:00",
       "url": "https://www.culturewheel.com/en/events/4GxRYZNkjy",
       "price": "From 400 EGP"
+    },
+    {
+      "id": "mevlevi-nights-2026-12-24",
+      "kind": "live",
+      "title_ar": "ليالي المولوية — بيت السحيمي / الربع القاهرة الفاطمية",
+      "title_en": "Mevlevi Nights — El Rab3 Islamic Cairo",
+      "eventDate": "2026-12-24",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/mevlevi-nights-2026-12-24",
+      "img": "https://data.kairooo.com/event-pictures/mevlevi-nights-2026-12-10.webp?v=1796206394355"
+    },
+    {
+      "id": "king-lear-national-theater-2026-12-24",
+      "kind": "live",
+      "title_ar": "مسرحية الملك لير (بطولة يحيى الفخراني) — المسرح القومي بالعتبة",
+      "title_en": "King Lear Play (Starring Yehia El Fakharany) — National Theater",
+      "eventDate": "2026-12-24",
+      "eventTime": "21:00",
+      "url": "https://www.kairooo.com/event/king-lear-2026-12-24-v3",
+      "img": "https://data.kairooo.com/event-pictures/king-lear-2026-12-24-v2.webp?v=1797591253450"
+    },
+    {
+      "id": "marwan-pablo-madinaty-2026-12-25",
+      "kind": "live",
+      "title_ar": "حفل مروان بابلو — أوبن إير مول مدينتي",
+      "title_en": "Marwan Pablo Live — Open Air Mall Madinaty",
+      "eventDate": "2026-12-25",
+      "eventTime": "18:00",
+      "url": "https://www.kairooo.com/event/marwan-pablo-2026-12-25",
+      "img": "https://data.kairooo.com/event-pictures/marwan-pablo-2026-12-25.webp?v=1796782732030"
+    },
+    {
+      "id": "safa-alhelaly-rabab-2026-12-25",
+      "kind": "live",
+      "title_ar": "حفل صفاء الهلالي (سهرة الربابة) — تكية مسافر القاهرة الفاطمية",
+      "title_en": "Safa Alhelaly - Lady of Rabab — Takiyyat Musafir Islamic Cairo",
+      "eventDate": "2026-12-25",
+      "eventTime": "18:00",
+      "url": "https://www.kairooo.com/event/safa-alhelaly-lady-of-rabab-2026-12-25",
+      "img": "https://data.kairooo.com/event-pictures/safa-alhelaly-lady-of-rabab-2026-12-25.webp?v=1797196757913"
+    },
+    {
+      "id": "sheikh-mostafa-ismail-2026-12-25",
+      "kind": "live",
+      "title_ar": "ليلة فى حب فضيلة الشيخ مصطفى إسماعيل — ساقية الصاوي",
+      "title_en": "A Night in Love of Sheikh Mostafa Ismail — El Sawy Culturewheel",
+      "eventDate": "2026-12-25",
+      "eventTime": "19:00",
+      "url": "https://www.culturewheel.com/en/events/4Bk7Mv01Xg"
+    },
+    {
+      "id": "ali-quandil-2026-12-25",
+      "kind": "live",
+      "title_ar": "عرض علي قنديل (ستاند أب كوميدي) — ساقية الصاوي",
+      "title_en": "Ali Quandil Stand-Up Comedy — El Sawy Culturewheel",
+      "eventDate": "2026-12-25",
+      "eventTime": "20:00",
+      "url": "https://www.culturewheel.com/en/events/LRDg6wE1m7"
+    },
+    {
+      "id": "karim-heraje-2026-12-25",
+      "kind": "live",
+      "title_ar": "حفل كريم حراجى — ساقية الصاوي",
+      "title_en": "Karim Heraje Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-25",
+      "eventTime": "20:00",
+      "url": "https://www.culturewheel.com/en/events/brx3APZDEp"
+    },
+    {
+      "id": "christmas-symphony-hos-erof-2026-12-25",
+      "kind": "live",
+      "title_ar": "حفل السيمفونية لعيد الميلاد - كورال هوس إيروف — مسرح الجمهورية",
+      "title_en": "The Christmas Symphony - Hos Erof Choir — Gomhouria Theatre",
+      "eventDate": "2026-12-25",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/the-christmas-symphony-hos-erof-choir-2026-12-25",
+      "img": "https://data.kairooo.com/event-pictures/the-christmas-symphony-hos-erof-choir-2026-12-25.webp?v=1796487175550"
     },
     {
       "id": "mounib-band-2026-12-26",
@@ -5766,6 +5960,33 @@
       "price": "From 100 EGP"
     },
     {
+      "id": "moamen-khaled-2026-12-28",
+      "kind": "live",
+      "title_ar": "حفل مؤمن خالد — ساقية الصاوي",
+      "title_en": "Moamen Khaled Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-28",
+      "eventTime": "20:00",
+      "url": "https://www.culturewheel.com/en/events/OG1P0MY1JB"
+    },
+    {
+      "id": "nawader-al-azkiya-2026-12-29",
+      "kind": "live",
+      "title_ar": "عرض نوادر الأذكياء — ساقية الصاوي",
+      "title_en": "Nawader Al Azkiya Show — El Sawy Culturewheel",
+      "eventDate": "2026-12-29",
+      "eventTime": "18:00",
+      "url": "https://www.culturewheel.com/en/events/jzk9vJWxA8"
+    },
+    {
+      "id": "aya-akil-2026-12-29",
+      "kind": "live",
+      "title_ar": "حفل آية عقيل — ساقية الصاوي",
+      "title_en": "Aya Akil Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-29",
+      "eventTime": "20:00",
+      "url": "https://www.culturewheel.com/en/events/6bk6GWjx3L"
+    },
+    {
       "id": "nogoum-masreya-2026-12-30",
       "kind": "live",
       "title_ar": "حفل نجوم مصرية — ساقية الصاوي",
@@ -5776,6 +5997,26 @@
       "price": "From 250 EGP"
     },
     {
+      "id": "wust-el-balad-album-launch-2026-12-30",
+      "kind": "live",
+      "title_ar": "حفل إطلاق ألبوم وسط البلد — كايرو جاز كلوب 610 الشيخ زايد",
+      "title_en": "Wust El Balad Album Launch — Cairo Jazz Club 610 Sheikh Zayed",
+      "eventDate": "2026-12-30",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/wust-el-balad-album-launch-2026-12-30",
+      "img": "https://data.kairooo.com/event-pictures/wust-el-balad-album-launch-2026-12-30.webp?v=1797598940662"
+    },
+    {
+      "id": "new-capital-arena-countdown-2026-12-31",
+      "kind": "nye",
+      "title_ar": "مهرجان العد التنازلي - العاصمة الإدارية (تامر عاشور، هيفاء وهبي، سانت ليفانت) — نيو كابيتال أرينا",
+      "title_en": "New Capital Arena Countdown Festival (Tamer Ashour, Haifa Wehbe, Saint Levant) — New Capital Arena",
+      "eventDate": "2026-12-31",
+      "eventTime": "16:00",
+      "url": "https://www.kairooo.com/event/new-capital-arena-countdown-festival-2026-12-31",
+      "img": "https://data.kairooo.com/event-pictures/new-capital-arena-countdown-festival-2026-12-31.webp?v=1797340942966"
+    },
+    {
       "id": "mohammad-mounir-2026-12-31",
       "kind": "nye",
       "title_ar": "عرض عرائس ماريونيت لأغاني محمد منير (بدون حضور منير) — ساقية الصاوي",
@@ -5784,6 +6025,16 @@
       "eventTime": "20:00",
       "url": "https://www.culturewheel.com/en/events/Lm10EZnDy7",
       "price": "From 150 EGP"
+    },
+    {
+      "id": "x-concert-ahmed-saad-pousi-2026-12-31",
+      "kind": "nye",
+      "title_ar": "حفل رأس السنة: أحمد سعد، بوسي وليجي سي — ستاد 30 يونيو",
+      "title_en": "New Year's Eve X Concert (Ahmed Saad, Pousi & Lege-Cy) — 30 June Stadium",
+      "eventDate": "2026-12-31",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/x-concert-ahmed-saad-pousi-lege-cy-2026-12-31",
+      "img": "https://data.kairooo.com/event-pictures/x-concert-ahmed-saad-pousi-lege-cy-2026-12-31.webp?v=1796704282641"
     },
     {
       "id": "tablet-el-sitt-2026-12-31",
