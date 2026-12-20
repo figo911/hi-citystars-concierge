@@ -1,9 +1,9 @@
 {
-  "updated_cairo": "2026-12-20 08:51",
+  "updated_cairo": "2026-12-20 17:38",
   "today_cairo": "2026-12-20",
   "weather": {
-    "ar": "مدينة نصر: 10°م · فرصة أمطار 0%",
-    "en": "Nasr City: 10°C · 0% rain chance"
+    "ar": "مدينة نصر: 18°م · فرصة أمطار 0%",
+    "en": "Nasr City: 18°C · 0% rain chance"
   },
   "matches": [
     {
@@ -887,28 +887,6 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v9/Competitors/5457"
     },
     {
-      "id": "live_365_4886713",
-      "sid": "live_365_4886713",
-      "t": "caf_cc",
-      "status": "upcoming",
-      "date": "2027-01-08",
-      "time": "19:00",
-      "score": "vs",
-      "comp_en": "CAF Confederation Cup",
-      "comp_ar": "الكونفدرالية الافريقية",
-      "round_en": "",
-      "round_ar": "",
-      "channel": "beIN SPORTS",
-      "commentator_ar": "حسب القناة الناقلة",
-      "commentator_en": "Per Broadcaster",
-      "home_en": "Raja Casablanca",
-      "home_ar": "الرجاء البيضاوي",
-      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v1/Competitors/8204",
-      "away_en": "Al Ahly",
-      "away_ar": "الأهلي",
-      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v20/Competitors/8200"
-    },
-    {
       "id": "live_365_4886666",
       "sid": "live_365_4886666",
       "t": "caf_cl",
@@ -995,6 +973,28 @@
       "away_en": "Arsenal",
       "away_ar": "أرسنال",
       "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v8/Competitors/104"
+    },
+    {
+      "id": "live_365_4886713",
+      "sid": "live_365_4886713",
+      "t": "caf_cc",
+      "status": "upcoming",
+      "date": "2027-01-09",
+      "time": "21:00",
+      "score": "vs",
+      "comp_en": "CAF Confederation Cup",
+      "comp_ar": "الكونفدرالية الافريقية",
+      "round_en": "",
+      "round_ar": "",
+      "channel": "beIN SPORTS",
+      "commentator_ar": "حسب القناة الناقلة",
+      "commentator_en": "Per Broadcaster",
+      "home_en": "Raja Casablanca",
+      "home_ar": "الرجاء البيضاوي",
+      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v1/Competitors/8204",
+      "away_en": "Al Ahly",
+      "away_ar": "الأهلي",
+      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v20/Competitors/8200"
     },
     {
       "id": "live_365_4750724",
@@ -1217,28 +1217,6 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v3/Competitors/12135"
     },
     {
-      "id": "live_365_4886707",
-      "sid": "live_365_4886707",
-      "t": "caf_cc",
-      "status": "upcoming",
-      "date": "2027-01-15",
-      "time": "19:00",
-      "score": "vs",
-      "comp_en": "CAF Confederation Cup",
-      "comp_ar": "الكونفدرالية الافريقية",
-      "round_en": "",
-      "round_ar": "",
-      "channel": "beIN SPORTS",
-      "commentator_ar": "حسب القناة الناقلة",
-      "commentator_en": "Per Broadcaster",
-      "home_en": "Primeiro De Agosto",
-      "home_ar": "بريميرو دي اوجوستو",
-      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v1/Competitors/18408",
-      "away_en": "Al Ahly",
-      "away_ar": "الأهلي",
-      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v20/Competitors/8200"
-    },
-    {
       "id": "live_365_4886659",
       "sid": "live_365_4886659",
       "t": "caf_cl",
@@ -1369,6 +1347,28 @@
       "away_en": "Arsenal",
       "away_ar": "أرسنال",
       "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v8/Competitors/104"
+    },
+    {
+      "id": "live_365_4886707",
+      "sid": "live_365_4886707",
+      "t": "caf_cc",
+      "status": "upcoming",
+      "date": "2027-01-16",
+      "time": "18:00",
+      "score": "vs",
+      "comp_en": "CAF Confederation Cup",
+      "comp_ar": "الكونفدرالية الافريقية",
+      "round_en": "",
+      "round_ar": "",
+      "channel": "beIN SPORTS",
+      "commentator_ar": "حسب القناة الناقلة",
+      "commentator_en": "Per Broadcaster",
+      "home_en": "Primeiro De Agosto",
+      "home_ar": "بريميرو دي اوجوستو",
+      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v1/Competitors/18408",
+      "away_en": "Al Ahly",
+      "away_ar": "الأهلي",
+      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v20/Competitors/8200"
     },
     {
       "id": "live_365_4735163",
