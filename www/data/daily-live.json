@@ -5961,6 +5961,67 @@
       "cat_ar": "أمسية ثقافية",
       "cat_en": "Cultural Evening",
       "url": "https://cairoopera.org/en/calendar/cultural-evening-spirits-in-the-city-1-1-2027/"
+    },
+    {
+      "id": "king-lear-national-theater-2026-12-24",
+      "kind": "live",
+      "eventDate": "2026-12-24",
+      "eventTime": "21:00",
+      "title_ar": "مسرحية «الملك لير» بطولة يحيى الفخراني — المسرح القومي بالعتبة",
+      "title_en": "King Lear (starring Yehia El Fakharany) — National Theatre, Ataba",
+      "venue_ar": "المسرح القومي، العتبة، القاهرة",
+      "venue_en": "National Theatre, Ataba, Cairo",
+      "date_ar": "الخميس 24 ديسمبر 2026 · 9:00 م",
+      "date_en": "Thu Dec 24, 2026 · 9:00 PM",
+      "price": "60–110 EGP",
+      "cat_ar": "مسرحية",
+      "cat_en": "Theatre Play",
+      "url": "https://www.masrawy.com/arts/zoom/details/2026/12/17/3095482/"
+    },
+    {
+      "id": "neveen-allouba-christmas-2026-12-23",
+      "kind": "christmas",
+      "eventDate": "2026-12-23",
+      "title_ar": "حفل الكريسماس — نيفين علوبة والأصدقاء — مسرح الجمهورية",
+      "title_en": "Christmas Concert — Neveen Allouba & Friends — Gomhouria Theatre",
+      "venue_ar": "مسرح الجمهورية، القاهرة",
+      "venue_en": "Gomhouria Theatre, Cairo",
+      "date_ar": "الأربعاء 23 ديسمبر 2026",
+      "date_en": "Wed Dec 23, 2026",
+      "price": "Opera Box Office",
+      "cat_ar": "حفل كريسماس",
+      "cat_en": "Christmas Concert",
+      "url": "https://shbabbek.com/show/289665"
+    },
+    {
+      "id": "nawader-al-azkiya-2026-12-29",
+      "kind": "live",
+      "eventDate": "2026-12-29",
+      "title_ar": "ندوة «نوادر الأذكياء» — ساقية الصاوي",
+      "title_en": "Nawader Al Azkiya Seminar — El Sawy Culturewheel",
+      "venue_ar": "ساقية الصاوي، الزمالك",
+      "venue_en": "El Sawy Culturewheel (Zamalek)",
+      "date_ar": "الثلاثاء 29 ديسمبر 2026",
+      "date_en": "Tue Dec 29, 2026",
+      "price": "El Sawy Box Office",
+      "cat_ar": "ندوة",
+      "cat_en": "Seminar",
+      "url": "https://sah24.co/show772641952.html"
+    },
+    {
+      "id": "new-capital-arena-nye-2026-12-31",
+      "kind": "nye",
+      "eventDate": "2026-12-31",
+      "title_ar": "حفلات رأس السنة بالعاصمة الجديدة — تامر عاشور وهيفاء وهبي وسانت ليفانت",
+      "title_en": "New Year's Eve in the New Capital — Tamer Ashour, Haifa Wehbe & Saint Levant",
+      "venue_ar": "العاصمة الإدارية الجديدة",
+      "venue_en": "New Administrative Capital",
+      "date_ar": "الخميس 31 ديسمبر 2026",
+      "date_en": "Thu Dec 31, 2026",
+      "price": "From 1500 EGP",
+      "cat_ar": "حفل رأس السنة",
+      "cat_en": "New Year's Eve Concert",
+      "url": "https://www.egypttelegraph.com/news/306038"
     }
   ]
 }
