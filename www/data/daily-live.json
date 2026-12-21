@@ -5828,37 +5828,6 @@
       "price": "El Sawy Box Office"
     },
     {
-      "id": "gomhoor-yoghanni-2026-12-31",
-      "kind": "nye",
-      "title_ar": "حفل «الجمهور يغني» (رأس السنة) — مسرح تياترو 90، القاهرة الجديدة",
-      "title_en": "\"El Gomhoor Yoghanni\" New Year's Eve — Teatro 90, New Cairo",
-      "eventDate": "2026-12-31",
-      "eventTime": "20:00",
-      "url": "https://www.cairomubasher.com/257980",
-      "price": "From 500 EGP",
-      "venue_ar": "تياترو 90، التجمع الخامس، القاهرة الجديدة",
-      "venue_en": "Teatro 90, Fifth Settlement, New Cairo",
-      "date_ar": "الخميس 31 ديسمبر 2026 · 8:00 م",
-      "date_en": "Thu Dec 31, 2026 · 8:00 PM",
-      "cat_ar": "حفل رأس السنة",
-      "cat_en": "New Year's Eve Concert"
-    },
-    {
-      "id": "ahmed-saad-2026-12-31",
-      "kind": "nye",
-      "title_ar": "حفل أحمد سعد وبوسي وليجي سي (رأس السنة) — استاد 30 يونيو، التجمع الخامس",
-      "title_en": "Ahmed Saad, Bosy & Lege-Cy New Year's Eve — 30 June Stadium, New Cairo",
-      "eventDate": "2026-12-31",
-      "url": "https://www.egypttelegraph.com/news/306038",
-      "price": "From 1500 EGP",
-      "venue_ar": "استاد 30 يونيو، التجمع الخامس",
-      "venue_en": "30 June Stadium, Fifth Settlement",
-      "date_ar": "الخميس 31 ديسمبر 2026",
-      "date_en": "Thu Dec 31, 2026",
-      "cat_ar": "حفل رأس السنة",
-      "cat_en": "New Year's Eve Concert"
-    },
-    {
       "id": "opera-spirits-in-the-city-2027-01-01",
       "kind": "opera",
       "title_ar": "أمسية ثقافية: أرواح في المدينة — المسرح الصغير، دار الأوبرا",
