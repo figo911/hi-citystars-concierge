@@ -5945,6 +5945,22 @@
       "date_en": "Thu Dec 31, 2026",
       "cat_ar": "حفل رأس السنة",
       "cat_en": "New Year's Eve Concert"
+    },
+    {
+      "id": "opera-spirits-in-the-city-2027-01-01",
+      "kind": "opera",
+      "title_ar": "أمسية ثقافية: أرواح في المدينة — المسرح الصغير، دار الأوبرا",
+      "title_en": "Cultural Evening: Spirits in the City — Cairo Opera Small Hall",
+      "eventDate": "2027-01-01",
+      "eventTime": "18:00",
+      "venue_ar": "المسرح الصغير، دار الأوبرا بالزمالك",
+      "venue_en": "Small Hall, Cairo Opera House (Zamalek)",
+      "date_ar": "الجمعة 1 يناير 2027 · 6:00 م",
+      "date_en": "Fri Jan 1, 2027 · 6:00 PM",
+      "price": "Opera Box Office",
+      "cat_ar": "أمسية ثقافية",
+      "cat_en": "Cultural Evening",
+      "url": "https://cairoopera.org/en/calendar/cultural-evening-spirits-in-the-city-1-1-2027/"
     }
   ]
 }
