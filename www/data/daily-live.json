@@ -1,5 +1,5 @@
 {
-  "updated_cairo": "2026-12-20 17:38",
+  "updated_cairo": "2026-12-21 12:00",
   "today_cairo": "2026-12-20",
   "weather": {
     "ar": "مدينة نصر: 18°م · فرصة أمطار 0%",
@@ -5733,6 +5733,50 @@
       "eventDate": "2027-01-16",
       "eventTime": "19:00",
       "url": "https://www.culturewheel.com/en/events/W8kWW4EkR6"
+    },
+    {
+      "id": "andromida-2026-12-21",
+      "kind": "live",
+      "title_ar": "حفل أندروميدا (تريبيوت بينك فلويد) — بووم روم",
+      "title_en": "Andromida (Pink Floyd Tribute) — Boom Room",
+      "eventDate": "2026-12-21",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/andromida-x-boom-room-2026-12-21",
+      "price": "450 EGP",
+      "img": "https://data.kairooo.com/event-pictures/andromida-x-boom-room-2026-12-21-sm.webp?v=1795784523566"
+    },
+    {
+      "id": "christmas-concert-gala-el-hadidi-2026-12-22",
+      "kind": "live",
+      "title_ar": "حفل جالا الحديدي - حفل عيد الميلاد — دار الأوبرا المصرية",
+      "title_en": "Christmas Concert - Gala El Hadidi — Cairo Opera House",
+      "eventDate": "2026-12-22",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/christmas-concert-gala-el-hadidi-2026-12-22",
+      "price": "360 EGP",
+      "img": "https://data.kairooo.com/event-pictures/christmas-concert-gala-el-hadidi-2026-12-22-sm.webp?v=1796487300062"
+    },
+    {
+      "id": "fairouz-sinatra-2026-12-22",
+      "kind": "live",
+      "title_ar": "حفل فيروز × سيناترا مع جابي بشارة — بووم روم",
+      "title_en": "Fairouz × Sinatra With Gaby Bishara — Boom Room",
+      "eventDate": "2026-12-22",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/fairouz-sinatra-with-gaby-bishara-at-boom-room-2026-12-22",
+      "price": "550 EGP",
+      "img": "https://data.kairooo.com/event-pictures/fairouz-sinatra-with-gaby-bishara-at-boom-room-2026-12-22-sm.webp?v=1795784523566"
+    },
+    {
+      "id": "teseenaty-2026-12-23",
+      "kind": "live",
+      "title_ar": "حفل تسعيناتي — بووم روم",
+      "title_en": "Teseenaty Live — Boom Room",
+      "eventDate": "2026-12-23",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/teseenaty-x-boom-room-2026-12-23",
+      "price": "650 - 750 EGP",
+      "img": "https://data.kairooo.com/event-pictures/teseenaty-x-boom-room-2026-12-23-sm.webp?v=1795698137435"
     }
   ]
 }
