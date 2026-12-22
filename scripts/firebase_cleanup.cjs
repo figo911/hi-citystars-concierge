@@ -39,4 +39,10 @@ const BLOCKED = /cairo jazz|جاز كلوب|كايرو جاز|cairojazz|\bcjc\b/
     await db.collection('parties_concerts').doc(b.id).set({ ...b, syncedAt: new Date().toISOString() }, { merge: true });
   }
   console.log(`upserted boats: ${boats.length}`);
+
+  const dining = JSON.parse(fs.readFileSync('data/dining-update.json', 'utf8'));
+  for (const d of dining) {
+    await db.collection('dining_places').doc(d.id).set({ ...d, syncedAt: new Date().toISOString() }, { merge: true });
+  }
+  console.log(`upserted dining_places: ${dining.length}`);
 })().catch(e => { console.error(e); process.exit(1); });
