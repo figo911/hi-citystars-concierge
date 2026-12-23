@@ -1,5 +1,5 @@
 {
-  "updated_cairo": "2026-12-23 09:00",
+  "updated_cairo": "2026-12-23 12:00",
   "today_cairo": "2026-12-23",
   "weather": {
     "ar": "مدينة نصر: 14°م · فرصة أمطار 0%",
@@ -5732,6 +5732,35 @@
       "cat_ar": "أمسية ثقافية",
       "cat_en": "Cultural Evening",
       "url": "https://cairoopera.org/en/calendar/cultural-evening-spirits-in-the-city-1-1-2027/"
+    },
+    {
+      "id": "omar-khairat-2027-01-04",
+      "kind": "live",
+      "title_ar": "حفل الموسيقار عمر خيرت — المسرح الكبير، دار الأوبرا",
+      "title_en": "Omar Khairat Concert — Main Hall, Cairo Opera House",
+      "eventDate": "2027-01-04",
+      "eventTime": "20:00",
+      "url": "https://cairoopera.org/en/calendar/omar-khairat-concert-1-2-1/",
+      "img": "https://cairoopera.org/media/w3wbw2cz/rrm4127.jpg"
+    },
+    {
+      "id": "omar-khairat-2027-01-05",
+      "kind": "live",
+      "title_ar": "حفل الموسيقار عمر خيرت — المسرح الكبير، دار الأوبرا",
+      "title_en": "Omar Khairat Concert — Main Hall, Cairo Opera House",
+      "eventDate": "2027-01-05",
+      "eventTime": "20:00",
+      "url": "https://cairoopera.org/en/calendar/omar-khairat-concert-1-2-2/",
+      "img": "https://cairoopera.org/media/w3wbw2cz/rrm4127.jpg"
+    },
+    {
+      "id": "la-boheme-2027-01-11",
+      "kind": "opera",
+      "title_ar": "أوبرا لابوهيم — فرقة أوبرا القاهرة وأوركسترا أوبرا القاهرة — المسرح الكبير",
+      "title_en": "Opera \"La Bohème\" — Cairo Opera Company & Orchestra — Main Hall",
+      "eventDate": "2027-01-11",
+      "eventTime": "20:00",
+      "url": "https://cairoopera.org/en/calendar/laboheme11-1/"
     }
   ]
 }
