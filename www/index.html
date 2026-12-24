@@ -3548,5 +3548,51 @@
       }
     })();
   </script>
+  <!-- Gemini concierge assistant (Firebase AI Logic) -->
+  <button id="aiFab" type="button" class="fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-full bg-amber-400 text-emerald-950 shadow-lg text-sm font-extrabold">🤖 اسأل المساعد</button>
+  <div id="aiPanel" class="hidden fixed bottom-16 right-3 left-3 md:left-auto md:w-96 z-50 bg-white rounded-2xl shadow-2xl border border-emerald-900/20 flex-col overflow-hidden" style="max-height:70vh">
+    <div class="bg-emerald-900 text-amber-300 px-4 py-2 text-sm font-extrabold flex justify-between"><span>🤖 مساعد الكونسيرج</span><button id="aiClose" type="button">✕</button></div>
+    <div id="aiLog" class="p-3 overflow-y-auto text-sm space-y-2 flex-1" style="min-height:120px"></div>
+    <form id="aiForm" class="flex gap-2 p-2 border-t"><input id="aiInput" class="flex-1 border rounded-lg px-3 py-2 text-sm" placeholder="اسأل عن مطعم أو حفلة…" autocomplete="off"><button class="bg-emerald-900 text-amber-300 rounded-lg px-3 text-sm font-bold">إرسال</button></form>
+  </div>
+  <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+    import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-ai.js";
+    const $ = id => document.getElementById(id);
+    let chat = null;
+    function ctx() {
+      const clip = (v, n) => String(v || '').slice(0, n);
+      const din = (typeof DINING_PLACES !== 'undefined' ? DINING_PLACES : []).map(p =>
+        [p.name_en, p.name_ar, p.area_en, p.hours, p.phone, p.live_music ? 'LIVE: ' + clip(p.live_en, 80) : ''].filter(Boolean).join(' | ')).join('\n');
+      let ent = [];
+      try { ent = entertainmentList().map(e => [e.title_en || e.title_ar, e.date_en, e.venue_en || e.venue_ar, e.price, e.url || e.booking_url || ''].filter(Boolean).join(' | ')); } catch (_) {}
+      return 'RESTAURANTS:\n' + din + '\n\nEVENTS:\n' + ent.join('\n');
+    }
+    function getChat() {
+      if (chat) return chat;
+      const app = getApps().find(a => a.name === 'ai') || initializeApp(FIREBASE_CONFIG, 'ai');
+      const model = getGenerativeModel(getAI(app, { backend: new GoogleAIBackend() }), {
+        model: 'gemini-2.5-flash',
+        systemInstruction: 'You are the guest concierge for a hotel near Citystars, Cairo. Answer ONLY from the data below; if it is not there, say you are not sure and suggest asking the front desk. Reply in the guest\'s language (Egyptian Arabic if they write Arabic), short and mobile-friendly. Never invent prices, hours or links.\n\n' + ctx()
+      });
+      chat = model.startChat();
+      return chat;
+    }
+    function add(text, me) {
+      const d = document.createElement('div');
+      d.className = me ? 'bg-emerald-50 rounded-lg p-2' : 'bg-amber-50 rounded-lg p-2';
+      d.textContent = text; $('aiLog').appendChild(d); $('aiLog').scrollTop = 1e9; return d;
+    }
+    $('aiFab').onclick = () => { $('aiPanel').classList.toggle('hidden'); $('aiPanel').classList.toggle('flex'); };
+    $('aiClose').onclick = () => { $('aiPanel').classList.add('hidden'); $('aiPanel').classList.remove('flex'); };
+    $('aiForm').onsubmit = async ev => {
+      ev.preventDefault();
+      const q = $('aiInput').value.trim(); if (!q) return;
+      $('aiInput').value = ''; add(q, true);
+      const out = add('…', false);
+      try { out.textContent = (await getChat().sendMessage(q)).response.text(); }
+      catch (e) { console.error(e); out.textContent = 'المساعد مش متاح دلوقتي، جرّب بعد شوية أو كلم الاستقبال.'; }
+    };
+  </script>
 </body>
 </html>
