@@ -1,9 +1,9 @@
 {
-  "updated_cairo": "2026-12-24 09:02",
+  "updated_cairo": "2026-12-24 17:50",
   "today_cairo": "2026-12-24",
   "weather": {
-    "ar": "مدينة نصر: 18°م · فرصة أمطار 0%",
-    "en": "Nasr City: 18°C · 0% rain chance"
+    "ar": "مدينة نصر: 24°م · فرصة أمطار 0%",
+    "en": "Nasr City: 24°C · 0% rain chance"
   },
   "matches": [
     {
@@ -205,28 +205,6 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v4/Competitors/106"
     },
     {
-      "id": "live_365_4911804",
-      "sid": "live_365_4911804",
-      "t": "egypt_cup",
-      "status": "upcoming",
-      "date": "2026-12-31",
-      "time": "15:00",
-      "score": "vs",
-      "comp_en": "Egypt Cup - Round of 16",
-      "comp_ar": "كأس مصر - دور الـ 16",
-      "round_en": "",
-      "round_ar": "",
-      "channel": "ON Sport",
-      "commentator_ar": "حسب القناة الناقلة",
-      "commentator_en": "Per Broadcaster",
-      "home_en": "Pyramids FC",
-      "home_ar": "بيراميدز",
-      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v2/Competitors/22143",
-      "away_en": "National Bank Of Egypt",
-      "away_ar": "البنك الاهلي",
-      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v3/Competitors/50527"
-    },
-    {
       "id": "live_365_4911803",
       "sid": "live_365_4911803",
       "t": "egypt_cup",
@@ -247,6 +225,28 @@
       "away_en": "ENPPI",
       "away_ar": "الشرقية إنبي",
       "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v6/Competitors/8300"
+    },
+    {
+      "id": "live_365_4911804",
+      "sid": "live_365_4911804",
+      "t": "egypt_cup",
+      "status": "upcoming",
+      "date": "2026-12-31",
+      "time": "17:00",
+      "score": "vs",
+      "comp_en": "Egypt Cup - Round of 16",
+      "comp_ar": "كأس مصر - دور الـ 16",
+      "round_en": "",
+      "round_ar": "",
+      "channel": "ON Sport",
+      "commentator_ar": "حسب القناة الناقلة",
+      "commentator_en": "Per Broadcaster",
+      "home_en": "Pyramids FC",
+      "home_ar": "بيراميدز",
+      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v2/Competitors/22143",
+      "away_en": "National Bank Of Egypt",
+      "away_ar": "البنك الاهلي",
+      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v3/Competitors/50527"
     },
     {
       "id": "live_365_4789390",
