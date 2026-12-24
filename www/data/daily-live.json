@@ -1,6 +1,6 @@
 {
-  "updated_cairo": "2026-12-23 17:50",
-  "today_cairo": "2026-12-23",
+  "updated_cairo": "2026-12-24 13:30",
+  "today_cairo": "2026-12-24",
   "weather": {
     "ar": "مدينة نصر: 22°م · فرصة أمطار 0%",
     "en": "Nasr City: 22°C · 0% rain chance"
@@ -5678,14 +5678,15 @@
       "title_ar": "ليلة في حب الشيخ مصطفى إسماعيل (لقاء سنوي في ذكرى رحيله) — ساقية الصاوي",
       "title_en": "An Evening of Love for Sheikh Mostafa Ismail (annual tribute) — El Sawy",
       "eventDate": "2026-12-25",
-      "url": "https://www.culturewheel.com/en/events",
+      "url": "https://www.culturewheel.com/en/events/4Bk7Mv01Xg",
       "venue_ar": "ساقية الصاوي، الزمالك",
       "venue_en": "El Sawy Culturewheel (Zamalek)",
       "date_ar": "الجمعة 25 ديسمبر 2026",
       "date_en": "Fri Dec 25, 2026",
       "cat_ar": "ابتهالات وإنشاد",
       "cat_en": "Religious Chanting Tribute",
-      "price": "El Sawy Box Office"
+      "price": "El Sawy Box Office",
+      "eventTime": "19:00"
     },
     {
       "id": "ali-qandil-2026-12-25",
@@ -5693,14 +5694,15 @@
       "title_ar": "علي قنديل ستاند أب كوميدي — قاعة النهر، ساقية الصاوي",
       "title_en": "Ali Qandil Stand-Up Comedy — River Hall, El Sawy",
       "eventDate": "2026-12-25",
-      "url": "https://www.culturewheel.com/en/events",
+      "url": "https://www.culturewheel.com/en/events/LRDg6wE1m7",
       "venue_ar": "قاعة النهر، ساقية الصاوي، الزمالك",
       "venue_en": "River Hall, El Sawy Culturewheel (Zamalek)",
       "date_ar": "الجمعة 25 ديسمبر 2026",
       "date_en": "Fri Dec 25, 2026",
       "cat_ar": "ستاند أب كوميدي",
       "cat_en": "Stand-Up Comedy",
-      "price": "El Sawy Box Office"
+      "price": "El Sawy Box Office",
+      "eventTime": "20:00"
     },
     {
       "id": "karim-heraje-2026-12-25",
@@ -5708,14 +5710,15 @@
       "title_ar": "حفل كريم حراجي — قاعة الحكمة، ساقية الصاوي",
       "title_en": "Karim Heraje Concert — Hekma Hall, El Sawy",
       "eventDate": "2026-12-25",
-      "url": "https://www.culturewheel.com/en/events",
+      "url": "https://www.culturewheel.com/en/events/brx3APZDEp",
       "venue_ar": "قاعة الحكمة، ساقية الصاوي، الزمالك",
       "venue_en": "Wisdom Hall, El Sawy Culturewheel (Zamalek)",
       "date_ar": "الجمعة 25 ديسمبر 2026",
       "date_en": "Fri Dec 25, 2026",
       "cat_ar": "حفل مطربين",
       "cat_en": "Live Singer",
-      "price": "El Sawy Box Office"
+      "price": "El Sawy Box Office",
+      "eventTime": "20:00"
     },
     {
       "id": "opera-spirits-in-the-city-2027-01-01",
@@ -5732,6 +5735,100 @@
       "cat_ar": "أمسية ثقافية",
       "cat_en": "Cultural Evening",
       "url": "https://cairoopera.org/en/calendar/cultural-evening-spirits-in-the-city-1-1-2027/"
+    },
+    {
+      "id": "marwan-pablo-2026-12-25",
+      "kind": "live",
+      "title_ar": "حفل مروان بابلو — أوبن إير مول مدينتي",
+      "title_en": "Marwan Pablo Live — Open Air Mall Madinaty",
+      "eventDate": "2026-12-25",
+      "eventTime": "18:00",
+      "url": "https://www.kairooo.com/event/marwan-pablo-2026-12-25",
+      "price": "From 640 EGP",
+      "img": "https://data.kairooo.com/event-pictures/marwan-pablo-2026-12-25.webp?v=1796782732030"
+    },
+    {
+      "id": "a-christmas-carol-amro-and-the-big-bang-boogie-2026-12-24",
+      "kind": "live",
+      "title_ar": "حفل أمرو آند ذا بيج بانج بوغي: ترانيم عيد الميلاد",
+      "title_en": "A Christmas Carol: Amro and The Big Bang Boogie Live",
+      "eventDate": "2026-12-24",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/a-christmas-carol-amro-and-the-big-bang-boogie-2026-12-24",
+      "img": "https://data.kairooo.com/event-pictures/a-christmas-carol-amro-and-the-big-bang-boogie-2026-12-24.webp?v=1796302945431"
+    },
+    {
+      "id": "a-question-of-love-2026-12-24",
+      "kind": "live",
+      "title_ar": "مسرحية سؤال في الحب — دار الأوبرا المصرية",
+      "title_en": "A Question of Love Play — Cairo Opera House",
+      "eventDate": "2026-12-24",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/a-question-of-love-2026-12-24-v2",
+      "price": "From 100 EGP",
+      "img": "https://data.kairooo.com/event-pictures/a-question-of-love-2026-12-24.webp?v=1797906436270"
+    },
+    {
+      "id": "king-lear-2026-12-24",
+      "kind": "live",
+      "title_ar": "مسرحية الملك لير — المسرح القومي",
+      "title_en": "King Lear Play — National Theater",
+      "eventDate": "2026-12-24",
+      "eventTime": "21:00",
+      "url": "https://www.kairooo.com/event/king-lear-2026-12-24-v3",
+      "price": "From 60 EGP",
+      "img": "https://data.kairooo.com/event-pictures/king-lear-2026-12-24-v2.webp?v=1797591253450"
+    },
+    {
+      "id": "mohamed-fawzis-play-2026-12-24",
+      "kind": "live",
+      "title_ar": "مسرحية محمد فوزي الموسيقية",
+      "title_en": "Mohamed Fawzi Musical Play",
+      "eventDate": "2026-12-24",
+      "eventTime": "21:00",
+      "url": "https://www.kairooo.com/event/mohamed-fawzis-play-2026-12-24",
+      "price": "From 700 EGP",
+      "img": "https://data.kairooo.com/event-pictures/mohamed-fawzis-play-2026-12-24.webp?v=1797950365521"
+    },
+    {
+      "id": "safa-alhelaly-lady-of-rabab-2026-12-25",
+      "kind": "live",
+      "title_ar": "حفل صفاء الهلالي — عازفة الربابة",
+      "title_en": "Safa Alhelaly - Lady of Rabab Live",
+      "eventDate": "2026-12-25",
+      "eventTime": "18:00",
+      "url": "https://www.kairooo.com/event/safa-alhelaly-lady-of-rabab-2026-12-25",
+      "img": "https://data.kairooo.com/event-pictures/safa-alhelaly-lady-of-rabab-2026-12-25.webp?v=1797196757913"
+    },
+    {
+      "id": "nowwader-el-azkiya-2026-12-29",
+      "kind": "live",
+      "title_ar": "حفل نوادر الأذكياء — ساقية الصاوي",
+      "title_en": "Nowwader El Azkiya Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-29",
+      "eventTime": "18:00",
+      "url": "https://www.culturewheel.com/en/events/jzk9vJWxA8",
+      "img": "https://www.culturewheel.com/storage/app/uploads/public/6b0/b53/cea/thumb_28340_1080_0_auto.webp"
+    },
+    {
+      "id": "aya-akil-2026-12-29",
+      "kind": "live",
+      "title_ar": "حفل آية عقيل — ساقية الصاوي",
+      "title_en": "Aya Akil Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-29",
+      "eventTime": "20:00",
+      "url": "https://www.culturewheel.com/en/events/6bk6GWjx3L",
+      "img": "https://www.culturewheel.com/storage/app/uploads/public/6b1/091/365/thumb_28381_1080_0_auto.webp"
+    },
+    {
+      "id": "cassette-band-2026-12-26",
+      "kind": "live",
+      "title_ar": "حفل كاسيت باند — ساقية الصاوي",
+      "title_en": "Cassette Band Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-26",
+      "eventTime": "19:00",
+      "url": "https://www.culturewheel.com/en/events/6bk6Gvjx3L",
+      "img": "https://www.culturewheel.com/storage/app/uploads/public/6af/0af/f23/thumb_28232_1080_0_auto.webp"
     }
   ]
 }
