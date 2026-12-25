@@ -1,33 +1,11 @@
 {
-  "updated_cairo": "2026-12-24 17:50",
-  "today_cairo": "2026-12-24",
+  "updated_cairo": "2026-12-25 09:04",
+  "today_cairo": "2026-12-25",
   "weather": {
-    "ar": "مدينة نصر: 24°م · فرصة أمطار 0%",
-    "en": "Nasr City: 24°C · 0% rain chance"
+    "ar": "مدينة نصر: 18°م · فرصة أمطار 0%",
+    "en": "Nasr City: 18°C · 0% rain chance"
   },
   "matches": [
-    {
-      "id": "live_365_4804823",
-      "sid": "live_365_4804823",
-      "t": "egyptian_pl",
-      "status": "upcoming",
-      "date": "2026-12-24",
-      "time": "20:00",
-      "score": "vs",
-      "comp_en": "Premier League",
-      "comp_ar": "الدوري المصري",
-      "round_en": "",
-      "round_ar": "",
-      "channel": "ON Sport",
-      "commentator_ar": "حسب القناة الناقلة",
-      "commentator_en": "Per Broadcaster",
-      "home_en": "Ceramica Cleopatra",
-      "home_ar": "سيراميكا كليوباترا",
-      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v3/Competitors/50882",
-      "away_en": "Al Ahly",
-      "away_ar": "الأهلي",
-      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v20/Competitors/8200"
-    },
     {
       "id": "live_365_4741933",
       "sid": "live_365_4741933",
