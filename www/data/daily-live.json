@@ -1,5 +1,5 @@
 {
-  "updated_cairo": "2026-12-26 08:54",
+  "updated_cairo": "2026-12-26 12:00",
   "today_cairo": "2026-12-26",
   "weather": {
     "ar": "مدينة نصر: 14°م · فرصة أمطار 0%",
@@ -5666,6 +5666,61 @@
       "cat_ar": "أمسية ثقافية",
       "cat_en": "Cultural Evening",
       "url": "https://cairoopera.org/en/calendar/cultural-evening-spirits-in-the-city-1-1-2027/"
+    },
+    {
+      "id": "al-hezb-el-comedy-last-laugh-2026-12-30",
+      "kind": "live",
+      "title_ar": "حفل الحزب الكوميدي (آخر ضحكة في 2026)",
+      "title_en": "Al Hezb El Comedy's Last Laugh of 2026",
+      "eventDate": "2026-12-30",
+      "eventTime": "20:00",
+      "url": "https://www.ticketsmarche.com/event/Al-Hezb-El-Comedy_9936",
+      "price": "From 450 EGP",
+      "img": "https://d3vzzcunewy153.cloudfront.net/img/17f95c00-4ab0-492d-94a6-3a647e5ea2fe/4e939abfe9651438a3f448df06990504.jpg"
+    },
+    {
+      "id": "mazaher-teatro-90-2027-01-07",
+      "kind": "live",
+      "title_ar": "حفل مساهر — تيترو 90",
+      "title_en": "Mazaher X Teatro 90",
+      "eventDate": "2027-01-07",
+      "eventTime": "20:00",
+      "url": "https://www.ticketsmarche.com/event/mazaher_9959",
+      "price": "From 450 EGP",
+      "img": "https://d3vzzcunewy153.cloudfront.net/img/17f95c00-4ab0-492d-94a6-3a647e5ea2fe/16170223cf49aed30164b9d80087dd03.jpg"
+    },
+    {
+      "id": "amr-selim-teatro-90-2027-01-08",
+      "kind": "live",
+      "title_ar": "حفل عمرو سليم — تيترو 90",
+      "title_en": "Amr Selim X Teatro 90",
+      "eventDate": "2027-01-08",
+      "eventTime": "20:00",
+      "url": "https://www.ticketsmarche.com/event/amr-selim_9921",
+      "price": "From 1250 EGP",
+      "img": "https://d3vzzcunewy153.cloudfront.net/img/17f95c00-4ab0-492d-94a6-3a647e5ea2fe/a3a843635c4b0b6c111abe8df55a7c41.jpg"
+    },
+    {
+      "id": "houda-boom-room-nye-2026-12-31",
+      "kind": "nye",
+      "title_ar": "حفل هدى — بوم روم (سهرة رأس السنة)",
+      "title_en": "Houda X Boom Room (NY Eve)",
+      "eventDate": "2026-12-31",
+      "eventTime": "20:00",
+      "url": "https://www.ticketsmarche.com/event/houda_9951",
+      "price": "From 750 EGP",
+      "img": "https://d3vzzcunewy153.cloudfront.net/img/17f95c00-4ab0-492d-94a6-3a647e5ea2fe/ef91f6a2e01c3573a8cb75e8eeca5ae1.PNG"
+    },
+    {
+      "id": "disco-misr-greek-campus-2027-01-29",
+      "kind": "party",
+      "title_ar": "حفل ديسكو مصر — الجريك كامبس",
+      "title_en": "Disco Misr X Greek Campus",
+      "eventDate": "2027-01-29",
+      "eventTime": "20:00",
+      "url": "https://www.ticketsmarche.com/event/disco_misr_9920",
+      "price": "From 800 EGP",
+      "img": "https://d3vzzcunewy153.cloudfront.net/img/17f95c00-4ab0-492d-94a6-3a647e5ea2fe/07988b6af82a518e6e1dcb2ba897e05c.jpg"
     }
   ]
 }
