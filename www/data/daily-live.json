@@ -1,6 +1,6 @@
 {
-  "updated_cairo": "2026-12-25 17:44",
-  "today_cairo": "2026-12-25",
+  "updated_cairo": "2026-12-26 12:00",
+  "today_cairo": "2026-12-26",
   "weather": {
     "ar": "مدينة نصر: 21°م · فرصة أمطار 3%",
     "en": "Nasr City: 21°C · 3% rain chance"
@@ -5666,6 +5666,55 @@
       "cat_ar": "أمسية ثقافية",
       "cat_en": "Cultural Evening",
       "url": "https://cairoopera.org/en/calendar/cultural-evening-spirits-in-the-city-1-1-2027/"
+    },
+    {
+      "id": "vyrus-metallica-2026-12-27",
+      "kind": "live",
+      "title_ar": "حفل فرقة فيروس (تريبيوت ميتاليكا) — بوم روم، مدينتي",
+      "title_en": "Vyrus (Metallica Tribute) Live — Boom Room, Madinaty",
+      "eventDate": "2026-12-27",
+      "eventTime": "19:30",
+      "price": "450 EGP",
+      "url": "https://www.kairooo.com/event/vyrus-x-boom-room-2026-12-27"
+    },
+    {
+      "id": "wust-el-balad-album-launch-2026-12-30",
+      "kind": "live",
+      "title_ar": "حفل إطلاق ألبوم وسط البلد — كايرو جاز كلوب 610",
+      "title_en": "Wust El Balad Album Launch Concert — Cairo Jazz Club 610",
+      "eventDate": "2026-12-30",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/wust-el-balad-album-launch-2026-12-30"
+    },
+    {
+      "id": "new-capital-arena-countdown-2026-12-31",
+      "kind": "nye",
+      "title_ar": "مهرجان العد التنازلي لرأس السنة — صالة العاصمة الإدارية",
+      "title_en": "New Year's Eve Countdown Festival — New Capital Arena",
+      "eventDate": "2026-12-31",
+      "eventTime": "16:00",
+      "price": "1500 EGP",
+      "url": "https://www.kairooo.com/event/new-capital-arena-countdown-festival-2026-12-31"
+    },
+    {
+      "id": "houda-boom-room-nye-2026-12-31",
+      "kind": "nye",
+      "title_ar": "حفل الفنانة هدى (سهرة رأس السنة) — بوم روم، مدينتي",
+      "title_en": "Houda New Year's Eve Party — Boom Room, Madinaty",
+      "eventDate": "2026-12-31",
+      "eventTime": "20:00",
+      "price": "750 EGP",
+      "url": "https://www.kairooo.com/event/houda-x-boom-room-ny-eve-2026-12-31"
+    },
+    {
+      "id": "mohamed-fawzi-play-2026-12-31",
+      "kind": "live",
+      "title_ar": "مسرحية محمد فوزي (فين قلبي) — مسرح موڤنبيك، 6 أكتوبر",
+      "title_en": "Mohamed Fawzi Musical Play — Movenpick Theater, 6th of October",
+      "eventDate": "2026-12-31",
+      "eventTime": "21:00",
+      "price": "From 700 EGP",
+      "url": "https://www.kairooo.com/event/mohamed-fawzis-play-2026-12-31"
     }
   ]
 }
