@@ -1,33 +1,11 @@
 {
-  "updated_cairo": "2026-12-26 17:36",
-  "today_cairo": "2026-12-26",
+  "updated_cairo": "2026-12-27 08:54",
+  "today_cairo": "2026-12-27",
   "weather": {
-    "ar": "مدينة نصر: 18°م · فرصة أمطار 0%",
-    "en": "Nasr City: 18°C · 0% rain chance"
+    "ar": "مدينة نصر: 13°م · فرصة أمطار 0%",
+    "en": "Nasr City: 13°C · 0% rain chance"
   },
   "matches": [
-    {
-      "id": "live_365_4741933",
-      "sid": "live_365_4741933",
-      "t": "epl",
-      "status": "upcoming",
-      "date": "2026-12-26",
-      "time": "22:00",
-      "score": "vs",
-      "comp_en": "Premier League",
-      "comp_ar": "الدوري الإنجليزي",
-      "round_en": "",
-      "round_ar": "",
-      "channel": "beIN SPORTS",
-      "commentator_ar": "حسب القناة الناقلة",
-      "commentator_en": "Per Broadcaster",
-      "home_en": "Newcastle United",
-      "home_ar": "نيوكاسل يونايتد",
-      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v6/Competitors/116",
-      "away_en": "Manchester City",
-      "away_ar": "مانشستر سيتي",
-      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v3/Competitors/110"
-    },
     {
       "id": "live_365_4741940",
       "sid": "live_365_4741940",
