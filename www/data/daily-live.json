@@ -1,5 +1,5 @@
 {
-  "updated_cairo": "2026-12-26 17:36",
+  "updated_cairo": "2026-12-27 12:00",
   "today_cairo": "2026-12-26",
   "weather": {
     "ar": "مدينة نصر: 18°م · فرصة أمطار 0%",
@@ -5666,6 +5666,99 @@
       "cat_ar": "أمسية ثقافية",
       "cat_en": "Cultural Evening",
       "url": "https://cairoopera.org/en/calendar/cultural-evening-spirits-in-the-city-1-1-2027/"
+    },
+    {
+      "id": "moamen-khaled-2026-12-28",
+      "kind": "live",
+      "title_ar": "حفل مؤمن خالد — ساقية الصاوي",
+      "title_en": "Moamen Khaled Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-28",
+      "eventTime": "20:00",
+      "url": "https://www.culturewheel.com/en/events/OG1P0MY1JB",
+      "img": "https://www.culturewheel.com/storage/app/uploads/public/6b0/9b6/f94/thumb_28331_1080_0_auto.webp"
+    },
+    {
+      "id": "aya-akil-2026-12-29",
+      "kind": "live",
+      "title_ar": "حفل آية عقيل — ساقية الصاوي",
+      "title_en": "Aya Akil Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-29",
+      "eventTime": "20:00",
+      "url": "https://www.culturewheel.com/en/events/6bk6GWjx3L",
+      "img": "https://www.culturewheel.com/storage/app/uploads/public/6b1/091/365/thumb_28381_1080_0_auto.webp"
+    },
+    {
+      "id": "novara-el-azkiya-2026-12-29",
+      "kind": "theatre",
+      "title_ar": "مسرحية نوادر الأذكياء — ساقية الصاوي",
+      "title_en": "Tales of the Clever — El Sawy Culturewheel",
+      "eventDate": "2026-12-29",
+      "eventTime": "18:00",
+      "url": "https://www.culturewheel.com/en/events/jzk9vJWxA8",
+      "img": "https://www.culturewheel.com/storage/app/uploads/public/6b0/b53/cea/thumb_28340_1080_0_auto.webp"
+    },
+    {
+      "id": "the-nutcracker-ballet-2026-12-29",
+      "kind": "opera",
+      "title_ar": "باليه كسارة البندق — دار الأوبرا المصرية",
+      "title_en": "The Nutcracker Ballet — Cairo Opera House",
+      "eventDate": "2026-12-29",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/the-nutcracker-ballet-2026-12-29",
+      "price": "160 - 310 EGP",
+      "img": "https://data.kairooo.com/event-pictures/the-nutcracker-ballet-2026-12-24.webp?v=1796488648032"
+    },
+    {
+      "id": "shamandora-festival-2027-01-01",
+      "kind": "live",
+      "title_ar": "مهرجان شمندورة — ساقية الصاوي",
+      "title_en": "Shamandora Festival Live — El Sawy Culturewheel",
+      "eventDate": "2027-01-01",
+      "eventTime": "19:00",
+      "url": "https://www.culturewheel.com/en/events/yd1XY4aDeJ",
+      "img": "https://www.culturewheel.com/storage/app/uploads/public/6b1/86a/a12/thumb_28410_1080_0_auto.webp"
+    },
+    {
+      "id": "nava-back-to-christmas-2027-01-02",
+      "kind": "live",
+      "title_ar": "حفل فريق نافا — ساقية الصاوي",
+      "title_en": "NAVA Presents (Back to the Christmas) — El Sawy Culturewheel",
+      "eventDate": "2027-01-02",
+      "eventTime": "20:00",
+      "url": "https://www.culturewheel.com/en/events/WyDKz4e16P",
+      "img": "https://www.culturewheel.com/storage/app/uploads/public/6b2/aa6/a2b/thumb_28500_1080_0_auto.webp"
+    },
+    {
+      "id": "tamer-hosny-2026-12-31",
+      "kind": "nye",
+      "title_ar": "حفل تامر حسني (سهرة رأس السنة) — كيان سيتي",
+      "title_en": "Tamer Hosny New Year's Eve Concert — Kayan City",
+      "eventDate": "2026-12-31",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/tamer-hosny-2026-12-31",
+      "price": "From 800 EGP",
+      "img": "https://data.kairooo.com/event-pictures/tamer-hosny-2026-12-31.webp?v=1798171410573"
+    },
+    {
+      "id": "ramy-sabry-2026-12-31",
+      "kind": "nye",
+      "title_ar": "حفل رامي صبري (سهرة رأس السنة) — فندق الماسة، مدينة نصر",
+      "title_en": "Ramy Sabry New Year's Eve Gala — Al Masa Hotel, Nasr City",
+      "eventDate": "2026-12-31",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/ramy-sabry-2026-12-31",
+      "img": "https://data.kairooo.com/event-pictures/ramy-sabry-2026-12-31.webp?v=1798080135662"
+    },
+    {
+      "id": "cairo-symphony-orchestra-new-years-concert-2026-12-31",
+      "kind": "opera",
+      "title_ar": "حفل أوركسترا القاهرة السيمفوني (حفل رأس السنة) — دار الأوبرا المصرية",
+      "title_en": "Cairo Symphony Orchestra New Year's Concert — Cairo Opera House",
+      "eventDate": "2026-12-31",
+      "eventTime": "20:00",
+      "url": "https://www.kairooo.com/event/cairo-symphony-orchestra-new-years-concert-2026-12-31",
+      "price": "310 - 960 EGP",
+      "img": "https://data.kairooo.com/event-pictures/cairo-symphony-orchestra-new-years-concert-2026-12-31.webp?v=1797477223889"
     }
   ]
 }
