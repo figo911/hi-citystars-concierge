@@ -1,6 +1,6 @@
 {
-  "updated_cairo": "2026-12-27 17:36",
-  "today_cairo": "2026-12-27",
+  "updated_cairo": "2026-12-28 20:00",
+  "today_cairo": "2026-12-28",
   "weather": {
     "ar": "مدينة نصر: 17°م · فرصة أمطار 0%",
     "en": "Nasr City: 17°C · 0% rain chance"
@@ -5644,6 +5644,107 @@
       "cat_ar": "أمسية ثقافية",
       "cat_en": "Cultural Evening",
       "url": "https://cairoopera.org/en/calendar/cultural-evening-spirits-in-the-city-1-1-2027/"
+    },
+    {
+      "id": "moamen-khaled-2026-12-28",
+      "kind": "live",
+      "title_ar": "حفل مؤمن خالد — ساقية الصاوي",
+      "title_en": "Moamen Khaled Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-28",
+      "eventTime": "08:00 PM",
+      "url": "https://www.culturewheel.com/en/events/OG1P0MY1JB",
+      "img": "https://www.culturewheel.com/storage/app/uploads/public/6b0/9b6/f94/thumb_28331_1080_0_auto.webp"
+    },
+    {
+      "id": "aya-akil-2026-12-29",
+      "kind": "live",
+      "title_ar": "حفل آية عقيل — ساقية الصاوي",
+      "title_en": "Aya Akil Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-29",
+      "eventTime": "08:00 PM",
+      "url": "https://www.culturewheel.com/en/events/6bk6GWjx3L",
+      "img": "https://www.culturewheel.com/storage/app/uploads/public/6b1/091/365/thumb_28381_1080_0_auto.webp"
+    },
+    {
+      "id": "nawader-al-azkiya-2026-12-29",
+      "kind": "live",
+      "title_ar": "نوادر الأذكياء — ساقية الصاوي",
+      "title_en": "Nawader Al Azkiya (Clever Anecdotes) — El Sawy Culturewheel",
+      "eventDate": "2026-12-29",
+      "eventTime": "06:00 PM",
+      "url": "https://www.culturewheel.com/en/events/jzk9vJWxA8",
+      "img": "https://www.culturewheel.com/storage/app/uploads/public/6b0/b53/cea/thumb_28340_1080_0_auto.webp"
+    },
+    {
+      "id": "wust-el-balad-2026-12-30",
+      "kind": "live",
+      "title_ar": "حفل إطلاق ألبوم وسط البلد — كيرو جاز كلوب 610",
+      "title_en": "Wust El Balad Album Launch Concert — Cairo Jazz Club 610",
+      "eventDate": "2026-12-30",
+      "eventTime": "8:00 PM",
+      "url": "https://www.kairooo.com/event/wust-el-balad-album-launch-2026-12-30",
+      "img": "https://data.kairooo.com/event-pictures/wust-el-balad-album-launch-2026-12-30.webp?v=1797598940662"
+    },
+    {
+      "id": "hezb-el-comedy-2026-12-30",
+      "kind": "live",
+      "title_ar": "حفل حزب الكوميديا (آخر ضحكة في 2026) — مصر الجديدة",
+      "title_en": "Al Hezb El Comedy's Last Laugh of 2026 — Heliopolis",
+      "eventDate": "2026-12-30",
+      "eventTime": "08:00 PM",
+      "price": "EGP 450.00",
+      "url": "https://www.ticketsmarche.com/event/Al-Hezb-El-Comedy_9936",
+      "img": "https://d3vzzcunewy153.cloudfront.net/img/17f95c00-4ab0-492d-94a6-3a647e5ea2fe/4e939abfe9651438a3f448df06990504.jpg"
+    },
+    {
+      "id": "houda-ny-eve-2026-12-31",
+      "kind": "nye",
+      "title_ar": "حفل هدى ليلة رأس السنة — بوم روم مدينتي",
+      "title_en": "Houda New Year's Eve Party — Boom Room Madinaty",
+      "eventDate": "2026-12-31",
+      "eventTime": "8:00 PM",
+      "url": "https://www.kairooo.com/event/houda-x-boom-room-ny-eve-2026-12-31",
+      "img": "https://data.kairooo.com/event-pictures/houda-x-boom-room-ny-eve-2026-12-31.webp?v=1797858139701"
+    },
+    {
+      "id": "new-capital-countdown-2026-12-31",
+      "kind": "nye",
+      "title_ar": "مهرجان العد التنازلي — صيوان العاصمة الإدارية الجديدة",
+      "title_en": "New Capital Arena Countdown Festival (Tamer Ashour, Haifa Wehbe, Saint Levant)",
+      "eventDate": "2026-12-31",
+      "eventTime": "4:00 PM",
+      "url": "https://www.kairooo.com/event/new-capital-arena-countdown-festival-2026-12-31",
+      "img": "https://data.kairooo.com/event-pictures/new-capital-arena-countdown-festival-2026-12-31.webp?v=1797340942966"
+    },
+    {
+      "id": "ramy-sabry-nye-2026-12-31",
+      "kind": "nye",
+      "title_ar": "حفل رامي صبري ليلة رأس السنة — فندق الماسة مدينة نصر",
+      "title_en": "Ramy Sabry New Year's Eve Concert — Al Masa Hotel Nasr City",
+      "eventDate": "2026-12-31",
+      "eventTime": "8:00 PM",
+      "url": "https://www.kairooo.com/event/ramy-sabry-2026-12-31",
+      "img": "https://data.kairooo.com/event-pictures/ramy-sabry-2026-12-31.webp?v=1798080135662"
+    },
+    {
+      "id": "x-concert-nye-2026-12-31",
+      "kind": "nye",
+      "title_ar": "حفل أحمد سعد وبوسي وليجي سي ليلة رأس السنة — ستاد 30 يونيو",
+      "title_en": "X Concert (Ahmed Saad, Pousi & Lege-Cy) NYE — 30 June Stadium",
+      "eventDate": "2026-12-31",
+      "eventTime": "8:00 PM",
+      "url": "https://www.kairooo.com/event/x-concert-ahmed-saad-pousi-lege-cy-2026-12-31",
+      "img": "https://data.kairooo.com/event-pictures/x-concert-ahmed-saad-pousi-lege-cy-2026-12-31.webp?v=1796704282641"
+    },
+    {
+      "id": "joseph-tawadros-2027-01-02",
+      "kind": "live",
+      "title_ar": "حفل جوزيف توادرس — نوار أرت زون وسط البلد",
+      "title_en": "Joseph Tawadros Concert — Noir Art Zone Downtown",
+      "eventDate": "2027-01-02",
+      "eventTime": "8:00 PM",
+      "url": "https://www.kairooo.com/event/joseph-tawadros-2027-01-02",
+      "img": "https://data.kairooo.com/event-pictures/joseph-tawadros-2027-01-02.webp?v=1798076401435"
     }
   ]
 }
