@@ -1,5 +1,5 @@
 {
-  "updated_cairo": "2026-12-28 17:51",
+  "updated_cairo": "2026-12-29 14:00",
   "today_cairo": "2026-12-28",
   "weather": {
     "ar": "مدينة نصر: 16°م · فرصة أمطار 0%",
@@ -5578,6 +5578,84 @@
       "cat_ar": "أمسية ثقافية",
       "cat_en": "Cultural Evening",
       "url": "https://cairoopera.org/en/calendar/cultural-evening-spirits-in-the-city-1-1-2027/"
+    },
+    {
+      "id": "aya-akil-2026-12-29",
+      "kind": "live",
+      "title_ar": "حفل آية عقيل — ساقية الصاوي",
+      "title_en": "Aya Akil Live — El Sawy Culturewheel",
+      "eventDate": "2026-12-29",
+      "eventTime": "20:00",
+      "url": "https://www.culturewheel.com/en/events/6bk6GWjx3L",
+      "venue_ar": "قاعة النهر، ساقية الصاوي، الزمالك",
+      "venue_en": "River Hall, El Sawy Culturewheel (Zamalek)",
+      "date_ar": "الثلاثاء 29 ديسمبر 2026 · 8:00 م",
+      "date_en": "Tue Dec 29, 2026 · 8:00 PM",
+      "cat_ar": "حفل مطربين",
+      "cat_en": "Live Singer"
+    },
+    {
+      "id": "nodrar-el-azkiya-2026-12-29",
+      "kind": "live",
+      "title_ar": "عرض نوادر الأذكياء — ساقية الصاوي",
+      "title_en": "Nodrar El Azkiya Show — El Sawy Culturewheel",
+      "eventDate": "2026-12-29",
+      "eventTime": "18:00",
+      "url": "https://www.culturewheel.com/en/events/jzk9vJWxA8",
+      "venue_ar": "ساقية الصاوي، الزمالك",
+      "venue_en": "El Sawy Culturewheel (Zamalek)",
+      "date_ar": "الثلاثاء 29 ديسمبر 2026 · 6:00 م",
+      "date_en": "Tue Dec 29, 2026 · 6:00 PM",
+      "cat_ar": "عرض ثقافي",
+      "cat_en": "Cultural Show"
+    },
+    {
+      "id": "conservatoire-symphony-2026-12-30",
+      "kind": "live",
+      "title_ar": "أوركسترا سيمفونية الكونسرفتوار — المسرح الكبير، دار الأوبرا",
+      "title_en": "Conservatoire Symphony Orchestra — Main Hall, Cairo Opera House",
+      "eventDate": "2026-12-30",
+      "eventTime": "20:00",
+      "url": "https://cairoopera.org/en/calendar/symphony30-12-26/",
+      "venue_ar": "المسرح الكبير، دار الأوبرا بالزمالك",
+      "venue_en": "Main Hall, Cairo Opera House (Zamalek)",
+      "date_ar": "الأربعاء 30 ديسمبر 2026 · 8:00 م",
+      "date_en": "Wed Dec 30, 2026 · 8:00 PM",
+      "cat_ar": "حفل سيمفوني",
+      "cat_en": "Symphony Orchestra",
+      "price": "Opera Box Office"
+    },
+    {
+      "id": "cairo-symphony-2027-01-09",
+      "kind": "live",
+      "title_ar": "أوركسترا القاهرة السيمفوني — المسرح الكبير، دار الأوبرا",
+      "title_en": "Cairo Symphony Orchestra — Main Hall, Cairo Opera House",
+      "eventDate": "2027-01-09",
+      "eventTime": "20:00",
+      "url": "https://cairoopera.org/en/calendar/symphony9-1/",
+      "venue_ar": "المسرح الكبير، دار الأوبرا بالزمالك",
+      "venue_en": "Main Hall, Cairo Opera House (Zamalek)",
+      "date_ar": "السبت 9 يناير 2027 · 8:00 م",
+      "date_en": "Sat Jan 9, 2027 · 8:00 PM",
+      "cat_ar": "حفل سيمفوني",
+      "cat_en": "Symphony Orchestra",
+      "price": "Opera Box Office"
+    },
+    {
+      "id": "croatian-national-theatre-2027-01-14",
+      "kind": "live",
+      "title_ar": "مسرح زغرب الوطني الكرواتي — المسرح الكبير، دار الأوبرا",
+      "title_en": "Croatian National Theatre in Zagreb — Main Hall, Cairo Opera House",
+      "eventDate": "2027-01-14",
+      "eventTime": "20:00",
+      "url": "https://cairoopera.org/en/calendar/croatian-14-1/",
+      "venue_ar": "المسرح الكبير، دار الأوبرا بالزمالك",
+      "venue_en": "Main Hall, Cairo Opera House (Zamalek)",
+      "date_ar": "الخميس 14 يناير 2027 · 8:00 م",
+      "date_en": "Thu Jan 14, 2027 · 8:00 PM",
+      "cat_ar": "عرض مسرحي عالمي",
+      "cat_en": "International Theatre",
+      "price": "Opera Box Office"
     }
   ]
 }
