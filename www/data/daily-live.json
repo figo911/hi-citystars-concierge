@@ -1,6 +1,6 @@
 {
-  "updated_cairo": "2026-12-29 17:50",
-  "today_cairo": "2026-12-29",
+  "updated_cairo": "2026-12-30 18:00",
+  "today_cairo": "2026-12-30",
   "weather": {
     "ar": "مدينة نصر: 17°م · فرصة أمطار 3%",
     "en": "Nasr City: 17°C · 3% rain chance"
@@ -5556,6 +5556,38 @@
       "cat_ar": "أمسية ثقافية",
       "cat_en": "Cultural Evening",
       "url": "https://cairoopera.org/en/calendar/cultural-evening-spirits-in-the-city-1-1-2027/"
+    },
+    {
+      "id": "cairo-symphony-orchestra-2026-12-31",
+      "kind": "nye",
+      "title_ar": "حفل أوركسترا أوبرا القاهرة (حفل رأس السنة) — المسرح الكبير، دار الأوبرا",
+      "title_en": "Cairo Symphony Orchestra (New Year’s Concert) — Main Hall, Cairo Opera House",
+      "eventDate": "2026-12-31",
+      "eventTime": "20:00",
+      "venue_ar": "المسرح الكبير، دار الأوبرا المصرية",
+      "venue_en": "Main Hall, Cairo Opera House",
+      "date_ar": "الخميس 31 ديسمبر 2026 · 8:00 م",
+      "date_en": "Thu Dec 31, 2026 · 8:00 PM",
+      "url": "https://cairoopera.org/en/calendar/symphony-31-12/",
+      "img": "https://cairoopera.org/media/1sch2b22/rrm311226.jpg",
+      "cat_ar": "أوركسترا وحفلات",
+      "cat_en": "Orchestra & Concert"
+    },
+    {
+      "id": "omar-khairat-concert-2027-01-04",
+      "kind": "live",
+      "title_ar": "حفل الموسيقار عمر خيرت — المسرح الكبير، دار الأوبرا",
+      "title_en": "Omar Khairat Concert — Main Hall, Cairo Opera House",
+      "eventDate": "2027-01-04",
+      "eventTime": "20:00",
+      "venue_ar": "المسرح الكبير، دار الأوبرا المصرية",
+      "venue_en": "Main Hall, Cairo Opera House",
+      "date_ar": "الإثنين 4 يناير 2027 · 8:00 م",
+      "date_en": "Mon Jan 4, 2027 · 8:00 PM",
+      "url": "https://cairoopera.org/en/calendar/omar-khairat-concert-1-2-1/",
+      "img": "https://cairoopera.org/media/w3wbw2cz/rrm4127.jpg",
+      "cat_ar": "موسيقى عربية",
+      "cat_en": "Arab Music"
     }
   ]
 }
