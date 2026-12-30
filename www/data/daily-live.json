@@ -1,9 +1,9 @@
 {
-  "updated_cairo": "2026-12-30 16:05",
+  "updated_cairo": "2026-12-30 23:14",
   "today_cairo": "2026-12-30",
   "weather": {
-    "ar": "مدينة نصر: 19°م · فرصة أمطار 8%",
-    "en": "Nasr City: 19°C · 8% rain chance"
+    "ar": "مدينة نصر: 12°م · فرصة أمطار 8%",
+    "en": "Nasr City: 12°C · 8% rain chance"
   },
   "matches": [
     {
@@ -13,7 +13,7 @@
       "status": "upcoming",
       "date": "2026-12-30",
       "time": "21:30",
-      "score": "vs",
+      "score": "1 - 2 (LIVE)",
       "comp_en": "Premier League",
       "comp_ar": "الدوري الإنجليزي",
       "round_en": "",
@@ -35,7 +35,7 @@
       "status": "upcoming",
       "date": "2026-12-30",
       "time": "22:15",
-      "score": "vs",
+      "score": "0 - 1 (LIVE)",
       "comp_en": "Premier League",
       "comp_ar": "الدوري الإنجليزي",
       "round_en": "",
@@ -1327,6 +1327,28 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v4/Competitors/8943"
     },
     {
+      "id": "live_365_4934031",
+      "sid": "live_365_4934031",
+      "t": "other_cups",
+      "status": "upcoming",
+      "date": "2027-01-21",
+      "time": "19:00",
+      "score": "vs",
+      "comp_en": "Super Cup",
+      "comp_ar": "كأس السوبر المصري",
+      "round_en": "",
+      "round_ar": "",
+      "channel": "—",
+      "commentator_ar": "حسب القناة الناقلة",
+      "commentator_en": "Per Broadcaster",
+      "home_en": "Al Masry",
+      "home_ar": "المصري",
+      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v6/Competitors/8303",
+      "away_en": "Pyramids FC",
+      "away_ar": "بيراميدز",
+      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v2/Competitors/22143"
+    },
+    {
       "id": "live_365_4789362",
       "sid": "live_365_4789362",
       "t": "saudi_pl",
@@ -1545,28 +1567,6 @@
       "away_en": "Chelsea",
       "away_ar": "تشيلسي",
       "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v4/Competitors/106"
-    },
-    {
-      "id": "live_365_4804907",
-      "sid": "live_365_4804907",
-      "t": "egyptian_pl",
-      "status": "upcoming",
-      "date": "2027-01-27",
-      "time": "17:00",
-      "score": "vs",
-      "comp_en": "Premier League",
-      "comp_ar": "الدوري المصري",
-      "round_en": "",
-      "round_ar": "",
-      "channel": "ON Sport",
-      "commentator_ar": "حسب القناة الناقلة",
-      "commentator_en": "Per Broadcaster",
-      "home_en": "Zed FC",
-      "home_ar": "زد",
-      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v3/Competitors/29732",
-      "away_en": "Zamalek",
-      "away_ar": "الزمالك",
-      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v5/Competitors/8201"
     },
     {
       "id": "live_365_4804906",
