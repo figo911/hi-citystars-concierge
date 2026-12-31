@@ -1,19 +1,19 @@
 {
-  "updated_cairo": "2026-12-31 16:20",
+  "updated_cairo": "2026-12-31 23:20",
   "today_cairo": "2026-12-31",
   "weather": {
-    "ar": "مدينة نصر: 18°م · فرصة أمطار 0%",
-    "en": "Nasr City: 18°C · 0% rain chance"
+    "ar": "مدينة نصر: 12°م · فرصة أمطار 0%",
+    "en": "Nasr City: 12°C · 0% rain chance"
   },
   "matches": [
     {
       "id": "live_365_4911803",
       "sid": "live_365_4911803",
       "t": "egypt_cup",
-      "status": "upcoming",
+      "status": "result",
       "date": "2026-12-31",
-      "time": "15:00",
-      "score": "0 - 0 (LIVE)",
+      "time": "FT",
+      "score": "0 - 1",
       "comp_en": "Egypt Cup - Round of 16",
       "comp_ar": "كأس مصر - دور الـ 16",
       "round_en": "",
@@ -32,10 +32,10 @@
       "id": "live_365_4911804",
       "sid": "live_365_4911804",
       "t": "egypt_cup",
-      "status": "upcoming",
+      "status": "result",
       "date": "2026-12-31",
-      "time": "15:00",
-      "score": "0 - 0 (LIVE)",
+      "time": "FT",
+      "score": "1 - 0",
       "comp_en": "Egypt Cup - Round of 16",
       "comp_ar": "كأس مصر - دور الـ 16",
       "round_en": "",
@@ -49,28 +49,6 @@
       "away_en": "National Bank Of Egypt",
       "away_ar": "البنك الاهلي",
       "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v3/Competitors/50527"
-    },
-    {
-      "id": "live_365_4789390",
-      "sid": "live_365_4789390",
-      "t": "saudi_pl",
-      "status": "upcoming",
-      "date": "2026-12-31",
-      "time": "19:00",
-      "score": "vs",
-      "comp_en": "Saudi League",
-      "comp_ar": "الدوري السعودي",
-      "round_en": "",
-      "round_ar": "",
-      "channel": "ثمانية (Thmanyah)",
-      "commentator_ar": "حسب القناة الناقلة",
-      "commentator_en": "Per Broadcaster",
-      "home_en": "Al-Ittihad",
-      "home_ar": "الاتحاد",
-      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v3/Competitors/8593",
-      "away_en": "Al Taawoun",
-      "away_ar": "التعاون",
-      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,d_Competitors:default1.png/v3/Competitors/8941"
     },
     {
       "id": "live_365_4789384",
