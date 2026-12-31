@@ -1,5 +1,5 @@
 {
-  "updated_cairo": "2026-12-30 23:14",
+  "updated_cairo": "2026-12-31 23:59",
   "today_cairo": "2026-12-30",
   "weather": {
     "ar": "مدينة نصر: 12°م · فرصة أمطار 8%",
@@ -5534,6 +5534,74 @@
       "cat_ar": "أمسية ثقافية",
       "cat_en": "Cultural Evening",
       "url": "https://cairoopera.org/en/calendar/cultural-evening-spirits-in-the-city-1-1-2027/"
+    },
+    {
+      "id": "ali-el-haggar-2027-01-05",
+      "kind": "live",
+      "title_ar": "حفل علي الحجار — ساقية الصاوي",
+      "title_en": "Ali El Haggar Live — El Sawy Culturewheel",
+      "eventDate": "2027-01-05",
+      "url": "https://www.culturewheel.com/en/events/7nDpW5M14o"
+    },
+    {
+      "id": "swiftie-tribute-2027-01-06",
+      "kind": "live",
+      "title_ar": "حفل تكريم سويفتي — ساقية الصاوي",
+      "title_en": "Swiftie Tribute Live — El Sawy Culturewheel",
+      "eventDate": "2027-01-06",
+      "url": "https://www.culturewheel.com/en/events/7Z1oj3yxOp"
+    },
+    {
+      "id": "joseph-tawadros-2027-01-02",
+      "kind": "live",
+      "title_ar": "حفل جوزيف تواضروس — نوار أرت زون",
+      "title_en": "Joseph Tawadros Live — Noir Art Zone",
+      "eventDate": "2027-01-02",
+      "url": "https://www.kairooo.com/event/joseph-tawadros-2027-01-02",
+      "img": "https://data.kairooo.com/event-pictures/joseph-tawadros-2027-01-02.webp?v=1798076401435"
+    },
+    {
+      "id": "omar-khairat-2027-01-04",
+      "kind": "live",
+      "title_ar": "حفل عمر خيرت — دار الأوبرا المصرية",
+      "title_en": "Omar Khairat Concert — Cairo Opera House",
+      "eventDate": "2027-01-04",
+      "url": "https://www.kairooo.com/event/omar-khairat-concert-2027-01-04",
+      "img": "https://data.kairooo.com/event-pictures/omar-khairat-concert-2027-01-04.webp?v=1797599052799"
+    },
+    {
+      "id": "mohamed-fawzi-play-2027-01-02",
+      "kind": "live",
+      "title_ar": "مسرحية محمد فوزي — موفنبيك",
+      "title_en": "Mohamed Fawzi's Play — Movenpick Theater",
+      "eventDate": "2027-01-02",
+      "url": "https://ticketsmarche.com/event/mohamed-fawzy_9559",
+      "img": "https://d3vzzcunewy153.cloudfront.net/img/17f95c00-4ab0-492d-94a6-3a647e5ea2fe/eff59107e2ac001e6d629221f9cffaf6.png"
+    },
+    {
+      "id": "oliver-musical-2027-01-27",
+      "kind": "live",
+      "title_ar": "مسرحية أوليفر الموسيقية الموسم الرابع",
+      "title_en": "Oliver The Musical S4",
+      "eventDate": "2027-01-27",
+      "url": "https://ticketsmarche.com/event/Oliver_9614",
+      "img": "https://d3vzzcunewy153.cloudfront.net/img/17f95c00-4ab0-492d-94a6-3a647e5ea2fe/3a72963aa90a5eebed3ecbf0927173fb.jpg"
+    },
+    {
+      "id": "wael-el-fashny-2027-01-26",
+      "kind": "live",
+      "title_ar": "حفل وائل الفشني — ساقية الصاوي",
+      "title_en": "Wael El Fashny Live — El Sawy Culturewheel",
+      "eventDate": "2027-01-26",
+      "url": "https://www.culturewheel.com/en/events/KVxM04mkd6"
+    },
+    {
+      "id": "black-theama-2027-01-22",
+      "kind": "live",
+      "title_ar": "حفل بلاك تيما — ساقية الصاوي",
+      "title_en": "Black Theama Live — El Sawy Culturewheel",
+      "eventDate": "2027-01-22",
+      "url": "https://www.culturewheel.com/en/events/LRDg6PE1m7"
     }
   ]
 }
