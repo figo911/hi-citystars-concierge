@@ -1,5 +1,5 @@
 {
-  "updated_cairo": "2027-01-01 16:51",
+  "updated_cairo": "2027-01-01 17:30",
   "today_cairo": "2027-01-01",
   "weather": {
     "ar": "مدينة نصر: 18°م · فرصة أمطار 0%",
@@ -5424,6 +5424,41 @@
       "cat_ar": "أمسية ثقافية",
       "cat_en": "Cultural Evening",
       "url": "https://cairoopera.org/en/calendar/cultural-evening-spirits-in-the-city-1-1-2027/"
+    },
+    {
+      "id": "cairo-conservatoire-symphony-orchestra-2027-01-02",
+      "kind": "opera",
+      "title_ar": "أوركسترا الكونسرفتوار السيمفوني — مسرح سيد درويش (أوبرا الإسكندرية)",
+      "title_en": "Cairo Conservatoire Symphony Orchestra — Alexandria Opera House (Sayed Darwish Theatre)",
+      "eventDate": "2027-01-02",
+      "eventTime": "20:00",
+      "url": "https://www.cairoopera.org/en/calendar/cairo-conservatoire-symphony-orchestra-2-1-2027/",
+      "img": "https://www.cairoopera.org/media/towjdy0v/rra2127.jpg",
+      "venue_ar": "مسرح سيد درويش، أوبرا الإسكندرية",
+      "venue_en": "Alexandria Opera House \"Sayed Darwish Theatre\""
+    },
+    {
+      "id": "national-arab-music-ensemble-2027-01-03",
+      "kind": "live",
+      "title_ar": "الفرقة القومية العربية للموسيقى — مسرح الجمهورية",
+      "title_en": "National Arab Music Ensemble — Gomhouria Theatre",
+      "eventDate": "2027-01-03",
+      "eventTime": "20:00",
+      "url": "https://www.cairoopera.org/en/calendar/national-3-1/",
+      "img": "https://www.cairoopera.org/media/jfwjubgs/rrg3127.jpg",
+      "venue_ar": "مسرح الجمهورية، القاهرة",
+      "venue_en": "Gomhouria Theatre, Cairo"
+    },
+    {
+      "id": "cairo-opera-la-boheme-2027-01-11",
+      "kind": "opera",
+      "title_ar": "أوبرا لابوهيم - فرقة أوبرا القاهرة وأوركسترا أوبرا القاهرة — المسرح الكبير",
+      "title_en": "Opera \"La Bohème\" - Cairo Opera Company & Orchestra — Main Hall",
+      "eventDate": "2027-01-11",
+      "eventTime": "20:00",
+      "url": "https://www.cairoopera.org/en/calendar/laboheme11-1/",
+      "venue_ar": "المسرح الكبير، دار الأوبرا المصرية",
+      "venue_en": "Main Hall, Cairo Opera House"
     }
   ]
 }
