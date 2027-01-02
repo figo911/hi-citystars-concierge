@@ -1,5 +1,5 @@
 {
-  "updated_cairo": "2027-01-01 23:40",
+  "updated_cairo": "2027-01-02 13:00",
   "today_cairo": "2027-01-01",
   "weather": {
     "ar": "مدينة نصر: 12°م · فرصة أمطار 0%",
@@ -5402,6 +5402,393 @@
       "cat_ar": "أمسية ثقافية",
       "cat_en": "Cultural Evening",
       "url": "https://cairoopera.org/en/calendar/cultural-evening-spirits-in-the-city-1-1-2027/"
+    },
+    {
+      "id": "VM1NvMa1gm-2027-01-02",
+      "kind": "live",
+      "title_ar": "الرجل والمرأة",
+      "title_en": "الرجل والمرأة",
+      "eventDate": "2027-01-02",
+      "url": "https://www.culturewheel.com/en/events/VM1NvMa1gm",
+      "eventTime": "18:00"
+    },
+    {
+      "id": "WyDKz4e16P-2027-01-02",
+      "kind": "live",
+      "title_ar": "NAVA Presents ( Back to the Christmas )",
+      "title_en": "NAVA Presents ( Back to the Christmas )",
+      "eventDate": "2027-01-02",
+      "url": "https://www.culturewheel.com/en/events/WyDKz4e16P",
+      "eventTime": "20:00"
+    },
+    {
+      "id": "evxG45O1Km-2027-01-03",
+      "kind": "live",
+      "title_ar": "فرقة يــافـا للفنون والدبكة الفلسطينية",
+      "title_en": "فرقة يــافـا للفنون والدبكة الفلسطينية",
+      "eventDate": "2027-01-03",
+      "url": "https://www.culturewheel.com/en/events/evxG45O1Km",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "Q9kAVn8xRM-2027-01-04",
+      "kind": "live",
+      "title_ar": "تهانى محمد على &amp; مايكل رضا",
+      "title_en": "Thany Mohamed Ali &amp; Michael Redaaa",
+      "eventDate": "2027-01-04",
+      "url": "https://www.culturewheel.com/en/events/Q9kAVn8xRM",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "7Z1oj3yxOp-2027-01-06",
+      "kind": "live",
+      "title_ar": "Swiftie tribute",
+      "title_en": "Swiftie tribute",
+      "eventDate": "2027-01-06",
+      "url": "https://www.culturewheel.com/en/events/7Z1oj3yxOp",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "VM1NvPN1gm-2027-01-07",
+      "kind": "live",
+      "title_ar": "أم كلثوم",
+      "title_en": "Om Kolthoum",
+      "eventDate": "2027-01-07",
+      "url": "https://www.culturewheel.com/en/events/VM1NvPN1gm",
+      "eventTime": "18:00"
+    },
+    {
+      "id": "bmDr2myDg4-2027-01-07",
+      "kind": "live",
+      "title_ar": "محمد عدوية",
+      "title_en": "Mohamed Adawya",
+      "eventDate": "2027-01-07",
+      "url": "https://www.culturewheel.com/en/events/bmDr2myDg4",
+      "eventTime": "20:00"
+    },
+    {
+      "id": "ez1aOYBk0N-2027-01-07",
+      "kind": "live",
+      "title_ar": "أم كلثوم",
+      "title_en": "Om Kolthoum",
+      "eventDate": "2027-01-07",
+      "url": "https://www.culturewheel.com/en/events/ez1aOYBk0N",
+      "eventTime": "20:30"
+    },
+    {
+      "id": "oeD8zONxQb-2027-01-08",
+      "kind": "live",
+      "title_ar": "بهججة",
+      "title_en": "Bahgaga",
+      "eventDate": "2027-01-08",
+      "url": "https://www.culturewheel.com/en/events/oeD8zONxQb",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "Zzkj4AX192-2027-01-08",
+      "kind": "live",
+      "title_ar": "Comedy Gang",
+      "title_en": "Comedy Gang",
+      "eventDate": "2027-01-08",
+      "url": "https://www.culturewheel.com/en/events/Zzkj4AX192",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "0EDdWAN1gV-2027-01-08",
+      "kind": "live",
+      "title_ar": "Party Monsters",
+      "title_en": "Party Monsters",
+      "eventDate": "2027-01-08",
+      "url": "https://www.culturewheel.com/en/events/0EDdWAN1gV",
+      "eventTime": "20:00"
+    },
+    {
+      "id": "Yo1m5Jj1Vz-2027-01-09",
+      "kind": "live",
+      "title_ar": "Skeletøn Clique",
+      "title_en": "Skeletøn Clique",
+      "eventDate": "2027-01-09",
+      "url": "https://www.culturewheel.com/en/events/Yo1m5Jj1Vz",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "mR1JeZ0xnB-2027-01-09",
+      "kind": "live",
+      "title_ar": "شيماء الشايب",
+      "title_en": "Shaimaa Elshayeb",
+      "eventDate": "2027-01-09",
+      "url": "https://www.culturewheel.com/en/events/mR1JeZ0xnB",
+      "eventTime": "20:00"
+    },
+    {
+      "id": "zm1Yamd1q9-2027-01-10",
+      "kind": "live",
+      "title_ar": "أحمد عمرو",
+      "title_en": "Ahmed Amr",
+      "eventDate": "2027-01-10",
+      "url": "https://www.culturewheel.com/en/events/zm1Yamd1q9",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "yaxeM45x4O-2027-01-10",
+      "kind": "live",
+      "title_ar": "مارو سمير",
+      "title_en": "Maro Samir",
+      "eventDate": "2027-01-10",
+      "url": "https://www.culturewheel.com/en/events/yaxeM45x4O",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "brx3AZYDEp-2027-01-11",
+      "kind": "live",
+      "title_ar": "بابيون باند",
+      "title_en": "Papillon Band",
+      "eventDate": "2027-01-11",
+      "url": "https://www.culturewheel.com/en/events/brx3AZYDEp",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "X4xqXAlkQY-2027-01-12",
+      "kind": "live",
+      "title_ar": "الله يتجلى فكيف تشعر",
+      "title_en": "الله يتجلى فكيف تشعر",
+      "eventDate": "2027-01-12",
+      "url": "https://www.culturewheel.com/en/events/X4xqXAlkQY",
+      "eventTime": "18:00"
+    },
+    {
+      "id": "ez1aOQPk0N-2027-01-13",
+      "kind": "live",
+      "title_ar": "ملتقى الفوتوغرافيا",
+      "title_en": "ملتقى الفوتوغرافيا",
+      "eventDate": "2027-01-13",
+      "url": "https://www.culturewheel.com/en/events/ez1aOQPk0N",
+      "eventTime": "18:30"
+    },
+    {
+      "id": "OG1P0491JB-2027-01-13",
+      "kind": "live",
+      "title_ar": "جورج مكرم",
+      "title_en": "George Makram",
+      "eventDate": "2027-01-13",
+      "url": "https://www.culturewheel.com/en/events/OG1P0491JB",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "rzDb54K1w3-2027-01-13",
+      "kind": "live",
+      "title_ar": "محمد عنتر &amp; محمد جابر",
+      "title_en": "Mohamed Antar &amp; Mohamed Gaber",
+      "eventDate": "2027-01-13",
+      "url": "https://www.culturewheel.com/en/events/rzDb54K1w3",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "9zxZnLRxNR-2027-01-14",
+      "kind": "live",
+      "title_ar": "سوبرانو باند",
+      "title_en": "Soprano Band",
+      "eventDate": "2027-01-14",
+      "url": "https://www.culturewheel.com/en/events/9zxZnLRxNR",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "rqkvWaVxoy-2027-01-14",
+      "kind": "live",
+      "title_ar": "Looperia Project",
+      "title_en": "Looperia Project",
+      "eventDate": "2027-01-14",
+      "url": "https://www.culturewheel.com/en/events/rqkvWaVxoy",
+      "eventTime": "19:30"
+    },
+    {
+      "id": "dm12VWn1ol-2027-01-15",
+      "kind": "live",
+      "title_ar": "وسط البلد",
+      "title_en": "Wust El Balad",
+      "eventDate": "2027-01-15",
+      "url": "https://www.culturewheel.com/en/events/dm12VWn1ol",
+      "eventTime": "20:00"
+    },
+    {
+      "id": "jzk9vZWxA8-2027-01-17",
+      "kind": "live",
+      "title_ar": "خالد الفايد",
+      "title_en": "khaled Elfayed",
+      "eventDate": "2027-01-17",
+      "url": "https://www.culturewheel.com/en/events/jzk9vZWxA8",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "jzk9vZBxA8-2027-01-18",
+      "kind": "live",
+      "title_ar": "رحمة عصمت",
+      "title_en": "Rahma Esmat",
+      "eventDate": "2027-01-18",
+      "url": "https://www.culturewheel.com/en/events/jzk9vZBxA8",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "rzDb54j1w3-2027-01-20",
+      "kind": "live",
+      "title_ar": "سمية درويش",
+      "title_en": "Somaya Darwesh",
+      "eventDate": "2027-01-20",
+      "url": "https://www.culturewheel.com/en/events/rzDb54j1w3",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "rqkvWarxoy-2027-01-21",
+      "kind": "live",
+      "title_ar": "كوكتيل باند",
+      "title_en": "Cocktail Band",
+      "eventDate": "2027-01-21",
+      "url": "https://www.culturewheel.com/en/events/rqkvWarxoy",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "4bkVzKMklB-2027-01-21",
+      "kind": "live",
+      "title_ar": "Stormalong",
+      "title_en": "Stormalong",
+      "eventDate": "2027-01-21",
+      "url": "https://www.culturewheel.com/en/events/4bkVzKMklB",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "LRDg6PE1m7-2027-01-22",
+      "kind": "live",
+      "title_ar": "بلاك تيما",
+      "title_en": "Black Theama",
+      "eventDate": "2027-01-22",
+      "url": "https://www.culturewheel.com/en/events/LRDg6PE1m7",
+      "eventTime": "20:00"
+    },
+    {
+      "id": "0EDdWA71gV-2027-01-22",
+      "kind": "live",
+      "title_ar": "SHAWSHY TIME",
+      "title_en": "SHAWSHY TIME",
+      "eventDate": "2027-01-22",
+      "url": "https://www.culturewheel.com/en/events/0EDdWA71gV",
+      "eventTime": "20:00"
+    },
+    {
+      "id": "JpkOe4n1AX-2027-01-23",
+      "kind": "live",
+      "title_ar": "Gaby bishara (Fairouz X Sinatra)",
+      "title_en": "Gaby bishara (Fairouz X Sinatra)",
+      "eventDate": "2027-01-23",
+      "url": "https://www.culturewheel.com/en/events/JpkOe4n1AX",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "jJk5yZ3kM8-2027-01-23",
+      "kind": "live",
+      "title_ar": "ريتمو باند",
+      "title_en": "Ritmo Band",
+      "eventDate": "2027-01-23",
+      "url": "https://www.culturewheel.com/en/events/jJk5yZ3kM8",
+      "eventTime": "20:00"
+    },
+    {
+      "id": "KVxM04pkd6-2027-01-23",
+      "kind": "live",
+      "title_ar": "Icons Standup Comedy",
+      "title_en": "Icons Standup Comedy",
+      "eventDate": "2027-01-23",
+      "url": "https://www.culturewheel.com/en/events/KVxM04pkd6",
+      "eventTime": "20:00"
+    },
+    {
+      "id": "4GxRYJykjy-2027-01-24",
+      "kind": "live",
+      "title_ar": "سيرة خير البرية",
+      "title_en": "سيرة خير البرية",
+      "eventDate": "2027-01-24",
+      "url": "https://www.culturewheel.com/en/events/4GxRYJykjy",
+      "eventTime": "17:30"
+    },
+    {
+      "id": "mR1JeZ6xnB-2027-01-24",
+      "kind": "live",
+      "title_ar": "سلطنة باند",
+      "title_en": "Saltana Band",
+      "eventDate": "2027-01-24",
+      "url": "https://www.culturewheel.com/en/events/mR1JeZ6xnB",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "brx3AZZDEp-2027-01-24",
+      "kind": "live",
+      "title_ar": "أمانى سمير",
+      "title_en": "Amany Samir",
+      "eventDate": "2027-01-24",
+      "url": "https://www.culturewheel.com/en/events/brx3AZZDEp",
+      "eventTime": "20:00"
+    },
+    {
+      "id": "KVxM04mkd6-2027-01-26",
+      "kind": "live",
+      "title_ar": "وائل الفشنى",
+      "title_en": "Wael El Fashny",
+      "eventDate": "2027-01-26",
+      "url": "https://www.culturewheel.com/en/events/KVxM04mkd6",
+      "eventTime": "20:00"
+    },
+    {
+      "id": "Yo1m5JW1Vz-2027-01-27",
+      "kind": "live",
+      "title_ar": "أصحاب السعادة",
+      "title_en": "Ashab El Saada",
+      "eventDate": "2027-01-27",
+      "url": "https://www.culturewheel.com/en/events/Yo1m5JW1Vz",
+      "eventTime": "20:00"
+    },
+    {
+      "id": "zm1YapA1q9-2027-01-28",
+      "kind": "live",
+      "title_ar": "كاسيت 90",
+      "title_en": "Cassette 90s",
+      "eventDate": "2027-01-28",
+      "url": "https://www.culturewheel.com/en/events/zm1YapA1q9",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "LZDnjbqDoq-2027-01-28",
+      "kind": "live",
+      "title_ar": "هوس باند",
+      "title_en": "Hawas band",
+      "eventDate": "2027-01-28",
+      "url": "https://www.culturewheel.com/en/events/LZDnjbqDoq",
+      "eventTime": "20:00"
+    },
+    {
+      "id": "7nDpWAW14o-2027-01-29",
+      "kind": "live",
+      "title_ar": "وليد خيرى",
+      "title_en": "Walid Khairy",
+      "eventDate": "2027-01-29",
+      "url": "https://www.culturewheel.com/en/events/7nDpWAW14o",
+      "eventTime": "19:00"
+    },
+    {
+      "id": "NW1ENygDZe-2027-01-29",
+      "kind": "live",
+      "title_ar": "على الهلباوى",
+      "title_en": "Ali El Helbawy",
+      "eventDate": "2027-01-29",
+      "url": "https://www.culturewheel.com/en/events/NW1ENygDZe",
+      "eventTime": "20:00"
+    },
+    {
+      "id": "lg14zZakaY-2027-01-30",
+      "kind": "live",
+      "title_ar": "نهلة البباوى",
+      "title_en": "Nahla El Bebawy",
+      "eventDate": "2027-01-30",
+      "url": "https://www.culturewheel.com/en/events/lg14zZakaY",
+      "eventTime": "19:00"
     }
   ]
 }
